@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "code": "TV-RC-02-CONSOLIDATE-01",
+  "locale": "vi-VN",
+  "status": "draft",
+  "skillCode": "TV-RC-02",
+  "level": "consolidate",
+  "estimatedMinutes": 11,
+  "title": "Hiểu từ qua cả đoạn",
+  "objective": "Trẻ kết hợp các chi tiết trong đoạn ngắn để chọn nghĩa phù hợp cho một từ.",
+  "prerequisites": ["Đọc được đoạn ba câu", "Tìm được manh mối trước và sau từ cần hiểu"],
+  "activities": [
+    {
+      "code": "INTRO",
+      "type": "worked_example",
+      "instruction": "Đoạn: Sáng nay trời rét. Gió thổi qua sân làm lá cây rung lên. Khoa kéo khóa áo đến tận cổ và xoa hai bàn tay. Từ cần hiểu là “rét”. Bước 1: Gom các manh mối: gió thổi và Khoa kéo kín áo. Bước 2: Nghĩ cảm giác của Khoa. Bước 3: “Rét” nghĩa là cảm thấy lạnh.",
+      "questions": []
+    },
+    {
+      "code": "PRACTICE",
+      "type": "choice",
+      "instruction": "Đọc cả đoạn để nối các manh mối, rồi chọn nghĩa hợp với tình huống.",
+      "questions": [
+        {
+          "code": "Q1",
+          "prompt": "Trời bắt đầu tối. Mây đen kéo đến, gió thổi mạnh và những hạt nước rơi lộp độp trên mái hiên. “Lộp độp” tả âm thanh nào?",
+          "choices": [
+            "Tiếng mưa gõ lộp độp lên mái hiên",
+            "Tiếng mưa rơi tí tách xuống vũng nước",
+            "Tiếng gió rít qua mái hiên"
+          ],
+          "answer": "Tiếng mưa gõ lộp độp lên mái hiên",
+          "correctFeedback": "Đúng, âm thanh phát ra khi hạt mưa rơi lên mái hiên.",
+          "wrongHint": "Đọc lại chi tiết ngay trước từ được hỏi: những hạt nước rơi trên mái.",
+          "explanation": "Đoạn nêu hạt nước rơi lộp độp trên mái hiên. Lựa chọn thứ hai đổi bề mặt thành vũng nước; lựa chọn thứ ba đổi âm thanh thành tiếng gió rít, âm thanh không được kể.",
+          "parentGuide": "Tìm hai chi tiết được nêu rõ: thứ gì đang rơi và rơi lên đâu; lựa chọn nào giữ cả hai?"
+        },
+        {
+          "code": "Q2",
+          "prompt": "Sau buổi đá bóng, các bạn nhặt hết rác trên sân, quét lá khô và xếp gọn chai nước vào thùng. Nhìn lại, sân sạch sẽ, không còn rác vương vãi. Trong đoạn này, “sạch sẽ” nghĩa là gì?",
+          "choices": [
+            "Không còn rác bừa bãi, sân gọn gàng",
+            "Mặt sân đã khô ráo sau khi dọn",
+            "Sân đã sẵn sàng cho trận đấu tiếp theo"
+          ],
+          "answer": "Không còn rác bừa bãi, sân gọn gàng",
+          "correctFeedback": "Chính xác, các bạn dọn rác và xếp đồ nên sân gọn gàng.",
+          "wrongHint": "Nối việc các bạn làm với kết quả của sân.",
+          "explanation": "Các bạn nhặt rác, quét lá và xếp chai vào thùng; những việc đó cho thấy sân không còn rác bừa bãi và gọn gàng. Đoạn không nói mặt sân khô hay sân được chuẩn bị cho trận đấu tiếp theo.",
+          "parentGuide": "Cùng xem các bạn đã dọn và sắp xếp những gì; trạng thái sân thay đổi ra sao sau các việc ấy?"
+        },
+        {
+          "code": "Q3",
+          "prompt": "Trên đường về, Minh thấy một chú chim non nằm dưới gốc cây. Bạn dùng hai tay hạ chiếc hộp có lót khăn xuống đất gần chim, không để hộp va mạnh vào nền, rồi gọi người lớn đến giúp; Minh không tự chạm hay mang chim đi. “Nhẹ nhàng” ở đây nghĩa là gì?",
+          "choices": [
+            "Làm bằng động tác nhẹ, không mạnh tay",
+            "Làm chậm vì chưa quyết định được",
+            "Làm cẩn thận vì sợ bị bẩn"
+          ],
+          "answer": "Làm bằng động tác nhẹ, không mạnh tay",
+          "correctFeedback": "Đúng, Minh bế chim cẩn thận để bảo vệ chim.",
+          "wrongHint": "Tìm điều Minh muốn tránh khi bế một chú chim non.",
+          "explanation": "Minh dùng hai tay hạ hộp xuống và không để hộp va mạnh vào nền; đó là căn cứ cho cách làm nhẹ nhàng. Bạn cũng gọi người lớn và không tự chạm hay mang chim đi.",
+          "parentGuide": "Cùng tìm chi tiết mô tả Minh hạ chiếc hộp xuống; hộp có va mạnh vào nền hay được đặt nhẹ?"
+        }
+      ]
+    },
+    {
+      "code": "WRAP",
+      "type": "summary",
+      "instruction": "Khi manh mối nằm ở nhiều câu, hãy gom chúng lại trước khi chọn nghĩa.",
+      "questions": []
+    }
+  ],
+  "parentGuidance": {
+    "summary": "Nếu một từ khó có nhiều cách đoán, đọc thêm câu trước và câu sau rồi mới quyết định.",
+    "offlineActivity": "Cùng đọc một đoạn truyện tự chọn, chọn từ chưa rõ và nói các manh mối trong đoạn giúp đoán nghĩa."
+  },
+  "metadata": {
+    "author": "Mầm Tri Thức",
+    "reviewer": null,
+    "version": 3
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "code": "TV-PATH-RC-01",
+  "locale": "vi-VN",
+  "status": "draft",
+  "title": "Đọc hiểu câu và đoạn ngắn",
+  "skillCodes": ["TV-RC-01", "TV-RC-02", "TV-RC-03"],
+  "metadata": { "author": "Mầm Tri Thức", "reviewer": null, "version": 1 }
+}

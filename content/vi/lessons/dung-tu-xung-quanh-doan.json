@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "code": "TV-RC-02-PRACTICE-01",
+  "locale": "vi-VN",
+  "status": "draft",
+  "skillCode": "TV-RC-02",
+  "level": "practice",
+  "estimatedMinutes": 10,
+  "title": "Tìm manh mối quanh từ",
+  "objective": "Trẻ dùng một hoặc nhiều chi tiết trong câu để suy ra nghĩa phù hợp của từ.",
+  "prerequisites": [
+    "Đọc được đoạn ngắn",
+    "Tìm được thông tin nêu trực tiếp",
+    "Đoán nghĩa từ bằng manh mối trong câu"
+  ],
+  "activities": [
+    {
+      "code": "INTRO",
+      "type": "worked_example",
+      "instruction": "Câu: Vì quên mang ô, áo của Tùng ướt sũng khi đi dưới mưa. Từ cần hiểu là “ướt sũng”. Bước 1: Tìm nguyên nhân: đi dưới mưa và không có ô. Bước 2: Tìm kết quả: áo dính rất nhiều nước. Bước 3: “Ướt sũng” nghĩa là ướt đẫm, thấm nhiều nước.",
+      "questions": []
+    },
+    {
+      "code": "PRACTICE",
+      "type": "choice",
+      "instruction": "Kết nối manh mối trước và sau từ cần hiểu. Chọn nghĩa phù hợp nhất với toàn câu.",
+      "questions": [
+        {
+          "code": "Q1",
+          "prompt": "Bình kiên nhẫn xếp từng khối gỗ cho đến khi tòa tháp đứng vững. “Kiên nhẫn” nghĩa là gì?",
+          "choices": [
+            "Tiếp tục cố gắng dù việc cần làm nhiều lần",
+            "Làm chậm rãi để tránh mắc lỗi",
+            "Bỏ qua việc khó để làm việc khác"
+          ],
+          "answer": "Tiếp tục cố gắng dù việc cần làm nhiều lần",
+          "correctFeedback": "Đúng, Bình tiếp tục thử cho đến khi tháp đứng vững.",
+          "wrongHint": "Manh mối là Bình làm từng bước và không dừng giữa chừng.",
+          "explanation": "Bình tiếp tục xếp từng khối đến khi tháp vững, cho thấy bạn bền bỉ. Làm chậm để tránh lỗi là cách làm cẩn thận; bỏ việc khó thì trái với điều Bình đã làm.",
+          "parentGuide": "Theo dõi điều Bình làm từ đầu đến khi tháp vững; bạn tiếp tục thử, chỉ làm chậm hay chuyển sang việc khác?"
+        },
+        {
+          "code": "Q2",
+          "prompt": "Sau nhiều ngày được tưới nước và đón nắng, lá rau mọc kín luống, xanh um. “Xanh um” nghĩa là gì?",
+          "choices": [
+            "Xanh tốt và mọc dày",
+            "Xanh đậm nhưng chỉ có vài lá",
+            "Xanh nhạt và mọc thưa"
+          ],
+          "answer": "Xanh tốt và mọc dày",
+          "correctFeedback": "Chính xác, được chăm sóc nhiều ngày khiến rau xanh tốt.",
+          "wrongHint": "Tìm kết quả của việc được tưới nước và đón nắng.",
+          "explanation": "Lá mọc kín luống và có màu xanh; “xanh um” tả cây xanh tốt, mọc dày. Câu không nói rau chỉ có vài lá hay mọc thưa.",
+          "parentGuide": "Mời con hình dung các lá mọc kín luống rồi đối chiếu hình ảnh ấy với cụm “xanh um”."
+        },
+        {
+          "code": "Q3",
+          "prompt": "Khi nghe tiếng sấm lớn, chú mèo thu chân, bước từng bước nhỏ và gần như không phát ra tiếng để vào gầm bàn. “Rón rén” nghĩa là gì?",
+          "choices": [
+            "Bước nhẹ, từng bước nhỏ và dè dặt",
+            "Bước chậm vì đang buồn ngủ",
+            "Bước nhanh vì đang vội"
+          ],
+          "answer": "Bước nhẹ, từng bước nhỏ và dè dặt",
+          "correctFeedback": "Đúng, mèo bước nhẹ và thận trọng vào chỗ trú.",
+          "wrongHint": "Hãy kết hợp cách bước với việc mèo đang tìm chỗ tránh tiếng sấm.",
+          "explanation": "Các chi tiết “từng bước nhỏ” và “gần như không phát ra tiếng” cho thấy mèo bước nhẹ, dè dặt. Đoạn không nói mèo buồn ngủ hay vội.",
+          "parentGuide": "Cùng chú ý kích thước bước chân và tiếng động mèo tạo ra; hai chi tiết ấy giúp hình dung cách đi thế nào?"
+        }
+      ]
+    },
+    {
+      "code": "WRAP",
+      "type": "summary",
+      "instruction": "Một manh mối có thể nằm trước hoặc sau từ. Hãy nối các chi tiết để kiểm tra nghĩa vừa đoán.",
+      "questions": []
+    }
+  ],
+  "parentGuidance": {
+    "summary": "Khuyến khích trẻ chỉ ra từ/cụm từ làm manh mối trước khi giải thích nghĩa.",
+    "offlineActivity": "Trong một đoạn truyện ngắn, cùng chọn một từ thú vị và tìm hai chi tiết giúp hiểu từ đó."
+  },
+  "metadata": {
+    "author": "Mầm Tri Thức",
+    "reviewer": null,
+    "version": 3
+  }
+}

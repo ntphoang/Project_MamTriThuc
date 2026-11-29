@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "code": "TV-RC-02-BASIC-01",
+  "locale": "vi-VN",
+  "status": "draft",
+  "skillCode": "TV-RC-02",
+  "level": "basic",
+  "estimatedMinutes": 9,
+  "title": "Đoán nghĩa từ nhờ câu văn",
+  "objective": "Trẻ dùng từ hoặc chi tiết xung quanh để chọn nghĩa phù hợp của một từ trong câu.",
+  "prerequisites": ["Đọc được câu đơn ngắn", "Tìm được thông tin nêu trực tiếp"],
+  "activities": [
+    {
+      "code": "INTRO",
+      "type": "worked_example",
+      "instruction": "Câu: Sau cơn mưa, lối đi còn đọng nước nên rất trơn. Từ cần hiểu là “trơn”. Bước 1: Tìm manh mối “đọng nước”. Bước 2: Nghĩ xem lối đi đọng nước thì đi lại thế nào. Bước 3: “Trơn” là dễ làm người đi bị trượt.",
+      "questions": []
+    },
+    {
+      "code": "PRACTICE",
+      "type": "choice",
+      "instruction": "Đọc cả câu, tìm chi tiết làm manh mối, rồi thử nghĩa vào câu để xem có hợp không.",
+      "questions": [
+        {
+          "code": "Q1",
+          "prompt": "Gió thổi từng đợt, cành cây chuyển qua chuyển lại nhiều lần làm giọt sương rơi xuống. “Rung” nghĩa là gì?",
+          "choices": [
+            "Chuyển động qua lại nhiều lần",
+            "Chỉ nghiêng sang một bên rồi đứng yên",
+            "Rời hẳn khỏi thân cây"
+          ],
+          "answer": "Chuyển động qua lại nhiều lần",
+          "correctFeedback": "Đúng, gió làm cành chuyển động nên những giọt sương rơi xuống.",
+          "wrongHint": "Chú ý điều xảy ra với giọt sương khi gió thổi vào cành.",
+          "explanation": "Cành chuyển qua chuyển lại nhiều lần khi gió thổi; đó là chuyển động được từ “rung” diễn tả. Cành không chỉ nghiêng một lần hay rời khỏi thân.",
+          "parentGuide": "Cùng quan sát cụm “chuyển qua lại nhiều lần”; cành chỉ nghiêng sang một bên hay chuyển động lặp lại?"
+        },
+        {
+          "code": "Q2",
+          "prompt": "Bé khẽ khép cửa để em đang ngủ không bị thức giấc. “Khẽ” nghĩa là gì?",
+          "choices": ["Nhẹ và ít tiếng động", "Chậm hơn bình thường", "Không dùng sức"],
+          "answer": "Nhẹ và ít tiếng động",
+          "correctFeedback": "Chính xác, bé khép cửa nhẹ để em tiếp tục ngủ.",
+          "wrongHint": "Mục đích “để em không thức giấc” gợi ý bé cần khép cửa ra sao.",
+          "explanation": "Bé khép cửa nhẹ để em đang ngủ không thức giấc. “Khẽ” ở đây nói cách làm nhẹ, ít tiếng; câu không nói bé làm chậm hay không dùng sức.",
+          "parentGuide": "Hỏi con em đang ngủ có thể bị ảnh hưởng bởi điều gì khi cửa khép; câu cho biết bé khép cửa theo cách nào?"
+        },
+        {
+          "code": "Q3",
+          "prompt": "Hà đọc bảng chỉ đường hai lần, nhìn các mũi tên rồi ngập ngừng nhìn sang hai lối rẽ. Hà chưa biết chọn đường nào nên hỏi người lớn. “Bối rối” nghĩa là gì?",
+          "choices": [
+            "Lúng túng vì chưa biết chọn thế nào",
+            "Lo lắng vì sắp bị muộn",
+            "Ngạc nhiên vì thấy điều bất ngờ"
+          ],
+          "answer": "Lúng túng vì chưa biết chọn thế nào",
+          "correctFeedback": "Đúng, Hà chưa biết chọn hướng nào nên cảm thấy bối rối.",
+          "wrongHint": "Tìm điều Hà vẫn chưa quyết định được sau khi đọc bảng.",
+          "explanation": "Hà ngập ngừng nhìn hai lối rẽ và chưa biết chọn đường nào; các chi tiết ấy cho thấy bạn lúng túng. Đoạn không nói Hà sắp muộn hay gặp điều bất ngờ.",
+          "parentGuide": "Cùng tìm hai dấu hiệu trong đoạn về cách Hà nhìn và việc Hà chưa biết; cảm xúc nào phù hợp với cả hai?"
+        }
+      ]
+    },
+    {
+      "code": "WRAP",
+      "type": "summary",
+      "instruction": "Khi gặp từ chưa rõ, con hãy đọc phần xung quanh, tìm manh mối và thử nghĩa vào câu.",
+      "questions": []
+    }
+  ],
+  "parentGuidance": {
+    "summary": "Khi trẻ đoán nghĩa, hỏi thêm: Từ hoặc chi tiết nào trong câu đã giúp con nghĩ như vậy?",
+    "offlineActivity": "Chọn một từ quen thuộc trong cuộc trò chuyện và cùng đặt câu có manh mối giúp người nghe hiểu từ đó."
+  },
+  "metadata": {
+    "author": "Mầm Tri Thức",
+    "reviewer": null,
+    "version": 4
+  }
+}

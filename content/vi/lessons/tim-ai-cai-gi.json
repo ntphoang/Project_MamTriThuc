@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "code": "TV-RC-01-BASIC-01",
+  "locale": "vi-VN",
+  "status": "draft",
+  "skillCode": "TV-RC-01",
+  "level": "basic",
+  "estimatedMinutes": 8,
+  "title": "Tìm người hoặc vật được nhắc đến",
+  "objective": "Trẻ đọc câu hỏi, xác định cần tìm ai hoặc cái gì, rồi đối chiếu lại câu để chọn thông tin được nêu trực tiếp.",
+  "prerequisites": ["Đọc được câu đơn ngắn"],
+  "activities": [
+    {
+      "code": "INTRO",
+      "type": "worked_example",
+      "instruction": "Câu: Trên cành cây, chim sâu tìm sâu non. Câu hỏi: Con vật nào đang tìm thức ăn? Bước 1: Câu hỏi cần tìm con vật. Bước 2: Đọc lại câu và tìm tên con vật: chim sâu. Bước 3: Kiểm tra, chim sâu là con vật đang tìm sâu non.",
+      "questions": []
+    },
+    {
+      "code": "PRACTICE",
+      "type": "choice",
+      "instruction": "Đọc câu hỏi trước để biết cần tìm người, con vật hay đồ vật. Sau đó dò thông tin trong câu.",
+      "questions": [
+        {
+          "code": "Q1",
+          "prompt": "Mẹ đặt chiếc giỏ đựng ba quả cam lên bàn. Vật gì được đặt lên bàn?",
+          "choices": ["Chiếc giỏ", "Quả cam", "Chiếc đĩa"],
+          "answer": "Chiếc giỏ",
+          "correctFeedback": "Đúng, mẹ đặt chiếc giỏ lên bàn.",
+          "wrongHint": "Tìm vật đứng cùng với từ “đặt” trong câu.",
+          "explanation": "Mẹ đặt chiếc giỏ lên bàn. Quả cam ở trong giỏ; chiếc đĩa không được nhắc đến.",
+          "parentGuide": "Cùng đọc lại câu và tìm vật đi với hành động “đặt lên bàn”; quả cam nằm ở đâu?"
+        },
+        {
+          "code": "Q2",
+          "prompt": "Buổi sáng, dưới mái hiên, chú chó nằm ngủ, mèo mun nhìn ra sân còn chim sẻ mổ hạt. Con vật nào đang ngủ?",
+          "choices": ["Chú chó", "Mèo mun", "Chim sẻ"],
+          "answer": "Chú chó",
+          "correctFeedback": "Chính xác, câu nêu chú chó đang nằm ngủ.",
+          "wrongHint": "Câu hỏi hỏi về con vật, hãy tìm từ chỉ con vật trong câu.",
+          "explanation": "Chú chó nằm ngủ; mèo mun nhìn ra sân còn chim sẻ mổ hạt. Cả ba con vật đều được nhắc đến nhưng chỉ chú chó đang ngủ.",
+          "parentGuide": "Mời con ghép từng con vật được nhắc đến với hành động của nó trong câu."
+        },
+        {
+          "code": "Q3",
+          "prompt": "Lan và Mai cùng chuẩn bị đến lớp. Lan mang hộp bút, còn Mai cầm quyển vở. Ai mang hộp bút đến lớp?",
+          "choices": ["Lan", "Mai", "Lan và Mai"],
+          "answer": "Lan",
+          "correctFeedback": "Đúng, Lan là người mang hộp bút đến lớp.",
+          "wrongHint": "Tìm tên người thực hiện việc mang.",
+          "explanation": "Lan mang hộp bút; Mai cầm quyển vở. Cả hai cùng chuẩn bị đến lớp nhưng chỉ Lan mang hộp bút.",
+          "parentGuide": "Cùng dò tên từng bạn và nối với đồ vật bạn ấy mang hoặc cầm."
+        }
+      ]
+    },
+    {
+      "code": "WRAP",
+      "type": "summary",
+      "instruction": "Hãy đọc câu hỏi, tìm loại thông tin cần trả lời, rồi dò lại câu để kiểm tra.",
+      "questions": []
+    }
+  ],
+  "parentGuidance": {
+    "summary": "Khi cùng đọc một câu ngắn, hỏi trẻ đang cần tìm người, con vật hay đồ vật nào; sau đó mời trẻ chỉ ra từ làm căn cứ.",
+    "offlineActivity": "Chọn một câu trên nhãn đồ vật hoặc trong truyện, cùng tìm một người hay vật được nhắc trực tiếp."
+  },
+  "metadata": {
+    "author": "Mầm Tri Thức",
+    "reviewer": null,
+    "version": 3
+  }
+}

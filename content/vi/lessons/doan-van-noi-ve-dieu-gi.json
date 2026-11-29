@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "code": "TV-RC-03-BASIC-01",
+  "locale": "vi-VN",
+  "status": "draft",
+  "skillCode": "TV-RC-03",
+  "level": "basic",
+  "estimatedMinutes": 10,
+  "title": "Tìm ý chính của đoạn",
+  "objective": "Trẻ chọn được câu nêu ý bao quát nội dung quan trọng của một đoạn văn ngắn.",
+  "prerequisites": ["Đọc được đoạn văn hai đến ba câu", "Tìm được thông tin nêu trực tiếp"],
+  "activities": [
+    {
+      "code": "INTRO",
+      "type": "worked_example",
+      "instruction": "Đọc: Mỗi sáng, An cho cá ăn. Sau đó, bạn thay nước để bể cá luôn sạch. Bước 1: Tìm việc được kể trong hai câu. Bước 2: Gộp việc cho ăn và thay nước thành ý chung “chăm sóc cá”. Bước 3: Ý chính là An chăm sóc cá mỗi ngày.",
+      "questions": []
+    },
+    {
+      "code": "PRACTICE",
+      "type": "choice",
+      "instruction": "Chọn một câu có thể bao quát các câu trong đoạn, không chỉ kể một chi tiết nhỏ.",
+      "questions": [
+        {
+          "code": "Q1",
+          "prompt": "Hà gieo hạt đậu vào chiếc chậu nhỏ. Mỗi ngày, bạn tưới nước và đặt chậu nơi có nắng. Câu nào nêu ý chính?",
+          "choices": [
+            "Hà gieo và chăm hạt đậu trong chậu",
+            "Hà gieo hạt đậu vào chiếc chậu nhỏ",
+            "Hà đặt chậu ở nơi có nắng"
+          ],
+          "answer": "Hà gieo và chăm hạt đậu trong chậu",
+          "correctFeedback": "Đúng, câu này gộp việc gieo hạt và chăm hạt đậu.",
+          "wrongHint": "Tìm ý bao quát cả việc gieo hạt lẫn tưới nước, đặt nơi có nắng.",
+          "explanation": "Đoạn nêu Hà gieo hạt rồi tưới nước, đặt chậu nơi có nắng; câu trả lời gộp các việc đó mà không khẳng định kết quả chưa được kể.",
+          "parentGuide": "Mời con nối việc Hà gieo hạt và chăm sóc chậu đậu mỗi ngày; câu nào gộp các việc đã nêu mà không thêm kết quả?"
+        },
+        {
+          "code": "Q2",
+          "prompt": "Sân trường có một cây phượng lớn. Giờ ra chơi, bóng cây phủ xuống chỗ các bạn ngồi trò chuyện. Đoạn văn chủ yếu kể điều gì?",
+          "choices": [
+            "Bóng cây phượng phủ xuống chỗ các bạn trò chuyện",
+            "Các bạn trò chuyện trong giờ ra chơi",
+            "Cây phượng lớn đứng ở sân trường"
+          ],
+          "answer": "Bóng cây phượng phủ xuống chỗ các bạn trò chuyện",
+          "correctFeedback": "Chính xác, câu này gộp hình ảnh cây phượng và chỗ các bạn ngồi trò chuyện.",
+          "wrongHint": "Tìm ý nối chi tiết về cây với việc các bạn làm dưới bóng cây.",
+          "explanation": "Câu đầu giới thiệu cây phượng; câu sau cho biết bóng cây phủ xuống chỗ các bạn trò chuyện. Đáp án gộp hai chi tiết ấy; các lựa chọn kia chỉ nêu việc các bạn làm hoặc đặc điểm cây.",
+          "parentGuide": "Mời con chỉ ra điều được nhắc về cây và điều các bạn làm; đoạn đặt hai chi tiết ấy cạnh nhau ở đâu?"
+        },
+        {
+          "code": "Q3",
+          "prompt": "Bà ngoại trồng rau trong vườn. Bà tưới nước, nhổ cỏ và bắt sâu để luống rau xanh tốt. Câu nào nêu ý chính?",
+          "choices": [
+            "Bà chăm sóc vườn rau",
+            "Bà tưới rau để luống rau xanh tốt",
+            "Bà bắt sâu trong vườn rau"
+          ],
+          "answer": "Bà chăm sóc vườn rau",
+          "correctFeedback": "Đúng, ý chính gộp các việc bà làm để chăm vườn rau.",
+          "wrongHint": "Tìm câu bao quát cả tưới nước, nhổ cỏ và bắt sâu.",
+          "explanation": "Tưới nước, nhổ cỏ và bắt sâu đều là việc bà làm để chăm vườn rau. Hai lựa chọn kia chỉ kể một việc riêng.",
+          "parentGuide": "Mời con gom ba việc bà làm—tưới nước, nhổ cỏ và bắt sâu—rồi nói thành một ý chung về những việc ấy."
+        }
+      ]
+    },
+    {
+      "code": "WRAP",
+      "type": "summary",
+      "instruction": "Ý chính là câu bao quát điều quan trọng mà đoạn muốn nói, không phải một chi tiết riêng lẻ.",
+      "questions": []
+    }
+  ],
+  "parentGuidance": {
+    "summary": "Sau khi trẻ đọc đoạn ngắn, mời con gộp các việc hoặc chi tiết thành một câu bao quát.",
+    "offlineActivity": "Cùng kể hai việc đã làm trong ngày rồi thử nói một câu chung bao quát cả hai việc."
+  },
+  "metadata": {
+    "author": "Mầm Tri Thức",
+    "reviewer": null,
+    "version": 4
+  }
+}

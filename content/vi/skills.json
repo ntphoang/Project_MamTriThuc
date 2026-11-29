@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 2,
+  "locale": "vi-VN",
+  "status": "draft",
+  "subjectCode": "TV",
+  "skills": [
+    {
+      "code": "TV-RF-01",
+      "groupCode": "TV-RF",
+      "title": "Nhận biết âm trong tiếng nói",
+      "description": "Nhận biết và phân biệt âm đầu, vần hoặc tiếng trong từ quen thuộc.",
+      "position": 1,
+      "prerequisiteSkillCodes": []
+    },
+    {
+      "code": "TV-RF-02",
+      "groupCode": "TV-RF",
+      "title": "Kết nối âm với chữ",
+      "description": "Nối âm nghe thấy với chữ hoặc nhóm chữ tương ứng.",
+      "position": 2,
+      "prerequisiteSkillCodes": ["TV-RF-01"]
+    },
+    {
+      "code": "TV-RF-03",
+      "groupCode": "TV-RF",
+      "title": "Ghép và đọc tiếng",
+      "description": "Ghép âm đầu, vần và thanh để đọc đúng tiếng.",
+      "position": 3,
+      "prerequisiteSkillCodes": ["TV-RF-02"]
+    },
+    {
+      "code": "TV-RF-04",
+      "groupCode": "TV-RF",
+      "title": "Đọc đúng từ và cụm từ",
+      "description": "Đọc chính xác từ, cụm từ quen thuộc và từ có cấu tạo khó dần.",
+      "position": 4,
+      "prerequisiteSkillCodes": ["TV-RF-03"]
+    },
+    {
+      "code": "TV-RF-05",
+      "groupCode": "TV-RF",
+      "title": "Đọc đúng câu",
+      "description": "Đọc rõ câu và ngắt nghỉ theo dấu câu cơ bản.",
+      "position": 5,
+      "prerequisiteSkillCodes": ["TV-RF-04"]
+    },
+    {
+      "code": "TV-RF-06",
+      "groupCode": "TV-RF",
+      "title": "Đọc trôi chảy đoạn ngắn",
+      "description": "Duy trì nhịp đọc phù hợp và ít phải dừng để đánh vần.",
+      "position": 6,
+      "prerequisiteSkillCodes": ["TV-RF-05"]
+    },
+    {
+      "code": "TV-RF-07",
+      "groupCode": "TV-RF",
+      "title": "Đọc có biểu cảm",
+      "description": "Điều chỉnh giọng, nhịp và điểm nhấn phù hợp nội dung văn bản.",
+      "position": 7,
+      "prerequisiteSkillCodes": ["TV-RF-06", "TV-RC-03"]
+    },
+    {
+      "code": "TV-RF-08",
+      "groupCode": "TV-RF",
+      "title": "Sử dụng chiến lược và công cụ đọc",
+      "description": "Đọc thầm, đọc lướt hoặc đọc kĩ; dùng bìa sách, mục lục, từ điển và ghi chép để tìm, lưu thông tin.",
+      "position": 8,
+      "prerequisiteSkillCodes": ["TV-RF-05", "TV-RC-01"]
+    },
+
+    {
+      "code": "TV-RC-01",
+      "groupCode": "TV-RC",
+      "title": "Tìm thông tin được nêu trực tiếp",
+      "description": "Tìm người, sự vật, hành động, thời gian, nơi chốn hoặc chi tiết được nêu rõ.",
+      "position": 1,
+      "prerequisiteSkillCodes": ["TV-RF-05"]
+    },
+    {
+      "code": "TV-RC-02",
+      "groupCode": "TV-RC",
+      "title": "Hiểu từ trong ngữ cảnh",
+      "description": "Dùng các từ và câu xung quanh để xác định nghĩa phù hợp của một từ.",
+      "position": 2,
+      "prerequisiteSkillCodes": ["TV-RC-01"]
+    },
+    {
+      "code": "TV-RC-03",
+      "groupCode": "TV-RC",
+      "title": "Xác định ý chính",
+      "description": "Nêu hoặc chọn ý bao quát nội dung quan trọng của đoạn hay văn bản.",
+      "position": 3,
+      "prerequisiteSkillCodes": ["TV-RC-01", "TV-RC-02"]
+    },
+    {
+      "code": "TV-RC-04",
+      "groupCode": "TV-RC",
+      "title": "Sắp xếp trình tự thông tin và sự việc",
+      "description": "Xác định và sắp xếp đúng thứ tự các bước, thông tin hoặc sự việc.",
+      "position": 4,
+      "prerequisiteSkillCodes": ["TV-RC-01"]
+    },
+    {
+      "code": "TV-RC-05",
+      "groupCode": "TV-RC",
+      "title": "Hiểu nhân vật và sự việc",
+      "description": "Nhận biết đặc điểm, hành động, cảm xúc, động cơ và quan hệ giữa nhân vật, sự việc.",
+      "position": 5,
+      "prerequisiteSkillCodes": ["TV-RC-01", "TV-RC-04"]
+    },
+    {
+      "code": "TV-RC-06",
+      "groupCode": "TV-RC",
+      "title": "Nhận biết cấu trúc văn bản",
+      "description": "Nhận biết cách tổ chức như trình tự, nguyên nhân–kết quả hoặc so sánh.",
+      "position": 6,
+      "prerequisiteSkillCodes": ["TV-RC-03", "TV-RC-04"]
+    },
+    {
+      "code": "TV-RC-07",
+      "groupCode": "TV-RC",
+      "title": "Suy luận từ bằng chứng",
+      "description": "Kết hợp chi tiết trong văn bản và hiểu biết phù hợp để rút ra kết luận đơn giản.",
+      "position": 7,
+      "prerequisiteSkillCodes": ["TV-RC-03", "TV-RC-05"]
+    },
+    {
+      "code": "TV-RC-08",
+      "groupCode": "TV-RC",
+      "title": "So sánh và kết nối",
+      "description": "Chỉ ra điểm giống, khác và kết nối giữa các phần, văn bản hoặc trải nghiệm.",
+      "position": 8,
+      "prerequisiteSkillCodes": ["TV-RC-03", "TV-RC-07"]
+    },
+    {
+      "code": "TV-RC-09",
+      "groupCode": "TV-RC",
+      "title": "Hiểu thông điệp và bài học",
+      "description": "Nêu điều tác giả muốn gửi gắm hoặc bài học phù hợp dựa trên bằng chứng.",
+      "position": 9,
+      "prerequisiteSkillCodes": ["TV-RC-05", "TV-RC-07"]
+    },
+    {
+      "code": "TV-RC-10",
+      "groupCode": "TV-RC",
+      "title": "Phản hồi và đánh giá văn bản",
+      "description": "Nêu cảm nhận hoặc nhận xét có lý do về nội dung và cách thể hiện.",
+      "position": 10,
+      "prerequisiteSkillCodes": ["TV-RC-08", "TV-RC-09"]
+    },
+    {
+      "code": "TV-RC-11",
+      "groupCode": "TV-RC",
+      "title": "Tóm tắt văn bản",
+      "description": "Chọn và diễn đạt ngắn gọn các sự việc hoặc thông tin chính của văn bản.",
+      "position": 11,
+      "prerequisiteSkillCodes": ["TV-RC-03", "TV-RC-04"]
+    },
+    {
+      "code": "TV-RC-12",
+      "groupCode": "TV-RC",
+      "title": "Đọc hình ảnh, kí hiệu và số liệu",
+      "description": "Kết nối hình ảnh, kí hiệu, sơ đồ, bảng hoặc số liệu với nội dung văn bản.",
+      "position": 12,
+      "prerequisiteSkillCodes": ["TV-RC-01"]
+    },
+
+    {
+      "code": "TV-LK-01",
+      "groupCode": "TV-LK",
+      "title": "Mở rộng vốn từ theo chủ đề",
+      "description": "Hiểu và sử dụng thêm từ ngữ thuộc các chủ đề gần gũi và học tập.",
+      "position": 1,
+      "prerequisiteSkillCodes": []
+    },
+    {
+      "code": "TV-LK-02",
+      "groupCode": "TV-LK",
+      "title": "Nhận biết quan hệ nghĩa giữa các từ",
+      "description": "Nhận biết và sử dụng từ đồng nghĩa, trái nghĩa hoặc quan hệ bao quát–cụ thể.",
+      "position": 2,
+      "prerequisiteSkillCodes": ["TV-LK-01"]
+    },
+    {
+      "code": "TV-LK-03",
+      "groupCode": "TV-LK",
+      "title": "Hiểu cấu tạo và cách tạo từ",
+      "description": "Nhận biết tiếng trong từ và vận dụng một số cách tạo từ quen thuộc.",
+      "position": 3,
+      "prerequisiteSkillCodes": ["TV-LK-01"]
+    },
+    {
+      "code": "TV-LK-04",
+      "groupCode": "TV-LK",
+      "title": "Sử dụng từ chỉ sự vật, hoạt động và đặc điểm",
+      "description": "Chọn từ phù hợp để gọi tên, nêu hoạt động, trạng thái hoặc đặc điểm.",
+      "position": 4,
+      "prerequisiteSkillCodes": ["TV-LK-01"]
+    },
+    {
+      "code": "TV-LK-05",
+      "groupCode": "TV-LK",
+      "title": "Tạo câu đúng và đủ ý",
+      "description": "Tạo câu có các thành phần cần thiết và diễn đạt một ý trọn vẹn.",
+      "position": 5,
+      "prerequisiteSkillCodes": ["TV-LK-04"]
+    },
+    {
+      "code": "TV-LK-06",
+      "groupCode": "TV-LK",
+      "title": "Sử dụng kiểu câu phù hợp mục đích",
+      "description": "Sử dụng câu kể, hỏi, khiến và cảm phù hợp tình huống giao tiếp.",
+      "position": 6,
+      "prerequisiteSkillCodes": ["TV-LK-05"]
+    },
+    {
+      "code": "TV-LK-07",
+      "groupCode": "TV-LK",
+      "title": "Sử dụng dấu câu",
+      "description": "Chọn và dùng dấu câu phù hợp để thể hiện cấu trúc và mục đích câu.",
+      "position": 7,
+      "prerequisiteSkillCodes": ["TV-LK-05"]
+    },
+    {
+      "code": "TV-LK-08",
+      "groupCode": "TV-LK",
+      "title": "Liên kết câu và ý",
+      "description": "Dùng từ ngữ thay thế, nối hoặc lặp hợp lý để các câu gắn kết.",
+      "position": 8,
+      "prerequisiteSkillCodes": ["TV-LK-05", "TV-LK-07"]
+    },
+    {
+      "code": "TV-LK-09",
+      "groupCode": "TV-LK",
+      "title": "Hiểu và sử dụng cách diễn đạt giàu hình ảnh",
+      "description": "Hiểu và bước đầu sử dụng so sánh, nhân hóa, thành ngữ hoặc cách nói quen thuộc.",
+      "position": 9,
+      "prerequisiteSkillCodes": ["TV-LK-02", "TV-RC-02"]
+    },
+
+    {
+      "code": "TV-WR-01",
+      "groupCode": "TV-WR",
+      "title": "Viết chữ và trình bày rõ ràng",
+      "description": "Viết chữ đúng dạng, dễ đọc và trình bày bài viết phù hợp.",
+      "position": 1,
+      "prerequisiteSkillCodes": ["TV-RF-02"]
+    },
+    {
+      "code": "TV-WR-02",
+      "groupCode": "TV-WR",
+      "title": "Viết đúng chính tả",
+      "description": "Viết đúng tiếng, từ và đoạn ngắn theo các quy tắc chính tả phù hợp.",
+      "position": 2,
+      "prerequisiteSkillCodes": ["TV-RF-03", "TV-WR-01"]
+    },
+    {
+      "code": "TV-WR-03",
+      "groupCode": "TV-WR",
+      "title": "Viết câu rõ ý",
+      "description": "Viết câu đúng, đủ ý và dùng từ phù hợp mục đích.",
+      "position": 3,
+      "prerequisiteSkillCodes": ["TV-WR-02", "TV-LK-05"]
+    },
+    {
+      "code": "TV-WR-04",
+      "groupCode": "TV-WR",
+      "title": "Viết đoạn có trọng tâm",
+      "description": "Viết các câu liên kết, cùng phát triển một ý chính.",
+      "position": 4,
+      "prerequisiteSkillCodes": ["TV-WR-03", "TV-LK-08"]
+    },
+    {
+      "code": "TV-WR-05",
+      "groupCode": "TV-WR",
+      "title": "Viết kể chuyện",
+      "description": "Kể lại hoặc sáng tạo sự việc theo trình tự, có nhân vật và chi tiết phù hợp.",
+      "position": 5,
+      "prerequisiteSkillCodes": ["TV-WR-04", "TV-RC-04"]
+    },
+    {
+      "code": "TV-WR-06",
+      "groupCode": "TV-WR",
+      "title": "Viết miêu tả",
+      "description": "Lựa chọn và sắp xếp chi tiết để tả người, vật, cảnh hoặc hoạt động.",
+      "position": 6,
+      "prerequisiteSkillCodes": ["TV-WR-04", "TV-LK-04"]
+    },
+    {
+      "code": "TV-WR-07",
+      "groupCode": "TV-WR",
+      "title": "Viết cung cấp thông tin",
+      "description": "Trình bày thông tin hoặc hướng dẫn ngắn theo cấu trúc rõ ràng.",
+      "position": 7,
+      "prerequisiteSkillCodes": ["TV-WR-04", "TV-RC-06"]
+    },
+    {
+      "code": "TV-WR-08",
+      "groupCode": "TV-WR",
+      "title": "Viết nêu ý kiến",
+      "description": "Nêu ý kiến và đưa ra một hoặc nhiều lý do phù hợp.",
+      "position": 8,
+      "prerequisiteSkillCodes": ["TV-WR-04", "TV-RC-07"]
+    },
+    {
+      "code": "TV-WR-09",
+      "groupCode": "TV-WR",
+      "title": "Lập kế hoạch và chỉnh sửa bài viết",
+      "description": "Tìm ý, sắp xếp ý, đọc lại và chỉnh nội dung, từ ngữ, câu hoặc trình bày.",
+      "position": 9,
+      "prerequisiteSkillCodes": ["TV-WR-04"]
+    },
+    {
+      "code": "TV-WR-10",
+      "groupCode": "TV-WR",
+      "title": "Viết thể hiện tình cảm và cảm xúc",
+      "description": "Viết câu, đoạn hoặc bài ngắn bộc lộ tình cảm, cảm xúc và suy nghĩ về người, sự việc hoặc tác phẩm.",
+      "position": 10,
+      "prerequisiteSkillCodes": ["TV-WR-03", "TV-RC-05"]
+    },
+
+    {
+      "code": "TV-LI-01",
+      "groupCode": "TV-LI",
+      "title": "Nghe và thực hiện hướng dẫn",
+      "description": "Nghe, ghi nhớ và thực hiện đúng yêu cầu gồm một hoặc nhiều bước.",
+      "position": 1,
+      "prerequisiteSkillCodes": []
+    },
+    {
+      "code": "TV-LI-02",
+      "groupCode": "TV-LI",
+      "title": "Tìm thông tin được nghe trực tiếp",
+      "description": "Xác định người, sự vật, hành động, thời gian, nơi chốn hoặc chi tiết được nói rõ.",
+      "position": 2,
+      "prerequisiteSkillCodes": ["TV-LI-01"]
+    },
+    {
+      "code": "TV-LI-03",
+      "groupCode": "TV-LI",
+      "title": "Xác định nội dung chính khi nghe",
+      "description": "Nêu hoặc chọn ý bao quát của lời nói hay nội dung nghe ngắn.",
+      "position": 3,
+      "prerequisiteSkillCodes": ["TV-LI-02"]
+    },
+    {
+      "code": "TV-LI-04",
+      "groupCode": "TV-LI",
+      "title": "Sắp xếp và tóm tắt nội dung nghe",
+      "description": "Sắp xếp các ý hoặc kể lại ngắn gọn nội dung đã nghe.",
+      "position": 4,
+      "prerequisiteSkillCodes": ["TV-LI-02", "TV-LI-03"]
+    },
+    {
+      "code": "TV-LI-05",
+      "groupCode": "TV-LI",
+      "title": "Suy luận và phản hồi khi nghe",
+      "description": "Rút ra kết luận đơn giản và phản hồi phù hợp dựa trên điều đã nghe.",
+      "position": 5,
+      "prerequisiteSkillCodes": ["TV-LI-03", "TV-LI-04"]
+    },
+    {
+      "code": "TV-LI-06",
+      "groupCode": "TV-LI",
+      "title": "Nhận biết lí lẽ và bằng chứng khi nghe",
+      "description": "Nhận biết lí lẽ, dẫn chứng và mục đích thuyết phục trong lời nói phù hợp lứa tuổi.",
+      "position": 6,
+      "prerequisiteSkillCodes": ["TV-LI-03", "TV-LI-05"]
+    },
+
+    {
+      "code": "TV-SP-01",
+      "groupCode": "TV-SP",
+      "title": "Nói câu rõ ràng và phù hợp",
+      "description": "Nói đủ ý, dễ nghe và dùng từ xưng hô phù hợp tình huống.",
+      "position": 1,
+      "prerequisiteSkillCodes": ["TV-LK-05"]
+    },
+    {
+      "code": "TV-SP-02",
+      "groupCode": "TV-SP",
+      "title": "Kể lại sự việc và câu chuyện",
+      "description": "Kể lại nội dung theo trình tự với các chi tiết chính.",
+      "position": 2,
+      "prerequisiteSkillCodes": ["TV-SP-01", "TV-RC-04"]
+    },
+    {
+      "code": "TV-SP-03",
+      "groupCode": "TV-SP",
+      "title": "Miêu tả bằng lời",
+      "description": "Lựa chọn từ ngữ và chi tiết để tả người, vật, cảnh hoặc hoạt động.",
+      "position": 3,
+      "prerequisiteSkillCodes": ["TV-SP-01", "TV-LK-04"]
+    },
+    {
+      "code": "TV-SP-04",
+      "groupCode": "TV-SP",
+      "title": "Đặt câu hỏi và trả lời",
+      "description": "Đặt câu hỏi để làm rõ thông tin và trả lời đúng trọng tâm.",
+      "position": 4,
+      "prerequisiteSkillCodes": ["TV-SP-01", "TV-LI-02"]
+    },
+    {
+      "code": "TV-SP-05",
+      "groupCode": "TV-SP",
+      "title": "Trao đổi và hợp tác trong hội thoại",
+      "description": "Lắng nghe, luân phiên, nối tiếp ý và phản hồi tôn trọng trong trao đổi.",
+      "position": 5,
+      "prerequisiteSkillCodes": ["TV-SP-04", "TV-LI-05"]
+    },
+    {
+      "code": "TV-SP-06",
+      "groupCode": "TV-SP",
+      "title": "Trình bày chủ đề và ý kiến",
+      "description": "Trình bày có mở đầu, nội dung chính, kết thúc và nêu lý do phù hợp.",
+      "position": 6,
+      "prerequisiteSkillCodes": ["TV-SP-02", "TV-SP-05"]
+    },
+    {
+      "code": "TV-SP-07",
+      "groupCode": "TV-SP",
+      "title": "Thực hiện nghi thức giao tiếp",
+      "description": "Chào hỏi, giới thiệu, cảm ơn, xin lỗi, đề nghị, từ chối và phản hồi lịch sự, phù hợp đối tượng.",
+      "position": 7,
+      "prerequisiteSkillCodes": ["TV-SP-01", "TV-LI-01"]
+    }
+  ],
+  "metadata": { "author": "Mầm Tri Thức", "reviewer": null, "version": 3 }
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "code": "TV-RC-03-PRACTICE-01",
+  "locale": "vi-VN",
+  "status": "draft",
+  "skillCode": "TV-RC-03",
+  "level": "practice",
+  "estimatedMinutes": 10,
+  "title": "Chọn tiêu đề phù hợp",
+  "objective": "Trẻ chọn tiêu đề bao quát nội dung chính của đoạn, không chọn tiêu đề chỉ nhắc một chi tiết.",
+  "prerequisites": ["Đọc được đoạn hai đến ba câu", "Chọn được ý bao quát đoạn ngắn"],
+  "activities": [
+    {
+      "code": "INTRO",
+      "type": "worked_example",
+      "instruction": "Đoạn: Trên ban công, Linh trồng hành trong một chiếc hộp dài. Bạn tưới cây và cắt lá hành để mẹ nấu canh. Bước 1: Hai câu cùng nói về việc Linh trồng và chăm hành. Bước 2: Tìm tiêu đề bao quát cả việc trồng lẫn chăm cây. Bước 3: “Vườn hành nhỏ của Linh” phù hợp hơn tiêu đề chỉ kể một chi tiết.",
+      "questions": []
+    },
+    {
+      "code": "PRACTICE",
+      "type": "choice",
+      "instruction": "Tiêu đề tốt giúp người đọc đoán được nội dung chính của cả đoạn.",
+      "questions": [
+        {
+          "code": "Q1",
+          "prompt": "Mỗi chiều, Phúc cho chú thỏ ăn cỏ. Bạn thay nước và dọn chuồng để thỏ luôn khỏe. Tiêu đề nào phù hợp nhất?",
+          "choices": [
+            "Phúc chăm sóc chú thỏ mỗi chiều",
+            "Phúc cho chú thỏ ăn cỏ mỗi chiều",
+            "Chuồng của chú thỏ được dọn sạch mỗi chiều"
+          ],
+          "answer": "Phúc chăm sóc chú thỏ mỗi chiều",
+          "correctFeedback": "Đúng, tiêu đề bao quát các việc Phúc làm cho thỏ.",
+          "wrongHint": "Chọn ý bao quát cho ăn, thay nước và dọn chuồng.",
+          "explanation": "Đoạn kể Phúc cho ăn, thay nước và dọn chuồng mỗi chiều. Đáp án bao quát cả ba việc; hai lựa chọn còn lại chỉ nêu việc cho ăn hoặc dọn chuồng.",
+          "parentGuide": "Gom các việc Phúc làm mỗi chiều rồi so sánh với từng tiêu đề: tiêu đề nào bao quát cả ba việc?"
+        },
+        {
+          "code": "Q2",
+          "prompt": "Trường em đặt các thùng giấy, nhựa và lon ở góc sân. Học sinh phân loại đồ đã dùng để gửi đi tái chế. Tiêu đề nào phù hợp nhất?",
+          "choices": [
+            "Học sinh phân loại đồ đã dùng để tái chế",
+            "Các thùng phân loại ở góc sân trường",
+            "Trường em có nhiều hoạt động bảo vệ môi trường"
+          ],
+          "answer": "Học sinh phân loại đồ đã dùng để tái chế",
+          "correctFeedback": "Chính xác, tiêu đề nêu việc chính và mục đích của đoạn.",
+          "wrongHint": "Tìm hành động chung của các thùng giấy, nhựa và lon.",
+          "explanation": "Đoạn tập trung vào học sinh phân loại đồ đã dùng để gửi tái chế. Các thùng ở góc sân là chi tiết bối cảnh; nhiều hoạt động bảo vệ môi trường là phạm vi rộng hơn điều đoạn kể.",
+          "parentGuide": "Cùng tìm hoạt động học sinh làm với các đồ đã dùng; đối chiếu tiêu đề với phần bối cảnh và phạm vi đoạn."
+        },
+        {
+          "code": "Q3",
+          "prompt": "Trong ngày hội đọc sách của trường, An chọn một cuốn truyện về đại dương ở gian trưng bày rồi đọc cùng bạn dưới gốc cây. Các bạn kể cho nhau nghe điều mình thích trong truyện. Tiêu đề nào phù hợp nhất?",
+          "choices": [
+            "Các bạn cùng đọc và chia sẻ truyện trong ngày hội sách",
+            "An chọn truyện về đại dương ở gian trưng bày",
+            "Ngày hội sách có nhiều gian trưng bày"
+          ],
+          "answer": "Các bạn cùng đọc và chia sẻ truyện trong ngày hội sách",
+          "correctFeedback": "Đúng, tiêu đề bao quát hoạt động đọc và chia sẻ truyện trong ngày hội.",
+          "wrongHint": "Tìm sự kiện chung nối việc chọn truyện, đọc cùng bạn và kể điều yêu thích.",
+          "explanation": "Đoạn nối việc chọn truyện, đọc cùng bạn và chia sẻ điều yêu thích trong ngày hội sách; đáp án bao quát chuỗi hoạt động ấy. Hai lựa chọn còn lại chỉ nhắc việc chọn truyện hoặc các gian trưng bày.",
+          "parentGuide": "Cùng tìm hoạt động lặp lại hoặc nối các câu trong đoạn; tiêu đề nào bao quát cả việc đọc và chia sẻ?"
+        }
+      ]
+    },
+    {
+      "code": "WRAP",
+      "type": "summary",
+      "instruction": "Tiêu đề cần bao quát ý chính, đủ cụ thể để đúng đoạn và không chỉ lặp lại một chi tiết.",
+      "questions": []
+    }
+  ],
+  "parentGuidance": {
+    "summary": "Hỏi trẻ tiêu đề có bao quát các câu không và có chi tiết nào trong tiêu đề đoạn không hề nhắc tới không.",
+    "offlineActivity": "Cùng đọc một đoạn ngắn rồi nghĩ hai tiêu đề, sau đó chọn tiêu đề bao quát hơn."
+  },
+  "metadata": {
+    "author": "Mầm Tri Thức",
+    "reviewer": null,
+    "version": 3
+  }
+}

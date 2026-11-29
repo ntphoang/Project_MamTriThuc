@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "code": "TV-RC-03-CONSOLIDATE-01",
+  "locale": "vi-VN",
+  "status": "draft",
+  "skillCode": "TV-RC-03",
+  "level": "consolidate",
+  "estimatedMinutes": 11,
+  "title": "Tóm lược ý chính",
+  "objective": "Trẻ chọn câu tóm lược giữ được chủ thể và nội dung quan trọng của đoạn mà không thêm thông tin ngoài đoạn.",
+  "prerequisites": ["Đọc được đoạn ba câu", "Xác định được ý chính và tiêu đề phù hợp"],
+  "activities": [
+    {
+      "code": "INTRO",
+      "type": "worked_example",
+      "instruction": "Đoạn: Đội trực nhật nhặt lá ở sân. Các bạn gom lá vào thùng ủ để làm phân cho vườn trường. Nhờ vậy, sân sạch và vườn có thêm phân hữu cơ. Bước 1: Giữ chủ thể là đội trực nhật. Bước 2: Gộp các việc và kết quả liên quan. Bước 3: Tóm lược: “Đội trực nhật gom lá để giữ sân sạch và làm phân cho vườn.” Không cần kể từng chiếc lá hay thêm lợi ích đoạn chưa nói.",
+      "questions": []
+    },
+    {
+      "code": "PRACTICE",
+      "type": "choice",
+      "instruction": "Chọn câu ngắn gọn giữ được điều quan trọng nhất và không thêm điều đoạn chưa nêu.",
+      "questions": [
+        {
+          "code": "Q1",
+          "prompt": "Câu lạc bộ khoa học làm chong chóng từ giấy đã dùng một mặt. Các bạn thử đặt chong chóng ở nhiều chỗ có gió. Nhóm ghi lại nơi chong chóng quay nhanh nhất. Câu nào tóm lược đoạn?",
+          "choices": [
+            "Nhóm chế tạo và thử chong chóng giấy rồi ghi kết quả",
+            "Nhóm ghi lại nơi chong chóng quay nhanh nhất",
+            "Câu lạc bộ khoa học thử nhiều thí nghiệm về gió"
+          ],
+          "answer": "Nhóm chế tạo và thử chong chóng giấy rồi ghi kết quả",
+          "correctFeedback": "Đúng, câu này gộp được việc thử và ghi kết quả.",
+          "wrongHint": "Chọn câu giữ cả hoạt động chính lẫn việc nhóm làm với kết quả.",
+          "explanation": "Đoạn kể nhóm làm chong chóng, thử ở nhiều chỗ có gió và ghi nơi quay nhanh nhất. Lựa chọn “ghi lại nơi chong chóng quay nhanh nhất” chỉ nêu một kết quả; lựa chọn “thử nhiều thí nghiệm về gió” mở rộng sang thí nghiệm không có trong đoạn.",
+          "parentGuide": "Gom việc làm chong chóng, thử ở nhiều chỗ và ghi kết quả; lựa chọn nào bao quát mà không mở rộng sang thí nghiệm khác?"
+        },
+        {
+          "code": "Q2",
+          "prompt": "Ngày nắng, My đặt một bát nước sạch ở góc mát cho chú chim thường ghé ban công. Bạn thay nước mỗi sáng và rửa bát thường xuyên. Câu nào tóm lược đúng?",
+          "choices": [
+            "My chuẩn bị và giữ bát nước sạch cho chim ghé ban công",
+            "My thay nước sạch trong bát mỗi sáng",
+            "My chăm sóc mọi con chim ở khu phố"
+          ],
+          "answer": "My chuẩn bị và giữ bát nước sạch cho chim ghé ban công",
+          "correctFeedback": "Chính xác, câu tóm lược giữ lại việc My làm và mục đích chăm chim.",
+          "wrongHint": "Gom việc đặt nước, thay nước và rửa bát thành một ý chung.",
+          "explanation": "Đoạn kể My đặt nước, thay nước và rửa bát cho chú chim ghé ban công. Thay nước là một chi tiết; đoạn không nói My chăm sóc chim ở nơi khác.",
+          "parentGuide": "Cùng nối việc đặt nước, thay nước và rửa bát; lựa chọn nào giữ đúng người, con chim và phạm vi đoạn?"
+        },
+        {
+          "code": "Q3",
+          "prompt": "Lớp 4A muốn giảm giấy bỏ đi. Các bạn dùng mặt giấy còn trống để vẽ nháp, rồi phân loại giấy đã dùng để gửi tái chế. Câu nào nêu đúng ý chính?",
+          "choices": [
+            "Lớp 4A dùng lại giấy theo hai cách để giảm giấy bỏ đi",
+            "Lớp 4A dùng mặt giấy trống để vẽ nháp",
+            "Lớp 4A phân loại giấy cũ để gửi tái chế"
+          ],
+          "answer": "Lớp 4A dùng lại giấy theo hai cách để giảm giấy bỏ đi",
+          "correctFeedback": "Đúng, câu này bao quát hai cách lớp dùng để giảm giấy bỏ đi.",
+          "wrongHint": "Nối việc dùng mặt giấy trống với việc phân loại giấy đã dùng.",
+          "explanation": "Đáp án giữ mục đích giảm giấy bỏ đi và cho biết lớp dùng lại giấy theo hai cách. Lựa chọn về mặt giấy trống chỉ nêu một cách; lựa chọn về phân loại giấy cũ cũng chỉ nêu cách còn lại.",
+          "parentGuide": "Tìm mục đích ở câu đầu và hai cách lớp thực hiện; câu nào tóm lược được mục đích chung cùng các việc ấy?"
+        }
+      ]
+    },
+    {
+      "code": "WRAP",
+      "type": "summary",
+      "instruction": "Một câu tóm lược tốt giữ chủ thể và ý quan trọng, ngắn hơn đoạn, không bỏ sót trọng tâm hoặc thêm điều không có.",
+      "questions": []
+    }
+  ],
+  "parentGuidance": {
+    "summary": "Mời trẻ nói lại đoạn bằng một câu, rồi kiểm tra câu đó giữ được ai làm gì và có thêm điều nào không có trong đoạn không.",
+    "offlineActivity": "Cùng đọc hướng dẫn ngắn hoặc mẩu tin và thử tóm lược bằng một câu của mình."
+  },
+  "metadata": {
+    "author": "Mầm Tri Thức",
+    "reviewer": null,
+    "version": 3
+  }
+}

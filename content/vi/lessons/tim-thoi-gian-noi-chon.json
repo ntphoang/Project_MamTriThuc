@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "code": "TV-RC-01-CONSOLIDATE-01",
+  "locale": "vi-VN",
+  "status": "draft",
+  "skillCode": "TV-RC-01",
+  "level": "consolidate",
+  "estimatedMinutes": 10,
+  "title": "Tìm thời gian và nơi chốn",
+  "objective": "Trẻ xác định được thời gian hoặc nơi chốn được nêu trực tiếp trong câu hay đoạn ngắn.",
+  "prerequisites": [
+    "Đọc được đoạn hai đến ba câu",
+    "Tìm được người, vật và hành động được nêu trực tiếp"
+  ],
+  "activities": [
+    {
+      "code": "INTRO",
+      "type": "worked_example",
+      "instruction": "Đọc: Chiều thứ bảy, Mai cùng bố đến thư viện. Hai bố con chọn sách ở phòng thiếu nhi. Bước 1: Gạch dưới từ chỉ thời gian: chiều thứ bảy. Bước 2: Tìm nơi Mai và bố đến: thư viện. Bước 3: Tách nơi đến với nơi chọn sách: phòng thiếu nhi.",
+      "questions": []
+    },
+    {
+      "code": "PRACTICE",
+      "type": "choice",
+      "instruction": "Đọc câu hỏi để phân biệt thời gian và nơi chốn; đoạn có thể nêu nhiều nơi khác nhau.",
+      "questions": [
+        {
+          "code": "Q1",
+          "prompt": "Sáng chủ nhật, gia đình Vy ăn sáng ở nhà. Đến buổi chiều, cả nhà đi dạo ở công viên. Khi nào gia đình Vy đi dạo?",
+          "choices": ["Buổi chiều", "Sáng chủ nhật", "Buổi tối"],
+          "answer": "Buổi chiều",
+          "correctFeedback": "Đúng, gia đình đi dạo vào buổi chiều.",
+          "wrongHint": "Cùng ghép từng mốc thời gian với việc gia đình làm lúc đó.",
+          "explanation": "Gia đình ăn sáng vào sáng chủ nhật, nhưng đi dạo vào buổi chiều. Buổi tối không được nhắc đến.",
+          "parentGuide": "Trong đoạn có hai mốc thời gian; cùng gắn từng mốc với hoạt động tương ứng rồi tìm lúc đi dạo."
+        },
+        {
+          "code": "Q2",
+          "prompt": "Sau giờ học, Nam ghé cửa hàng sách gần trường rồi về nhà. Nam ghé nơi nào?",
+          "choices": ["Cửa hàng sách gần trường", "Trường học", "Nhà của Nam"],
+          "answer": "Cửa hàng sách gần trường",
+          "correctFeedback": "Chính xác, đó là nơi Nam ghé.",
+          "wrongHint": "Tìm cụm từ chỉ địa điểm sau từ “ghé”.",
+          "explanation": "Nam ghé cửa hàng sách. Trường học chỉ là mốc gần đó; nhà là nơi Nam về sau.",
+          "parentGuide": "Cùng phân biệt nơi Nam ghé với địa điểm chỉ dùng làm mốc và nơi Nam đến sau đó."
+        },
+        {
+          "code": "Q3",
+          "prompt": "Buổi chiều, các bạn đá cầu ở sân sau rồi vào lớp uống nước. Các bạn đá cầu ở đâu?",
+          "choices": ["Ở sân sau", "Trong lớp", "Buổi chiều"],
+          "answer": "Ở sân sau",
+          "correctFeedback": "Đúng, sân sau là nơi các bạn đá cầu.",
+          "wrongHint": "Chú ý câu hỏi hỏi nơi diễn ra việc đá cầu, không phải việc uống nước.",
+          "explanation": "Đoạn có hai địa điểm: đá cầu ở sân sau, uống nước trong lớp. Câu hỏi chỉ hỏi nơi đá cầu.",
+          "parentGuide": "Hỏi con cần tìm nơi diễn ra việc đá cầu hay uống nước; cùng ghép đúng địa điểm với hoạt động được hỏi."
+        }
+      ]
+    },
+    {
+      "code": "WRAP",
+      "type": "summary",
+      "instruction": "Các từ chỉ thời gian thường trả lời “khi nào?”, còn từ chỉ nơi chốn trả lời “ở đâu?”. Hãy kiểm tra đúng sự việc được hỏi.",
+      "questions": []
+    }
+  ],
+  "parentGuidance": {
+    "summary": "Mời trẻ tìm từ chỉ thời gian và nơi chốn, rồi kiểm tra chúng thuộc đúng hành động đang được hỏi.",
+    "offlineActivity": "Kể lại một chuyến đi bằng hai câu, nêu rõ khi nào và gia đình đã đến đâu."
+  },
+  "metadata": {
+    "author": "Mầm Tri Thức",
+    "reviewer": null,
+    "version": 1
+  }
+}

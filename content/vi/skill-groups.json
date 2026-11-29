@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "locale": "vi-VN",
+  "status": "draft",
+  "subjectCode": "TV",
+  "progressionStages": [
+    { "code": "familiarize", "title": "Làm quen", "position": 1 },
+    { "code": "practice", "title": "Luyện tập", "position": 2 },
+    { "code": "consolidate", "title": "Củng cố", "position": 3 },
+    { "code": "extend", "title": "Nâng cao", "position": 4 }
+  ],
+  "groups": [
+    {
+      "code": "TV-RF",
+      "title": "Nền tảng đọc",
+      "description": "Nhận biết hệ thống âm chữ, đọc đúng và tiến tới đọc trôi chảy, diễn cảm.",
+      "curriculumStrands": ["Đọc"],
+      "position": 1
+    },
+    {
+      "code": "TV-RC",
+      "title": "Đọc hiểu",
+      "description": "Tìm, kết nối, suy luận và phản hồi thông tin trong văn bản.",
+      "curriculumStrands": ["Đọc"],
+      "position": 2
+    },
+    {
+      "code": "TV-LK",
+      "title": "Từ vựng và sử dụng tiếng Việt",
+      "description": "Hiểu và sử dụng từ, câu, dấu câu cùng các phương tiện liên kết phù hợp ngữ cảnh.",
+      "curriculumStrands": ["Đọc", "Viết", "Nói", "Nghe"],
+      "position": 3
+    },
+    {
+      "code": "TV-WR",
+      "title": "Viết",
+      "description": "Viết đúng, rõ ý và tạo lập các kiểu văn bản ngắn phù hợp mục đích.",
+      "curriculumStrands": ["Viết"],
+      "position": 4
+    },
+    {
+      "code": "TV-LI",
+      "title": "Nghe hiểu",
+      "description": "Nghe để thực hiện yêu cầu, nắm thông tin, nội dung chính và phản hồi phù hợp.",
+      "curriculumStrands": ["Nghe"],
+      "position": 5
+    },
+    {
+      "code": "TV-SP",
+      "title": "Nói và trình bày",
+      "description": "Nói rõ ý, kể, tả, trao đổi và trình bày quan điểm phù hợp tình huống.",
+      "curriculumStrands": ["Nói"],
+      "position": 6
+    }
+  ],
+  "metadata": { "author": "Mầm Tri Thức", "reviewer": null, "version": 2 }
+}

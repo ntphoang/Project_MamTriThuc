@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "code": "TV-RC-01-PRACTICE-01",
+  "locale": "vi-VN",
+  "status": "draft",
+  "skillCode": "TV-RC-01",
+  "level": "practice",
+  "estimatedMinutes": 9,
+  "title": "Tìm hành động trong câu",
+  "objective": "Trẻ tìm được hành động được nói rõ và xác định đúng người hoặc vật thực hiện hành động đó.",
+  "prerequisites": ["Đọc được câu đơn ngắn", "Tìm được người hoặc vật được nhắc trực tiếp"],
+  "activities": [
+    {
+      "code": "INTRO",
+      "type": "worked_example",
+      "instruction": "Câu: Trước giờ học, Bình xếp sách vào cặp. Câu hỏi: Bình làm gì? Bước 1: Câu hỏi cần tìm hành động. Bước 2: Dò phần nói về Bình. Bước 3: Hành động là xếp sách vào cặp.",
+      "questions": []
+    },
+    {
+      "code": "PRACTICE",
+      "type": "choice",
+      "instruction": "Tìm đúng hành động được nêu trong câu và chú ý ai hoặc vật nào thực hiện hành động.",
+      "questions": [
+        {
+          "code": "Q1",
+          "prompt": "Sau cơn mưa, bác bảo vệ quét lá ướt để dọn sân rồi mở cổng trường. Cô lao công gom lá khô gần bồn cây. Hành động nào bác bảo vệ làm để dọn lá trên sân?",
+          "choices": [
+            "Bác bảo vệ quét lá ướt",
+            "Bác bảo vệ mở cổng trường",
+            "Cô lao công gom lá khô"
+          ],
+          "answer": "Bác bảo vệ quét lá ướt",
+          "correctFeedback": "Đúng, bác bảo vệ quét lá ướt trên sân.",
+          "wrongHint": "Tìm cụm từ chỉ việc bác bảo vệ thực hiện.",
+          "explanation": "Bác bảo vệ quét lá ướt để dọn sân. Bác mở cổng là việc khác; cô lao công cũng gom lá nhưng là người khác và ở gần bồn cây.",
+          "parentGuide": "Mời con tìm hai hành động liên quan đến lá rồi ghép mỗi hành động với đúng người thực hiện."
+        },
+        {
+          "code": "Q2",
+          "prompt": "Trên bàn có chiếc đồng hồ nhỏ và quyển lịch. Đồng hồ điểm mười giờ, báo đến giờ nghỉ; cô giáo mở lịch xem ngày. Vật nào báo giờ nghỉ?",
+          "choices": ["Chiếc đồng hồ nhỏ", "Quyển lịch", "Cái bàn"],
+          "answer": "Chiếc đồng hồ nhỏ",
+          "correctFeedback": "Chính xác, câu nói chiếc đồng hồ báo giờ nghỉ.",
+          "wrongHint": "Tìm vật gắn với hành động “báo”.",
+          "explanation": "Đồng hồ điểm mười giờ và báo giờ nghỉ; quyển lịch dùng để xem ngày, còn bàn là nơi đặt hai vật.",
+          "parentGuide": "Cùng ghép từng vật với việc được kể gần nó trong câu; từ hoặc cụm từ nào giúp con xác định công dụng của mỗi vật?"
+        },
+        {
+          "code": "Q3",
+          "prompt": "Trong giờ đọc sách, cô giáo đọc truyện cho cả lớp nghe rồi xếp sách vào tủ. Sau khi đọc, cô giáo đã làm gì với sách?",
+          "choices": ["Xếp sách vào tủ", "Phát sách cho cả lớp", "Mang sách về nhà"],
+          "answer": "Xếp sách vào tủ",
+          "correctFeedback": "Chính xác, sau khi đọc cô giáo xếp sách vào tủ.",
+          "wrongHint": "Dò phần đứng sau tên “cô giáo”.",
+          "explanation": "Đoạn nói cô giáo xếp sách vào tủ sau khi đọc. Phát sách và mang sách về nhà đều là hành động có thể liên quan đến sách nhưng không được nêu.",
+          "parentGuide": "Cùng dò lại việc cô giáo làm sau khi đọc; hành động nào trong các lựa chọn có căn cứ ở câu?"
+        }
+      ]
+    },
+    {
+      "code": "WRAP",
+      "type": "summary",
+      "instruction": "Khi tìm hành động, hãy dò lại câu và ghép hành động với đúng người hoặc vật thực hiện.",
+      "questions": []
+    }
+  ],
+  "parentGuidance": {
+    "summary": "Hỏi trẻ: Ai làm việc gì? Sau khi trẻ trả lời, mời con tìm cụm từ trong câu làm căn cứ.",
+    "offlineActivity": "Quan sát một việc trong nhà và cùng nói thành câu gồm người thực hiện và hành động."
+  },
+  "metadata": {
+    "author": "Mầm Tri Thức",
+    "reviewer": null,
+    "version": 3
+  }
+}
