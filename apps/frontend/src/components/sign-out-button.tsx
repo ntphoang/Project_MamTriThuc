@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { router } from 'expo-router';
 import { Button, InlineMessage, Stack } from '../design-system/components';
 import { logoutParent } from '../services/auth-service';
+import { clearLearningSession } from '../services/learning-session-storage';
 
 export function SignOutButton() {
   const [error, setError] = useState('');
@@ -13,6 +14,7 @@ export function SignOutButton() {
 
     try {
       await logoutParent();
+      await clearLearningSession();
       router.replace('/auth/login');
     } catch (signOutError) {
       setError((signOutError as Error).message);

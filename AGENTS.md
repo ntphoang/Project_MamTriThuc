@@ -21,6 +21,13 @@
 
 ## Cách làm việc
 
+### Quản lý GitHub trong mọi phiên làm việc
+
+- Tạo nhánh `feat/...` hoặc `fix/...` cho thay đổi chức năng; chia commit theo trách nhiệm bằng Conventional Commits.
+- Sau khi kiểm tra pass, push nhánh lên GitHub và cập nhật `dev` khi thay đổi đã sẵn sàng tích hợp. `main` chỉ nhận bản chính thức đã nghiệm thu.
+- Trước và sau khi push, kiểm tra branch, remote, commit, file chưa theo dõi và tình trạng đồng bộ. Không commit `.env`, credential, token hoặc dữ liệu thử thật.
+- Ghi link nhánh/commit và link chạy local trong báo cáo cuối; không tuyên bố đã push khi chưa kiểm tra remote.
+
 Trước mỗi milestone phải nêu: mục tiêu, người dùng, quyết định, giả định, phụ thuộc/credential, phạm vi, ngoài phạm vi và acceptance criteria. Sau milestone phải nêu: file thay đổi, test/build, rủi ro, luồng dữ liệu và đúng một bước tiếp theo.
 
 Nếu yêu cầu mới làm thay đổi phạm vi, auth, dữ liệu, schema hoặc stack, phải dừng để chốt tài liệu trước.
