@@ -11,11 +11,12 @@
 
 - Mobile-first, online-first; hỗ trợ iOS, Android và web responsive.
 - Dữ liệu trẻ tối thiểu; thông tin nhạy cảm cần mục đích, consent, parent gate và cơ chế xóa.
-- Phụ huynh là chủ sở hữu hồ sơ trẻ; trẻ không tự đăng ký tài khoản.
+- V1 một tài khoản phụ huynh dùng cho một trẻ; trẻ không tự đăng ký tài khoản. Không bắt buộc chọn hồ sơ, liên kết thiết bị hoặc Parent Gate để vào học.
 - Domain và business rule không nằm trong UI component; API không gọi trực tiếp từ component.
 - Không dùng dữ liệu giả làm production; nội dung AI phải được người duyệt trước khi publish.
-- Trước khi code: cập nhật yêu cầu, quyết định, backlog và acceptance criteria.
+- Trước khi code: cập nhật yêu cầu, quyết định và acceptance criteria trong `docs/PROJECT.md`; ý tưởng hoãn ở `docs/FUTURE.md`.
 - Mỗi milestone phải có typecheck, test, build, responsive check và bằng chứng trong `docs/`.
+- Khi triển khai UI đã có frame Figma duyệt, đối chiếu frame/node trực tiếp. Luồng V1 mới chưa có frame riêng; giữ token và ghi khác biệt có chủ đích ở `docs/05-decisions.md`.
 - Không đưa secret vào source code hoặc chat. Không dùng service-role key ở client.
 
 ## Cách làm việc
@@ -23,6 +24,17 @@
 Trước mỗi milestone phải nêu: mục tiêu, người dùng, quyết định, giả định, phụ thuộc/credential, phạm vi, ngoài phạm vi và acceptance criteria. Sau milestone phải nêu: file thay đổi, test/build, rủi ro, luồng dữ liệu và đúng một bước tiếp theo.
 
 Nếu yêu cầu mới làm thay đổi phạm vi, auth, dữ liệu, schema hoặc stack, phải dừng để chốt tài liệu trước.
+
+### Báo cáo tiến độ trong mọi phản hồi
+
+Mọi phản hồi cuối cùng phải kết thúc bằng khối ngắn gồm:
+
+- `Tiến độ chặng`: thanh tiến trình, phần trăm và tên chặng hiện tại.
+- `Tiến độ dự án`: thanh tiến trình và phần trăm tổng thể.
+- `Đã làm`: kết quả vừa hoàn thành hoặc trạng thái vừa xác nhận.
+- `Tiếp theo`: tối đa 3 việc theo thứ tự ưu tiên, trong đó chỉ rõ một việc cần làm ngay.
+
+Chỉ tính phần trăm từ acceptance criteria và bằng chứng trong `docs/`; không tăng tiến độ theo cảm tính. Nếu phản hồi không tạo thay đổi dự án, giữ nguyên phần trăm và ghi rõ đây chỉ là tư vấn/trạng thái.
 
 ## Chuẩn code
 
@@ -45,6 +57,6 @@ Nếu yêu cầu mới làm thay đổi phạm vi, auth, dữ liệu, schema ho�
 
 ## Tài liệu nguồn
 
-- `docs/01-product.md`: sản phẩm, MVP, UX và phạm vi.
-- `docs/02-architecture.md`: domain, dữ liệu, API, quyền và roadmap kỹ thuật.
+- `docs/PROJECT.md`: sản phẩm V1, route, kiến trúc, dữ liệu, nghiệm thu và trạng thái.
 - `docs/03-design-system.md`: token, component, shell, responsive và accessibility.
+- `docs/FUTURE.md`: ý tưởng và cách triển khai các chức năng hoãn sau V1.

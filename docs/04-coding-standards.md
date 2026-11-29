@@ -50,10 +50,10 @@ Comment giải thích lý do, không mô tả lại code hiển nhiên:
 // clientAttemptId prevents duplicate results after a network retry.
 ```
 
-TODO/FIXME phải có mã backlog:
+TODO/FIXME phải có mã việc trong `FUTURE.md` hoặc `PROJECT.md`:
 
 ```ts
-// TODO(MVP-12): Add parent recommendation override.
+// TODO(FUTURE-LEARNING): Add a reviewed recommendation rule.
 ```
 
 ## API, database và test
