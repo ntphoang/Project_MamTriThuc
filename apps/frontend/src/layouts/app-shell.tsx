@@ -1,16 +1,6 @@
 import type { ComponentType, ReactNode } from 'react';
-import {
-  ArrowLeft,
-  Books,
-  ChartLineUp,
-  Gear,
-  House,
-  MapTrifold,
-  Plant,
-  SquaresFour,
-  UserCircle,
-  UsersThree,
-} from 'phosphor-react-native';
+import { router } from 'expo-router';
+import { ArrowLeft, Books, ChartLineUp, Gear, House } from 'phosphor-react-native';
 import type { IconWeight } from 'phosphor-react-native';
 import {
   Image,
@@ -31,16 +21,10 @@ type NavigationItem = {
   label: string;
   icon: ComponentType<{ size?: number; color?: string; weight?: IconWeight }>;
 };
-const childItems: NavigationItem[] = [
-  { key: 'today', label: 'Hôm nay', icon: House },
-  { key: 'path', label: 'Hành trình', icon: MapTrifold },
-  { key: 'library', label: 'Thư viện', icon: Books },
-  { key: 'profile', label: 'Hồ sơ', icon: UserCircle },
-];
-const parentItems: NavigationItem[] = [
-  { key: 'overview', label: 'Tổng quan', icon: SquaresFour },
-  { key: 'children', label: 'Hồ sơ trẻ', icon: UsersThree },
-  { key: 'reports', label: 'Báo cáo', icon: ChartLineUp },
+const learningItems: NavigationItem[] = [
+  { key: 'home', label: 'Trang chủ', icon: House },
+  { key: 'lessons', label: 'Bài học', icon: Books },
+  { key: 'stats', label: 'Thống kê', icon: ChartLineUp },
   { key: 'settings', label: 'Cài đặt', icon: Gear },
 ];
 export function Header({
@@ -58,7 +42,11 @@ export function Header({
         {onBack && <IconButton icon={ArrowLeft} accessibilityLabel="Quay lại" onPress={onBack} />}
         {!onBack ? (
           <View style={styles.brandMark} accessible accessibilityLabel="Logo Mầm Tri Thức">
-            <Plant size={sizes.iconLg} color={colors.primary} weight="duotone" />
+            <Image
+              source={brandMark}
+              style={styles.headerBrandImage}
+              accessibilityLabel="Logo Mầm Tri Thức"
+            />
           </View>
         ) : null}
         <View style={styles.headerCopy}>
@@ -257,43 +245,29 @@ export function AuthLayout({ children }: { children: ReactNode }) {
     </ScreenContainer>
   );
 }
-export function ChildLayout({
+export function LearningLayout({
   children,
-  activeKey = 'today',
-  onSelect = () => undefined,
+  activeKey,
+  title,
+  description,
 }: {
   children: ReactNode;
-  activeKey?: string;
-  onSelect?: (key: string) => void;
+  activeKey: 'home' | 'lessons' | 'stats' | 'settings';
+  title: string;
+  description?: string;
 }) {
   return (
     <Shell
-      title="Chào buổi sáng, Bé An"
-      description="Mình cùng học một chút nhé."
-      items={childItems}
+      title={title}
+      description={description}
+      items={learningItems}
       activeKey={activeKey}
-      onSelect={onSelect}
-    >
-      {children}
-    </Shell>
-  );
-}
-export function ParentLayout({
-  children,
-  activeKey = 'overview',
-  onSelect = () => undefined,
-}: {
-  children: ReactNode;
-  activeKey?: string;
-  onSelect?: (key: string) => void;
-}) {
-  return (
-    <Shell
-      title="Tổng quan của Bé An"
-      description="Hoạt động gần đây"
-      items={parentItems}
-      activeKey={activeKey}
-      onSelect={onSelect}
+      onSelect={(key) => {
+        if (key === 'home') router.push('/learn/home');
+        if (key === 'lessons') router.push('/learn');
+        if (key === 'stats') router.push('/learn/stats');
+        if (key === 'settings') router.push('/learn/settings');
+      }}
     >
       {children}
     </Shell>
@@ -329,6 +303,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     backgroundColor: colors.primarySoft,
   },
+  headerBrandImage: { width: 40, height: 40, resizeMode: 'contain' },
   headerCopy: { flex: 1, gap: spacing[1] },
   sidebar: {
     width: 248,

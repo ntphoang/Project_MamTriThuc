@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "code": "BAD",
+  "locale": "vi-VN",
+  "status": "published",
+  "skillCode": "TV-RC-01",
+  "level": "basic",
+  "estimatedMinutes": 2,
+  "title": "Bad",
+  "objective": "Bad",
+  "prerequisites": [],
+  "activities": [],
+  "parentGuidance": {},
+  "metadata": { "author": "test", "reviewer": null, "version": 1 }
+}

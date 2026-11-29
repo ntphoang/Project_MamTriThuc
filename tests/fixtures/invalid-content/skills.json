@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "locale": "vi-VN",
+  "status": "draft",
+  "subjectCode": "TV",
+  "skills": [{ "code": "TV-RC-01", "title": "Test", "position": 1 }],
+  "metadata": { "author": "test", "reviewer": null, "version": 1 }
+}

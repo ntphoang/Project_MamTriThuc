@@ -11,8 +11,11 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "eslint .",
     "format:check": "prettier --check .",
+    "test": "npm run build:backend && node --test tests/v1-api-routes.test.mjs",
     "build:backend": "npm run build --workspace @mam-tri-thuc/backend",
-    "build:frontend": "npm run build --workspace @mam-tri-thuc/frontend"
+    "build:frontend": "npm run build --workspace @mam-tri-thuc/frontend",
+    "content:validate": "node tools/validate-content.mjs",
+    "content:validate:invalid": "node tools/validate-content.mjs tests/fixtures/invalid-content"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",

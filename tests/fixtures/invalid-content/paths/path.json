@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "code": "PATH",
+  "locale": "vi-VN",
+  "status": "draft",
+  "title": "Test",
+  "skillCodes": ["TV-RC-MISSING"],
+  "metadata": { "author": "test", "reviewer": null, "version": 1 }
+}
