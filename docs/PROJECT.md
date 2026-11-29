@@ -2,7 +2,7 @@
 
 ## Sản phẩm
 
-Ứng dụng học tại nhà cho trẻ tiểu học Việt Nam. V1 dùng **một tài khoản phụ huynh cho một trẻ**. Sau đăng nhập, mở Trang chủ và chọn **môn → kỹ năng → bài học đã phát hành**. Trẻ có thể học và lưu tiến độ; phụ huynh xem Thống kê và đăng xuất ở Cài đặt. Không leaderboard, quảng cáo trong khu vực trẻ, chat công khai hoặc nội dung AI tự xuất bản.
+Ứng dụng học tại nhà cho trẻ tiểu học Việt Nam. V1 dùng **một tài khoản phụ huynh cho một trẻ**. Sau đăng nhập, Trang chủ giúp bắt đầu hoặc tiếp tục học nhanh; tab Bài học dùng để chọn **môn → kỹ năng → bài học đã phát hành**. Trẻ có thể học và lưu tiến độ; phụ huynh xem Thống kê và đăng xuất ở Cài đặt. Không leaderboard, quảng cáo trong khu vực trẻ, chat công khai hoặc nội dung AI tự xuất bản.
 
 Hiện chỉ Tiếng Việt có bài đã phát hành. Toán và Tiếng Anh hiển thị trạng thái chưa có bài, không dùng dữ liệu giả. Tên kỹ năng trong API danh sách chưa có, nên UI hiện dùng mã kỹ năng; cần đổi sang tên từ nội dung đã duyệt.
 

@@ -1,6 +1,6 @@
 # Quyết định hiện hành
 
-- **29/11/2026 — V1 một trẻ:** một tài khoản phụ huynh dùng cho một trẻ. Sau login vào Trang chủ; chọn môn → kỹ năng → bài. Bốn mục: Trang chủ, Bài học, Thống kê, Cài đặt. Tài khoản chưa có hồ sơ được tạo hồ sơ học tối thiểu `Người học`. Dữ liệu nhiều hồ sơ cũ giữ nguyên; chưa ép constraint một trẻ trong database để tránh mất dữ liệu.
+- **29/11/2026 — V1 một trẻ:** một tài khoản phụ huynh dùng cho một trẻ. Sau login vào Trang chủ để học nhanh; tab Bài học cho phép chọn môn → kỹ năng → bài. Bốn mục: Trang chủ, Bài học, Thống kê, Cài đặt. Tài khoản chưa có hồ sơ được tạo hồ sơ học tối thiểu `Người học`. Dữ liệu nhiều hồ sơ cũ giữ nguyên; chưa ép constraint một trẻ trong database để tránh mất dữ liệu.
 - **29/11/2026 — Code V1 gọn:** gỡ route/API local cho nhiều trẻ, liên kết thiết bị, Parent Gate và admin console; giữ migration đã áp dụng và nguồn bài đã phát hành. Không DROP bảng/dữ liệu Supabase. Ý tưởng triển khai sau được gom tại `FUTURE.md`.
 - **Thiết kế:** dùng token tại `03-design-system.md`, Phosphor cho icon chức năng, logo gốc trong heading. Figma Mobile P0 trước V1 vẫn là tài liệu hình ảnh; luồng V1 mới chưa có frame duyệt riêng nên chưa xác nhận pixel fidelity.
 - **Bảo mật:** Supabase Auth, backend Bearer guard fail-closed, RLS/ownership của schema hiện có, không log token/password hoặc đưa service-role key vào client.
