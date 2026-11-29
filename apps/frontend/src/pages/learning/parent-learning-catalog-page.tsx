@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { ArrowLeft, BookOpen, Calculator, Globe } from 'phosphor-react-native';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { LessonIllustration } from '../../components/lesson-illustration';
 import {
   AppText,
   Button,
@@ -16,9 +17,24 @@ import { LearningLayout } from '../../layouts/app-shell';
 
 type SubjectCode = 'TV' | 'TOAN' | 'EN';
 const subjects = [
-  { code: 'TV', name: 'Tiếng Việt', icon: BookOpen },
-  { code: 'TOAN', name: 'Toán', icon: Calculator },
-  { code: 'EN', name: 'Tiếng Anh', icon: Globe },
+  {
+    code: 'TV',
+    name: 'Tiếng Việt',
+    description: 'Đọc và hiểu những câu chuyện gần gũi.',
+    icon: BookOpen,
+  },
+  {
+    code: 'TOAN',
+    name: 'Toán',
+    description: 'Khám phá con số và cách giải quyết vấn đề.',
+    icon: Calculator,
+  },
+  {
+    code: 'EN',
+    name: 'Tiếng Anh',
+    description: 'Làm quen từ ngữ và giao tiếp đơn giản.',
+    icon: Globe,
+  },
 ] as const;
 
 export default function ParentLearningCatalogPage() {
@@ -43,16 +59,15 @@ export default function ParentLearningCatalogPage() {
           <AppText variant="heading2" accessibilityRole="header">
             Chọn môn học
           </AppText>
-          {subjects.map(({ code, name, icon }) => {
+          {subjects.map(({ code, name, description, icon }) => {
             const isAvailable = availableSubjects.has(code);
             return (
               <Card key={code} tone="outlined">
                 <AppText variant="heading3">{name}</AppText>
-                <AppText color={colors.textSecondary}>
-                  {isAvailable
-                    ? 'Khám phá các kỹ năng và bài học'
-                    : 'Chưa có bài học được phát hành'}
-                </AppText>
+                <AppText color={colors.textSecondary}>{description}</AppText>
+                {!isAvailable ? (
+                  <AppText variant="caption">Chưa có bài học được phát hành</AppText>
+                ) : null}
                 <Button
                   variant="secondary"
                   leadingIcon={icon}
@@ -86,8 +101,13 @@ export default function ParentLearningCatalogPage() {
           </AppText>
           {skillCodes.map((code) => (
             <Card key={code} tone="outlined">
-              <AppText variant="heading3">Kỹ năng {code}</AppText>
+              <AppText variant="heading3">
+                {subjectLessons.find((lesson) => lesson.skillCode === code)?.skillName}
+              </AppText>
               <AppText color={colors.textSecondary}>
+                {subjectLessons.find((lesson) => lesson.skillCode === code)?.skillDescription}
+              </AppText>
+              <AppText variant="caption">
                 {subjectLessons.filter((lesson) => lesson.skillCode === code).length} bài học
               </AppText>
               <Button onPress={() => setSkillCode(code)}>Xem bài học</Button>
@@ -105,10 +125,11 @@ export default function ParentLearningCatalogPage() {
             Chọn kỹ năng khác
           </Button>
           <AppText variant="heading2" accessibilityRole="header">
-            Bài học của kỹ năng {skillCode}
+            {selectedLessons[0]?.skillName}
           </AppText>
           {selectedLessons.map((lesson) => (
             <Card key={lesson.lessonVersionId} tone="outlined">
+              <LessonIllustration skillCode={lesson.skillCode} />
               <AppText variant="heading3">{lesson.title}</AppText>
               <AppText color={colors.textSecondary}>{lesson.objective}</AppText>
               <AppText variant="caption">Khoảng {lesson.estimatedMinutes} phút</AppText>

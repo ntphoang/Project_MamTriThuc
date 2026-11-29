@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { ArrowRight, BookOpen, Play } from 'phosphor-react-native';
 import { View } from 'react-native';
+import { LessonIllustration } from '../../components/lesson-illustration';
 import {
   AppText,
   Button,
@@ -24,6 +25,7 @@ export default function LearningHomePage() {
       {!isLoading && !isError && data ? (
         <View style={{ gap: spacing[5] }}>
           <Card tone="green">
+            {featuredLesson ? <LessonIllustration skillCode={featuredLesson.skillCode} /> : null}
             <AppText variant="heading2" accessibilityRole="header">
               {data.isResuming
                 ? 'Tiếp tục hành trình của con'

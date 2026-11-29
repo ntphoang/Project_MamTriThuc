@@ -18,6 +18,7 @@ import {
   Radio,
 } from '../../design-system/components';
 import { colors, spacing } from '../../design-system/tokens';
+import { LessonIllustration } from '../../components/lesson-illustration';
 import {
   clearLearningSession,
   getSavedLearningSession,
@@ -265,6 +266,7 @@ export default function LessonPlayerPage() {
       ) : null}
       {state === 'intro' ? (
         <>
+          <LessonIllustration skillCode={lesson.skillCode} />
           <Card tone="green">
             <AppText variant="heading2">Mình sẽ học gì?</AppText>
             <AppText>{lesson.objective}</AppText>
