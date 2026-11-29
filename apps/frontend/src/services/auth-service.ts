@@ -88,7 +88,7 @@ export async function loginWithGoogle() {
     const { data, error } = await requireClient().auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: getAuthRedirectUrl('/auth/account'),
+        redirectTo: getAuthRedirectUrl('/learn/home'),
         skipBrowserRedirect: Platform.OS !== 'web',
       },
     });

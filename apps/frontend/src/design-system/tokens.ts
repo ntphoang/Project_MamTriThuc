@@ -8,7 +8,7 @@ export const colors = {
   primarySoft: '#DCEFE1',
   textPrimary: '#183B29',
   textSecondary: '#496354',
-  textMuted: '#708277',
+  textMuted: '#607065',
   textDisabled: '#708277',
   border: '#B8D8C0',
   borderStrong: '#86B995',

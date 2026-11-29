@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ComponentProps, ComponentType, ReactNode } from 'react';
 import {
   ActivityIndicator,
+  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -227,7 +228,7 @@ export function EmptyState({
 }
 export function ErrorState({ onRetry }: { onRetry?: () => void }) {
   return (
-    <View style={styles.state}>
+    <View accessibilityLiveRegion="polite" style={styles.state}>
       <Warning size={40} color={colors.error} />
       <AppText variant="heading2" accessibilityRole="header">
         Có lỗi xảy ra
@@ -293,15 +294,31 @@ export function ProgressIndicator({ value, label }: { value: number; label: stri
     </View>
   );
 }
-export function Avatar({ label, size = sizes.avatarMd }: { label: string; size?: number }) {
+export function Avatar({
+  label,
+  size = sizes.avatarMd,
+  sourceUri,
+}: {
+  label: string;
+  size?: number;
+  sourceUri?: string;
+}) {
   return (
     <View
       accessibilityLabel={`Ảnh đại diện ${label}`}
       style={[styles.avatar, { width: size, height: size, borderRadius: size / 2 }]}
     >
-      <AppText variant="heading3" color={colors.primary}>
-        {label.slice(0, 1).toUpperCase()}
-      </AppText>
+      {sourceUri ? (
+        <Image
+          source={{ uri: sourceUri }}
+          accessibilityLabel={`Ảnh đại diện ${label}`}
+          style={styles.avatarImage}
+        />
+      ) : (
+        <AppText variant="heading3" color={colors.primary}>
+          {label.slice(0, 1).toUpperCase()}
+        </AppText>
+      )}
     </View>
   );
 }
@@ -569,7 +586,13 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   progressValue: { height: '100%', backgroundColor: colors.primary, borderRadius: radius.full },
-  avatar: { alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySoft },
+  avatar: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+    backgroundColor: colors.primarySoft,
+  },
+  avatarImage: { width: '100%', height: '100%' },
   pageHeader: { gap: spacing[2] },
   pageHeaderRow: { flexDirection: 'row', alignItems: 'center', gap: spacing[3] },
   pageHeaderCentered: { justifyContent: 'center' },

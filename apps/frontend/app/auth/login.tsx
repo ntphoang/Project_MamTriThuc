@@ -36,7 +36,7 @@ export default function LoginPage() {
     setIsSubmitting(true);
     try {
       await loginParent(email, password);
-      router.replace('/auth/account');
+      router.replace('/learn/home');
     } catch (error) {
       setError('root', {
         message: error instanceof Error ? error.message : 'Không thể đăng nhập.',

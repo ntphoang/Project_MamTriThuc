@@ -26,7 +26,7 @@ export default function RegisterPage() {
     setIsSubmitting(true);
     try {
       const result = await registerParent(email, password);
-      if (result.session) router.replace('/auth/account');
+      if (result.session) router.replace('/learn/home');
       else router.replace('/auth/verify-email');
     } catch (error) {
       setError('root', {
