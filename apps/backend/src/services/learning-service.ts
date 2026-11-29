@@ -10,15 +10,30 @@ function requireUuid(value: string, field: string) {
 export class LearningService {
   constructor(private readonly repository: LearningRepository) {}
 
-  publishedLessons(childId: string) {
+  async publishedLessons(childId: string) {
     requireUuid(childId, 'child_id');
-    return this.repository.publishedLessons(childId);
+    const result = await this.repository.publishedLessons(childId);
+    const metadata = await this.repository.skillMetadata([
+      ...new Set(result.lessons.map((lesson) => lesson.skillCode)),
+    ]);
+    const byCode = new Map(metadata.map((skill) => [skill.code, skill]));
+    return {
+      ...result,
+      lessons: result.lessons.map((lesson) => {
+        const skill = byCode.get(lesson.skillCode);
+        if (!skill?.name || !skill.description) throw new Error('missing_skill_metadata');
+        return { ...lesson, skillName: skill.name, skillDescription: skill.description };
+      }),
+    };
   }
 
-  lesson(childId: string, lessonVersionId: string) {
+  async lesson(childId: string, lessonVersionId: string) {
     requireUuid(childId, 'child_id');
     requireUuid(lessonVersionId, 'lesson_version_id');
-    return this.repository.publishedLesson(childId, lessonVersionId);
+    const lesson = await this.repository.publishedLesson(childId, lessonVersionId);
+    const [skill] = await this.repository.skillMetadata([lesson.skillCode]);
+    if (!skill?.name || !skill.description) throw new Error('missing_skill_metadata');
+    return { ...lesson, skillName: skill.name, skillDescription: skill.description };
   }
 
   start(input: StartLearningSessionRequest) {
@@ -39,8 +54,20 @@ export class LearningService {
     return this.repository.completeSession(sessionId);
   }
 
-  progress(childId: string) {
+  async progress(childId: string) {
     requireUuid(childId, 'child_id');
-    return this.repository.progress(childId);
+    const result = await this.repository.progress(childId);
+    const metadata = await this.repository.skillMetadata([
+      ...new Set(result.skills.map((skill) => skill.skillCode)),
+    ]);
+    const byCode = new Map(metadata.map((skill) => [skill.code, skill]));
+    return {
+      ...result,
+      skills: result.skills.map((skill) => {
+        const detail = byCode.get(skill.skillCode);
+        if (!detail?.name || !detail.description) throw new Error('missing_skill_metadata');
+        return { ...skill, skillName: detail.name, skillDescription: detail.description };
+      }),
+    };
   }
 }

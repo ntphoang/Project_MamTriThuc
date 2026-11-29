@@ -80,6 +80,8 @@ try {
 
   const { lessons } = await api(`/v1/children/${childId}/lessons`, token);
   assert.ok(Array.isArray(lessons) && lessons.length > 0, 'No published lessons');
+  assert.ok(lessons.every((item) => item.skillName && item.skillDescription));
+  assert.ok(lessons.every((item) => item.skillName !== item.skillCode));
   passed(`published lesson list (${lessons.length})`);
 
   const sourceDir = fileURLToPath(new URL('../content/vi/lessons/', import.meta.url));
@@ -93,6 +95,7 @@ try {
   assert.ok(selected, 'No published lesson matches reviewed source');
   const source = sources.find((candidate) => candidate.code === selected.code);
   const lesson = await api(`/v1/lessons/${selected.lessonVersionId}?childId=${childId}`, token);
+  assert.equal(lesson.skillName, selected.skillName);
   const questions = lesson.activities.flatMap((activity) => activity.questions);
   assert.ok(questions.length > 0, 'Lesson has no questions');
   passed('published lesson detail');
@@ -158,7 +161,11 @@ try {
   const progress = await api(`/v1/children/${childId}/progress`, token);
   assert.ok(
     progress.skills.some(
-      (skill) => skill.skillCode === selected.skillCode && skill.completedSessions > 0,
+      (skill) =>
+        skill.skillCode === selected.skillCode &&
+        skill.completedSessions > 0 &&
+        skill.skillName === selected.skillName &&
+        Boolean(skill.skillDescription),
     ),
   );
   passed('read saved progress');

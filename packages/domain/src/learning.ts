@@ -17,6 +17,8 @@ export type PublishedLessonSummary = {
   lessonVersionId: string;
   code: string;
   skillCode: string;
+  skillName: string;
+  skillDescription: string;
   level: LessonLevel;
   estimatedMinutes: number;
   title: string;

@@ -42,6 +42,8 @@ export type SkillProgressResponse = {
   skills: Array<{
     skillId: string;
     skillCode: string;
+    skillName: string;
+    skillDescription: string;
     stage: ProgressStage;
     completedSessions: number;
   }>;

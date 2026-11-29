@@ -72,24 +72,24 @@
     {
       "code": "TV-RC-01",
       "groupCode": "TV-RC",
-      "title": "Tìm thông tin được nêu trực tiếp",
-      "description": "Tìm người, sự vật, hành động, thời gian, nơi chốn hoặc chi tiết được nêu rõ.",
+      "title": "Tìm chi tiết trong bài đọc",
+      "description": "Đọc và tìm người, vật, việc hoặc nơi chốn được nhắc đến.",
       "position": 1,
       "prerequisiteSkillCodes": ["TV-RF-05"]
     },
     {
       "code": "TV-RC-02",
       "groupCode": "TV-RC",
-      "title": "Hiểu từ trong ngữ cảnh",
-      "description": "Dùng các từ và câu xung quanh để xác định nghĩa phù hợp của một từ.",
+      "title": "Hiểu nghĩa của từ",
+      "description": "Dựa vào câu xung quanh để hiểu một từ có nghĩa gì.",
       "position": 2,
       "prerequisiteSkillCodes": ["TV-RC-01"]
     },
     {
       "code": "TV-RC-03",
       "groupCode": "TV-RC",
-      "title": "Xác định ý chính",
-      "description": "Nêu hoặc chọn ý bao quát nội dung quan trọng của đoạn hay văn bản.",
+      "title": "Tìm ý chính của đoạn",
+      "description": "Tìm điều quan trọng nhất mà đoạn văn muốn kể.",
       "position": 3,
       "prerequisiteSkillCodes": ["TV-RC-01", "TV-RC-02"]
     },

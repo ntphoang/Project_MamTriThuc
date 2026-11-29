@@ -20,6 +20,16 @@ export class LearningRepository {
     );
   }
 
+  async skillMetadata(skillCodes: string[]) {
+    if (skillCodes.length === 0) return [];
+    const filter = skillCodes.map((code) => `"${code.replaceAll('"', '')}"`).join(',');
+    return supabaseRestRequest<Array<{ code: string; name: string; description: string | null }>>(
+      `skills?select=code,name,description&is_active=eq.true&code=in.(${encodeURIComponent(filter)})`,
+      { method: 'GET' },
+      this.accessToken,
+    );
+  }
+
   async publishedLessons(childId: string): Promise<PublishedLessonListResponse> {
     const lessons = await this.rpc<PublishedLessonListResponse>('get_child_published_lessons', {
       target_child_id: childId,

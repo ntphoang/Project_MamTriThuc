@@ -66,6 +66,14 @@ test('parent can create a minimal profile, learn a published lesson and read pro
     if (input.target_child_id && input.target_child_id !== childId)
       return send(response, 403, { message: 'forbidden' });
     if (ownerId !== parentId) return send(response, 403, { message: 'forbidden' });
+    if (path === 'skills' && request.method === 'GET')
+      return send(response, 200, [
+        {
+          code: 'TV-RC-01',
+          name: 'Tìm thông tin trong bài đọc',
+          description: 'Đọc và tìm người, vật hoặc việc được nhắc đến.',
+        },
+      ]);
     if (path === 'rpc/get_child_published_lessons')
       return send(response, 200, {
         lessons: [
@@ -182,6 +190,11 @@ test('parent can create a minimal profile, learn a published lesson and read pro
     assert.equal((await api('/v1/children')).body.profiles.length, 1);
     const list = await api(`/v1/children/${childId}/lessons`);
     assert.equal(list.body.lessons[0].lessonVersionId, lessonVersionId);
+    assert.equal(list.body.lessons[0].skillName, 'Tìm thông tin trong bài đọc');
+    assert.equal(
+      list.body.lessons[0].skillDescription,
+      'Đọc và tìm người, vật hoặc việc được nhắc đến.',
+    );
     assert.equal(
       (await api(`/v1/lessons/${lessonVersionId}?childId=${childId}`)).body.activities.length,
       1,
@@ -217,10 +230,9 @@ test('parent can create a minimal profile, learn a published lesson and read pro
       ).body.status,
       'completed',
     );
-    assert.equal(
-      (await api(`/v1/children/${childId}/progress`)).body.skills[0].completedSessions,
-      1,
-    );
+    const progress = await api(`/v1/children/${childId}/progress`);
+    assert.equal(progress.body.skills[0].completedSessions, 1);
+    assert.equal(progress.body.skills[0].skillName, 'Tìm thông tin trong bài đọc');
     assert.equal((await api(`/v1/children/${childId}/lessons`, 'other-parent-token')).status, 401);
     assert.ok(
       calls.some(
