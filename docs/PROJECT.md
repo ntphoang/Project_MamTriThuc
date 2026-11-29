@@ -4,7 +4,7 @@
 
 Ứng dụng học tại nhà cho trẻ tiểu học Việt Nam. V1 dùng **một tài khoản phụ huynh cho một trẻ**. Sau đăng nhập, Trang chủ giúp bắt đầu hoặc tiếp tục học nhanh; tab Bài học dùng để chọn **môn → kỹ năng → bài học đã phát hành**. Trẻ có thể học và lưu tiến độ; phụ huynh xem Thống kê và đăng xuất ở Cài đặt. Không leaderboard, quảng cáo trong khu vực trẻ, chat công khai hoặc nội dung AI tự xuất bản.
 
-Hiện chỉ Tiếng Việt có bài đã phát hành. Toán và Tiếng Anh hiển thị trạng thái chưa có bài, không dùng dữ liệu giả. Tên kỹ năng trong API danh sách chưa có, nên UI hiện dùng mã kỹ năng; cần đổi sang tên từ nội dung đã duyệt.
+Hiện chỉ Tiếng Việt có bài đã phát hành. Toán và Tiếng Anh hiển thị trạng thái chưa có bài, không dùng dữ liệu giả. Tên và mô tả kỹ năng đang có bài đã có trong database; UI phải hiển thị chúng thay cho mã nội bộ.
 
 ## Luồng và route
 
@@ -33,6 +33,13 @@ Nội dung nguồn đã biên tập ở `content/vi/` được giữ làm proven
 - File kebab-case, type/component PascalCase, biến/hàm camelCase. Business rule ở service/domain, controller chỉ chuyển request, route chỉ định tuyến. Chỉ ESLint và Prettier cho code quality.
 
 ## Nghiệm thu còn mở
+
+### Danh mục, thống kê và minh họa bài học
+
+1. Môn và kỹ năng có tên, mô tả ngắn dễ hiểu; không lộ mã kỹ năng trong giao diện. Metadata của kỹ năng có bài phải đến từ database đang dùng, không lấy bản nháp trong `content/vi` làm nội dung phát hành. Môn chưa có bài giữ trạng thái rõ.
+2. Thống kê có biểu đồ số buổi theo kỹ năng và thanh tiến trình theo giai đoạn từ API; có nhãn/giá trị bằng chữ và không dùng số phần trăm như thước đo năng lực của trẻ. Trạng thái chưa học, loading và lỗi có hướng xử lý.
+3. Danh sách bài và phần mở đầu bài học có minh họa thực tế từ asset trong repo, có mô tả accessibility; hình trang trí không gắn với câu hỏi hay gợi ý đáp án. Media nội dung trong database chỉ publish sau kiểm duyệt riêng.
+4. Kiểm tra giao diện mobile 360/393/430, tablet và desktop, khả năng đọc tiếng Việt, không che CTA; typecheck, lint, format, test và build đều pass.
 
 ### Trang chủ V1
 

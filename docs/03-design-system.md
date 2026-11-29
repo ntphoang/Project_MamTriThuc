@@ -16,5 +16,6 @@ Tái sử dụng `AppText`, `Button`, `Card`, `LoadingState`, `EmptyState`, `Err
 - Sau login: heading có logo; bốn mục Trang chủ, Bài học, Thống kê, Cài đặt. Mobile dùng bottom navigation floating pill; desktop dùng sidebar khoảng 248 px.
 - Nội dung desktop có max-width; mobile dành khoảng trống dưới để navigation không che CTA. Không cắt tiếng Việt ở 360/393/430 px. Không dùng hover làm tín hiệu duy nhất.
 - Chỉ hiển thị môn/kỹ năng/bài từ dữ liệu published. Môn chưa có bài có trạng thái rõ và không dẫn tới trang rỗng giả.
+- Danh mục hiển thị tên và mô tả dễ hiểu thay cho mã kỹ thuật. Thống kê dùng màu token, có biểu đồ và thanh tiến trình kèm nhãn chữ để không phụ thuộc vào màu; giai đoạn không được trình bày như điểm số của trẻ. Minh họa bài có bo góc theo token và alt text, không che nội dung hoặc nút.
 
 Ảnh mẫu hoặc nội dung minh họa không được dùng như dữ liệu production. Các khác biệt có chủ đích với Figma cần ghi tại `05-decisions.md` trước hoặc đồng thời với code.
