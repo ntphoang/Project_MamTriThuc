@@ -5,5 +5,6 @@
 - **Thiết kế:** dùng token tại `03-design-system.md`, Phosphor cho icon chức năng, logo gốc trong heading. Figma Mobile P0 trước V1 vẫn là tài liệu hình ảnh; luồng V1 mới chưa có frame duyệt riêng nên chưa xác nhận pixel fidelity.
 - **Bảo mật:** Supabase Auth, backend Bearer guard fail-closed, RLS/ownership của schema hiện có, không log token/password hoặc đưa service-role key vào client.
 - **Nội dung:** chỉ bài đã publish mới hiển thị. Hiện có bài Tiếng Việt; Toán và Tiếng Anh chưa bật khi chưa có nội dung. `content/vi` giữ làm provenance; API admin import/publish hoãn sau V1.
+- **29/11/2026 — Vai trò Trang chủ:** Trang chủ là lối vào học nhanh và tóm tắt tiến độ từ dữ liệu thật; Bài học giữ luồng duyệt môn → kỹ năng → bài. Ưu tiên phiên học đang lưu nếu còn thuộc hồ sơ và bài đã phát hành; nếu chưa học lần nào, mở bài published đầu tiên. Chưa có frame Figma V1 cho trang này, nên dùng token hiện hành và chưa nhận là pixel-perfect.
 
 Trạng thái và acceptance criteria xem `PROJECT.md`; tính năng hoãn xem `FUTURE.md`.

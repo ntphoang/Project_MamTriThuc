@@ -21,11 +21,7 @@ const subjects = [
   { code: 'EN', name: 'Tiếng Anh', icon: Globe },
 ] as const;
 
-export default function ParentLearningCatalogPage({
-  activeKey,
-}: {
-  activeKey: 'home' | 'lessons';
-}) {
+export default function ParentLearningCatalogPage() {
   const { childId, lessons, isLoading, isError, reload } = usePublishedLessons();
   const [subjectCode, setSubjectCode] = useState<SubjectCode>();
   const [skillCode, setSkillCode] = useState<string>();
@@ -36,8 +32,8 @@ export default function ParentLearningCatalogPage({
 
   return (
     <LearningLayout
-      activeKey={activeKey}
-      title={activeKey === 'home' ? 'Mầm Tri Thức' : 'Bài học'}
+      activeKey="lessons"
+      title="Bài học"
       description="Chọn môn, kỹ năng rồi bắt đầu học"
     >
       {isLoading ? <LoadingState label="Đang tải bài học" /> : null}

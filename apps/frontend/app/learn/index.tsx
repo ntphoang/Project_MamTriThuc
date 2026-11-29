@@ -4,7 +4,7 @@ import ParentLearningCatalogPage from '../../src/pages/learning/parent-learning-
 export default function LearnRoute() {
   return (
     <ProtectedRoute>
-      <ParentLearningCatalogPage activeKey="lessons" />
+      <ParentLearningCatalogPage />
     </ProtectedRoute>
   );
 }

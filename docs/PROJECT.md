@@ -9,13 +9,15 @@ Hiện chỉ Tiếng Việt có bài đã phát hành. Toán và Tiếng Anh hi�
 ## Luồng và route
 
 - `/auth/*`: đăng ký, xác minh email, đăng nhập, Google OAuth, quên/đặt lại mật khẩu, hết phiên.
-- `/learn/home`: Trang chủ, bước chọn môn.
+- `/learn/home`: Trang chủ, học tiếp từ phiên đang lưu; nếu chưa học, mở bài Tiếng Việt đã phát hành; tóm tắt tiến độ thật và lối vào danh sách bài.
 - `/learn`: tab Bài học, chọn môn → kỹ năng → bài.
 - `/learn/lesson/[lessonVersionId]`: player, câu hỏi, feedback, tiếp tục/hoàn thành.
 - `/learn/stats`: tiến độ thực theo kỹ năng.
 - `/learn/settings`: đăng xuất.
 
 Sau login/session restore vào `/learn/home`. Nếu tài khoản chưa có hồ sơ trẻ, client tạo hồ sơ học tối thiểu `Người học`; nếu có hồ sơ active, dùng hồ sơ đầu tiên theo ngày tạo. Dữ liệu cũ có nhiều hồ sơ không bị xóa. Quy tắc một trẻ hiện là **luồng V1**, chưa có constraint database để xử lý trường hợp tạo đồng thời trên hai thiết bị.
+
+Trang chủ và tab Bài học có vai trò khác nhau: Trang chủ đưa ra một hành động học nhanh từ dữ liệu thật, hiển thị tổng số buổi đã hoàn thành và số kỹ năng đã học; tab Bài học là nơi duyệt toàn bộ môn, kỹ năng và bài. Nếu chưa có phiên học, tài khoản mới có thể mở bài published đầu tiên; người đã học có thể vào tab Bài học để tự chọn bài. Không suy diễn bài nên học tiếp từ số buổi hoàn thành của một kỹ năng.
 
 ## Kiến trúc và dữ liệu
 
@@ -31,6 +33,14 @@ Nội dung nguồn đã biên tập ở `content/vi/` được giữ làm proven
 - File kebab-case, type/component PascalCase, biến/hàm camelCase. Business rule ở service/domain, controller chỉ chuyển request, route chỉ định tuyến. Chỉ ESLint và Prettier cho code quality.
 
 ## Nghiệm thu còn mở
+
+### Trang chủ V1
+
+1. Trang chủ không lặp lại danh sách môn/kỹ năng của tab Bài học; có CTA tới bài đang lưu hoặc bài published đầu tiên cho người mới, và lối vào toàn bộ bài học.
+2. Số buổi/kỹ năng chỉ lấy từ API progress; phiên học tiếp chỉ dùng khi thuộc hồ sơ hiện tại và bài vẫn published. Trạng thái chưa có bài, loading, lỗi và thử lại hoạt động.
+3. Trên mobile và desktop, heading, CTA và bottom navigation/sidebar không che nội dung; không tạo bài giả hoặc nội dung đề xuất không có nguồn.
+
+Đợt QA hiện tại: dùng tài khoản test riêng từ `.runtime/test-account.json` (Git bỏ qua) để kiểm tra đăng nhập, hồ sơ tối thiểu, danh sách bài published, player/attempt/complete, tiến độ và logout qua API/SDK. Test mock xác minh ownership âm tính. Đăng ký email, recovery, Google OAuth và kiểm tra giao diện tương tác vẫn cần môi trường nhận email/trình duyệt phù hợp; không coi build hay HTTP 200 là bằng chứng cho các luồng này.
 
 1. Tài khoản test mới: đăng ký/xác minh → login → tạo hồ sơ tối thiểu → chọn môn/kỹ năng/bài → hoàn thành → xem thống kê → logout.
 2. Tài khoản test cũ: session restore và dữ liệu cũ được giữ; anonymous/invalid token nhận 401.
