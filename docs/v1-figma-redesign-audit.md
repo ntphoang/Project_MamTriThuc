@@ -1,0 +1,48 @@
+# Đối chiếu giao diện V1 và Figma hiện có
+
+Ngày đối chiếu: 01/12/2026. Nguồn sản phẩm: `docs/PROJECT.md`. Nguồn thiết kế: [Figma Mobile P0](https://www.figma.com/design/AILtutS0GFqe5DRAno8PBI).
+
+## Kết luận
+
+Figma hiện có Auth, Child Experience, Parent Dashboard và luồng liên kết thiết bị theo cấu trúc cũ. V1 hiện hành dùng một tài khoản phụ huynh cho một trẻ, sau đăng nhập vào `/learn/home`, không bắt buộc chọn hồ sơ hoặc Parent Gate. Vì vậy cần tạo bộ frame V1 mới; giữ frame cũ làm lịch sử tham khảo, không coi là đặc tả V1.
+
+| Route hiện hành | Nhu cầu V1 | Tình trạng Figma | Việc thiết kế |
+| --- | --- | --- | --- |
+| `/auth/*` | Đăng ký, xác minh, đăng nhập, khôi phục, hết phiên | Đã có Auth P0 | Rà soát và điều chỉnh điểm đến sau login thành `/learn/home` |
+| `/learn/home` | CTA học tiếp/bài published đầu tiên, tóm tắt dữ liệu thật | Child Home cũ theo journey | Tạo frame V1 mới với loading, empty, error |
+| `/learn` | Duyệt môn → kỹ năng → bài published | Child Journey/Library cũ | Tạo frame danh mục V1, môn chưa có bài giữ empty state |
+| `/learn/lesson/[lessonVersionId]` | Player, câu hỏi, feedback, hoàn thành | Có lesson P0 nhưng nội dung minh họa cũ | Tạo frame theo dữ liệu bài đã phát hành; không dùng dữ liệu giả |
+| `/learn/stats` | Tiến độ theo kỹ năng từ API | Parent Report cũ | Tạo frame thống kê V1 có trạng thái chưa học/loading/error |
+| `/learn/settings` | Đăng xuất | Parent Settings cũ | Tạo màn Cài đặt V1 tối giản |
+
+## Quy tắc thiết kế mới
+
+- 4 tab: Trang chủ, Bài học, Thống kê, Cài đặt. Mobile bottom navigation, desktop sidebar.
+- Một CTA chính trên mỗi màn hình; ngôn ngữ gần gũi với trẻ, thông tin ngắn gọn cho phụ huynh.
+- Token, Inter, Phosphor, nút/input pill và touch target tối thiểu 44px theo `03-design-system.md`.
+- Dùng dữ liệu thật làm nguồn nội dung; môn chưa có bài hiển thị trạng thái trống rõ ràng.
+- Không đưa Parent Gate, chọn hồ sơ, liên kết thiết bị, đa hồ sơ vào luồng học V1.
+- Frame V1 mới cần được đối chiếu ở 360/393/430px, tablet và desktop; không gắn nhãn approved trước khi review.
+
+## Thứ tự thiết kế
+
+1. Trang chủ và shell 4 tab.
+2. Danh mục Bài học, trạng thái trống và bài đã phát hành.
+3. Player và feedback.
+4. Thống kê, Cài đặt, các trạng thái hệ thống.
+5. Auth redirect, responsive và prototype xuyên suốt.
+
+## Bản thiết kế V1 ngày 01/12/2026
+
+- [V1 mobile redesign — 30 frame](https://www.figma.com/design/AILtutS0GFqe5DRAno8PBI?node-id=100-11): Auth, Trang chủ, danh mục môn/kỹ năng/bài học, player, gợi ý phụ huynh, phản hồi, thống kê, cài đặt và trạng thái hệ thống. Frame 29–30 là biến thể Trang chủ 360/430 px; frame chính 393 px.
+- [Responsive và handoff](https://www.figma.com/design/AILtutS0GFqe5DRAno8PBI?node-id=103-2): tham chiếu tablet 768 px, desktop 1440 px, quy tắc nội dung và dữ liệu.
+- [V1 components và accessibility](https://www.figma.com/design/AILtutS0GFqe5DRAno8PBI?node-id=104-2): button, input, card và các quy tắc trạng thái.
+- Prototype đã nối 24 hành động chính và 60 liên kết bottom navigation trên các frame đầu tiên. Các frame bổ sung 24–30 là tài liệu trạng thái/biến thể và cần bổ sung liên kết tương tác nếu được chọn làm luồng nghiệm thu.
+- Icon điều hướng và input dùng asset Phosphor đã có trong file; Google dùng brand icon sẵn có. Không có dữ liệu học thật trong mockup: các nhãn như “Tên bài học” là vị trí dữ liệu cần thay bằng API.
+
+### Chưa đánh dấu design approved
+
+1. Cần Product Owner duyệt nội dung tiếng Việt và xác nhận luồng thống kê cho phụ huynh trong mô hình một tài khoản V1.
+2. Cần kiểm tra tương phản, focus, screen reader và text scale trên thiết bị thật; frame Figma không thay thế QA runtime.
+3. Cần thay asset Auth bằng ảnh nền thương hiệu đã duyệt, kiểm tra crop 360–430 px.
+4. Cần đối chiếu từng màn hình code hiện hành với frame V1 sau khi bản thiết kế được duyệt; chưa tuyên bố pixel-perfect hoặc implementation complete.

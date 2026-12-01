@@ -29,7 +29,7 @@ Nội dung nguồn đã biên tập ở `content/vi/` được giữ làm proven
 
 - Mobile-first, web responsive. Heading có logo; 4 mục điều hướng: Trang chủ, Bài học, Thống kê, Cài đặt. Mobile bottom navigation, desktop sidebar.
 - Token và quy tắc component nằm tại `03-design-system.md`; component dùng Phosphor Icons, nút/vùng chạm ít nhất 44 px, trạng thái loading/empty/error rõ.
-- Figma Mobile P0 hiện có là [file thiết kế](https://www.figma.com/design/AILtutS0GFqe5DRAno8PBI). Luồng V1 mới chưa có frame tương ứng; chưa được tuyên bố pixel-perfect. Khi có frame mới, đối chiếu trực tiếp trước khi chỉnh giao diện.
+- [Figma V1 redesign](https://www.figma.com/design/AILtutS0GFqe5DRAno8PBI?node-id=100-11) đã có frame riêng cho Auth, Trang chủ, Bài học, player, Thống kê, Cài đặt và các trạng thái chính. Xem [đối chiếu và phần chờ duyệt](v1-figma-redesign-audit.md). Chưa tuyên bố pixel-perfect hoặc design approved; khi triển khai cần đối chiếu frame V1 trực tiếp.
 - File kebab-case, type/component PascalCase, biến/hàm camelCase. Business rule ở service/domain, controller chỉ chuyển request, route chỉ định tuyến. Chỉ ESLint và Prettier cho code quality.
 
 ## Nghiệm thu còn mở
