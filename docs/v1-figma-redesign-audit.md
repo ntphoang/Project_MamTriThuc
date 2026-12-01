@@ -34,11 +34,13 @@ Figma hiện có Auth, Child Experience, Parent Dashboard và luồng liên kế
 
 ## Bản thiết kế V1 ngày 01/12/2026
 
-- [V1 mobile redesign — 30 frame](https://www.figma.com/design/AILtutS0GFqe5DRAno8PBI?node-id=100-11): Auth, Trang chủ, danh mục môn/kỹ năng/bài học, player, gợi ý phụ huynh, phản hồi, thống kê, cài đặt và trạng thái hệ thống. Frame 29–30 là biến thể Trang chủ 360/430 px; frame chính 393 px.
+- [V1 mobile redesign — 36 frame](https://www.figma.com/design/AILtutS0GFqe5DRAno8PBI?node-id=100-11): Auth, Trang chủ, danh mục môn/kỹ năng/bài học, player, gợi ý phụ huynh, phản hồi, thống kê, cài đặt, media và trạng thái hệ thống. Frame 29–30 là biến thể Trang chủ 360/430 px; frame chính 393 px.
 - [Responsive và handoff](https://www.figma.com/design/AILtutS0GFqe5DRAno8PBI?node-id=103-2): tham chiếu tablet 768 px, desktop 1440 px, quy tắc nội dung và dữ liệu.
 - [V1 components và accessibility](https://www.figma.com/design/AILtutS0GFqe5DRAno8PBI?node-id=104-2): button, input, card và các quy tắc trạng thái.
-- Prototype đã nối 24 hành động chính và 60 liên kết bottom navigation trên các frame đầu tiên. Các frame bổ sung 24–30 là tài liệu trạng thái/biến thể và cần bổ sung liên kết tương tác nếu được chọn làm luồng nghiệm thu.
+- Prototype đã nối 33 hành động chính và ít nhất 104 liên kết bottom navigation. Các biến thể 29–30 chỉ dùng để kiểm tra responsive.
 - Icon điều hướng và input dùng asset Phosphor đã có trong file; Google dùng brand icon sẵn có. Không có dữ liệu học thật trong mockup: các nhãn như “Tên bài học” là vị trí dữ liệu cần thay bằng API.
+- Màn mở đầu, câu hỏi và gợi ý phụ huynh có vùng hình 16:9 dùng asset minh họa hiện có trong repo. Có thêm frame video xem trước, lỗi tải ảnh/video, lỗi lưu câu trả lời và bài không còn khả dụng. Media thực tế chỉ hiển thị khi đã được duyệt và phát hành; câu hỏi không dùng hình trang trí làm gợi ý đáp án.
+- Contract V1 hiện chỉ có `illustrationUrl` và `activities[].imageUrl`; chưa có URL video hoặc media riêng cho từng câu hỏi. Frame video là thiết kế tham chiếu cho bước mở rộng, **không phải xác nhận backend/player video đã hoạt động**. Hình câu hỏi trong thiết kế đại diện cho ảnh của activity; cần duyệt cách gắn ảnh với câu hỏi trước khi code.
 
 ### Chưa đánh dấu design approved
 
