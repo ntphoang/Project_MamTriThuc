@@ -173,3 +173,21 @@ Auth sử dụng access token JWT 15 phút và refresh token có rotation/thu h�
 - Giả định/phụ thuộc: migration thêm trạng thái cần xác thực và bảng token; SMTP host/port/user/password/from và URL web phải được cấu hình ở backend `.env` để gửi email thật. Chưa có dịch vụ SMTP nên chưa thể nghiệm thu giao nhận ngoài Internet.
 - Phạm vi: gửi email xác thực, xác nhận token, gửi lại, UI chờ xác thực và xử lý link; ngoài phạm vi: quên mật khẩu, Google OAuth, public signup production.
 - Acceptance: không có session trước xác thực; token sai/hết hạn/replay bị từ chối; gửi lại có rate limit; login sau xác thực hoạt động; lỗi SMTP không cấp quyền; test API với MariaDB và SMTP test, UI, typecheck/lint/build và bằng chứng.
+
+## Milestone khôi phục mật khẩu qua email — 10/12/2026
+
+- Mục tiêu/người dùng: phụ huynh mất mật khẩu yêu cầu email chứa liên kết đặt mật khẩu mới.
+- Quyết định: phản hồi yêu cầu luôn chung để không dò email; token ngẫu nhiên, chỉ lưu hash, một lần, hết hạn sau 30 phút; đặt mật khẩu mới tối thiểu 8 ký tự; thu hồi mọi auth session sau khi đổi mật khẩu.
+- Giả định/phụ thuộc: SMTP đang cấu hình; migration bổ sung bảng token khôi phục; URL web lấy từ cấu hình hiện hành.
+- Phạm vi: form yêu cầu qua email, gửi thư, trang đặt lại, rate limit theo IP/email, token hết hạn/replay, thu hồi phiên; ngoài phạm vi: thay đổi chính sách mật khẩu hoặc xác thực đa yếu tố.
+- Acceptance: email đã nhận được; không tiết lộ tài khoản tồn tại; token sai/hết hạn/dùng lại bị chặn; mật khẩu mới cho phép login và mật khẩu cũ bị từ chối; phiên cũ bị thu hồi; kiểm thử MariaDB, SMTP thật và UI, typecheck/lint/build, ghi bằng chứng.
+
+## Milestone Google sign-in và liên kết tài khoản — 10/12/2026
+
+- Mục tiêu/người dùng: phụ huynh đăng nhập bằng Google trên màn Auth hiện có; tài khoản email/password trùng địa chỉ đã xác minh được nối vào cùng parent.
+- Quyết định: xác minh chữ ký ID token, issuer, audience, expiry và `email_verified` ở backend; dùng Google `sub` làm khóa provider duy nhất. Chỉ tìm/ghép theo email khi Google xác nhận đã verify; không tạo parent/session thứ hai. Tài khoản chưa có sẽ tạo parent Google-only; không lưu Google access/refresh token.
+- Giả định/phụ thuộc: cần OAuth Client ID phù hợp web/iOS/Android từ Google Cloud Console và cấu hình ở `.env`; backend xác minh audience allowlist. Redirect URI/scheme tuân theo Expo AuthSession.
+- Phạm vi: nút Google theo frame Figma `Auth / Login` node `2:2`, xác minh token và transaction link/create/login; ngoài phạm vi: Gmail API, lấy quyền gửi mail bằng OAuth, Google Workspace domain restriction.
+- Acceptance: token sai/hết hạn/audience sai và email chưa verify bị từ chối; email trùng đã xác minh liên kết cùng parent, Google `sub` duy nhất; Google-only đăng nhập được; login/password, forgot/reset, typecheck/lint/build và UI web/mobile cấu hình được xác minh; ghi hạn chế nếu chưa có OAuth client ID/thiết bị.
+
+Trạng thái: backend và client ID chưa thể kiểm chứng thật cho đến khi cấu hình Google OAuth; không được tính nghiệm thu end-to-end trước khi có đủ client IDs.

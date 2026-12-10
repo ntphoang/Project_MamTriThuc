@@ -61,3 +61,11 @@ Login dùng bố cục trực tiếp từ Figma `Auth / Login` node `2:2` vì b�
 Dùng SMTP qua Nodemailer để không khóa vào một nhà cung cấp. Migration thêm `email_verification_required` mặc định false cho tài khoản pilot cũ và bảng lưu hash token một lần, hạn 30 phút. Đăng ký mới đặt flag true và không tạo session. Chỉ đặt `email_verified_at` và tiêu thụ token trong cùng transaction. Đã xác minh Gmail SMTP và giao nhận tới hộp thư test local; nhà cung cấp khác cần kiểm tra riêng.
 
 Trang `/verify-email` chưa có frame Figma riêng; dùng màu, chữ, khoảng cách và nút theo token hiện tại. Nội dung chỉ báo kết quả xác thực và dẫn về đăng nhập.
+
+## 10/12/2026 — Khôi phục mật khẩu
+
+Tái sử dụng SMTP Nodemailer và `parents.email_verified_at`. Yêu cầu reset trả cùng phản hồi dù email có tồn tại hay không. Token 256 bit lưu hash trong bảng riêng, hết hạn sau 30 phút, dùng một lần. Đặt mật khẩu mới và xóa token/thu hồi toàn bộ session trong một transaction. Mật khẩu tối thiểu 8 ký tự.
+
+## 10/12/2026 — Google sign-in và liên kết parent
+
+Backend xác minh Google ID token bằng thư viện Google Auth, kiểm tra `aud` trong danh sách OAuth client ID, `iss`, `exp`, `email_verified` và dùng `sub` ổn định. `google_sub` nullable, unique trong MariaDB. Trong transaction, tìm sub trước; nếu chưa có thì nối parent trùng email hoặc tạo Google-only parent. Chỉ nối email khớp sau khi Google xác nhận email đã verify; không lưu token Google. Web/mobile lấy ID token bằng Expo AuthSession. Client ID là cấu hình công khai theo từng nền tảng; backend allowlist là nguồn quyết định tin cậy.
