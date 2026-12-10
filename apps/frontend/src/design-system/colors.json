@@ -5,6 +5,7 @@
     "primary": "#2F7D52",
     "text": "#183B29",
     "muted": "#496354",
+    "placeholder": "#8A9D8F",
     "border": "#B8D8C0"
   }
 }

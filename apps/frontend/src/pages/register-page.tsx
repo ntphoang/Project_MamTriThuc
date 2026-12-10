@@ -97,6 +97,7 @@ export default function RegisterPage() {
                 autoComplete={autoComplete}
                 secureTextEntry={isPassword && !isVisible}
                 placeholder={isPassword ? '••••••••' : 'ten@example.com'}
+                placeholderTextColor={tokens.colors.placeholder}
                 editable={!isSubmitting}
                 style={{
                   flex: 1,

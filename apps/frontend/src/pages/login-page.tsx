@@ -198,6 +198,7 @@ export default function LoginPage() {
                           keyboardType="email-address"
                           autoComplete="email"
                           placeholder="ten@example.com"
+                          placeholderTextColor={tokens.colors.placeholder}
                           editable={!isSubmitting}
                           style={{
                             flex: 1,
@@ -254,6 +255,7 @@ export default function LoginPage() {
                           secureTextEntry={!isPasswordVisible}
                           autoComplete="current-password"
                           placeholder="••••••••"
+                          placeholderTextColor={tokens.colors.placeholder}
                           editable={!isSubmitting}
                           onSubmitEditing={() => void submit()}
                           style={{
