@@ -8,7 +8,7 @@ Nguồn thực thi: `apps/frontend/src/design-system/tokens.ts`. Các token chí
 
 ## Component và icon
 
-Tái sử dụng `AppText`, `Button`, `Card`, `LoadingState`, `EmptyState`, `ErrorState` và form controls tại `design-system/components.tsx`. Icon chức năng chỉ dùng Phosphor; logo ứng dụng dùng `assets/images/brand-mark.png`. Loading, disabled, focus, validation và error phải rõ. Nút chính/input cao khoảng 50 px; vùng chạm tối thiểu 44×44 px. Field có label và lỗi gắn với field.
+Tái sử dụng `AppText`, `Button`, `Card`, `LoadingState`, `EmptyState`, `ErrorState` và form controls tại `design-system/components.tsx`. Icon chức năng chỉ dùng Phosphor qua `design-system/app-icon.tsx`; không import bộ icon khác hoặc dùng ảnh raster thay icon. Logo và hình minh họa thương hiệu được giữ dưới dạng asset. Loading, disabled, focus, validation và error phải rõ. Nút chính/input cao khoảng 50 px; vùng chạm tối thiểu 44×44 px. Field có label và lỗi gắn với field.
 
 ## Shell V1
 

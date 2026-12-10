@@ -15,11 +15,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { loginSchema, type LoginValues } from '../features/auth/auth-schema';
 import { useAuth } from '../features/auth/auth-context';
 import { tokens } from '../design-system/tokens';
+import { AppIcon } from '../design-system/app-icon';
 
 import brand from '../../assets/auth/brand.png';
-import mail from '../../assets/auth/mail.png';
-import lock from '../../assets/auth/lock.png';
-import eye from '../../assets/auth/eye.png';
 
 export default function LoginPage() {
   const { status, signIn } = useAuth();
@@ -186,7 +184,7 @@ export default function LoginPage() {
                       gap: 10,
                     }}
                   >
-                    <Image source={mail} style={{ width: 20, height: 20 }} />
+                    <AppIcon name="email" />
                     <Controller
                       control={control}
                       name="email"
@@ -243,7 +241,7 @@ export default function LoginPage() {
                       gap: 10,
                     }}
                   >
-                    <Image source={lock} style={{ width: 20, height: 20 }} />
+                    <AppIcon name="password" />
                     <Controller
                       control={control}
                       name="password"
@@ -274,7 +272,11 @@ export default function LoginPage() {
                       }
                       onPress={() => setIsPasswordVisible(!isPasswordVisible)}
                     >
-                      <Image source={eye} style={{ width: 20, height: 20 }} />
+                      <AppIcon
+                        name={
+                          isPasswordVisible ? 'hidePassword' : 'showPassword'
+                        }
+                      />
                     </Pressable>
                   </View>
                   {errors.password && (

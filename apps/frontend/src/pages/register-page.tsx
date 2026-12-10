@@ -8,7 +8,6 @@ import {
   Text,
   TextInput,
   View,
-  type ImageSourcePropType,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Controller, useForm } from 'react-hook-form';
@@ -19,10 +18,8 @@ import {
 } from '../features/auth/auth-schema';
 import { useAuth } from '../features/auth/auth-context';
 import { tokens } from '../design-system/tokens';
+import { AppIcon, type AppIconName } from '../design-system/app-icon';
 import brand from '../../assets/auth/brand.png';
-import mail from '../../assets/auth/mail.png';
-import lock from '../../assets/auth/lock.png';
-import eye from '../../assets/auth/eye.png';
 
 export default function RegisterPage() {
   const { status, signUp } = useAuth();
@@ -52,7 +49,7 @@ export default function RegisterPage() {
   function field(
     name: 'email' | 'password' | 'passwordConfirmation',
     label: string,
-    icon: ImageSourcePropType,
+    icon: AppIconName,
     autoComplete: 'email' | 'new-password',
   ) {
     const isPassword = name !== 'email';
@@ -80,7 +77,7 @@ export default function RegisterPage() {
             gap: 10,
           }}
         >
-          <Image source={icon} style={{ width: 20, height: 20 }} />
+          <AppIcon name={icon} />
           <Controller
             control={control}
             name={name}
@@ -113,7 +110,9 @@ export default function RegisterPage() {
               }
               onPress={() => setIsPasswordVisible(!isPasswordVisible)}
             >
-              <Image source={eye} style={{ width: 20, height: 20 }} />
+              <AppIcon
+                name={isPasswordVisible ? 'hidePassword' : 'showPassword'}
+              />
             </Pressable>
           )}
         </View>
@@ -241,17 +240,17 @@ export default function RegisterPage() {
               <ActivityIndicator accessibilityLabel="Đang khôi phục phiên" />
             ) : (
               <>
-                {field('email', 'Email', mail, 'email')}
+                {field('email', 'Email', 'email', 'email')}
                 {field(
                   'password',
                   'Mật khẩu (ít nhất 8 ký tự)',
-                  lock,
+                  'password',
                   'new-password',
                 )}
                 {field(
                   'passwordConfirmation',
                   'Xác nhận mật khẩu',
-                  lock,
+                  'password',
                   'new-password',
                 )}
                 <Pressable
