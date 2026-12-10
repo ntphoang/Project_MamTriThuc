@@ -1,0 +1,17 @@
+{
+  "name": "@mam-tri-thuc/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch --experimental-strip-types src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "create:parent": "node --env-file=.env --experimental-strip-types src/modules/auth/create-parent.ts"
+  },
+  "dependencies": {
+    "jose": "^6.3.1",
+    "mariadb": "^3.4.5"
+  }
+}

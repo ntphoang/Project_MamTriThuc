@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Mầm Tri Thức",
+    "slug": "mam-tri-thuc",
+    "scheme": "mamtrithuc",
+    "version": "0.1.0",
+    "plugins": ["expo-router"],
+    "web": { "bundler": "metro", "output": "static" }
+  }
+}

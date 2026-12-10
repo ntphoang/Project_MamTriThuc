@@ -1,0 +1,38 @@
+{
+  "name": "@mam-tri-thuc/frontend",
+  "version": "0.1.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "build": "expo export --platform web"
+  },
+  "dependencies": {
+    "expo": "~54.0.38",
+    "expo-router": "~6.0.0",
+    "expo-constants": "~18.0.14",
+    "expo-linking": "~8.0.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-web": "^0.21.0",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-screens": "~4.16.0",
+    "@mam-tri-thuc/contracts": "0.1.0",
+    "react-native-reanimated": "~4.1.1",
+    "@hookform/resolvers": "^5.2.2",
+    "nativewind": "4.2.7",
+    "react-native-worklets": "0.5.1",
+    "react-hook-form": "^7.65.0",
+    "@reduxjs/toolkit": "^2.9.0",
+    "react-redux": "^9.2.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.1.10",
+    "tailwindcss": "^3.4.17",
+    "babel-preset-expo": "~54.0.12"
+  }
+}
