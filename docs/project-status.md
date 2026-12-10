@@ -1,30 +1,30 @@
-# Trạng thái dự án Mầm Tri Thức
+# Trạng thái Mầm Tri Thức
 
-Cập nhật: 10/12/2026
+Cập nhật: 10/12/2026.
 
-## Chặng hiện tại: Tái khởi tạo và thiết kế
+## Chặng hiện tại: Khởi tạo source V1
 
-Source code ứng dụng đã được dọn khỏi working tree theo quyết định của dự án. Commit `0b2713e399bc5da21384ff5621985604e44041dc` giữ baseline cũ để tham khảo; không khôi phục nguyên trạng. Tài liệu sản phẩm, thiết kế học tập, ma trận kỹ năng và bằng chứng lịch sử được giữ lại. UX/UI mới tham khảo trực tiếp Figma; prototype HTML local đã bỏ.
+- Repo mới đã có baseline tài liệu tại commit `47e4e4d`, nhánh `feat/v1-rebuild-mariadb`.
+- Source cũ đã bỏ khỏi working tree. Các commit của repo cũ không được giả định có trong repo mới.
+- Đã tạo npm workspaces, Expo/React Native/Expo Router, Node.js/TypeScript và adapter MariaDB.
+- Backend chia module với Controller → Service → Repository; cấu trúc và tiêu chí tại `architecture.md`.
+- Chưa triển khai auth, hồ sơ trẻ, bài học hoặc tiến độ trong source mới.
+- Auth tự xây trên Node.js/MariaDB, hỗ trợ Google OAuth và email/mật khẩu; thiết kế token và thư viện sẽ chốt trước module auth.
+- Web dự kiến Cloudflare Pages; API và MariaDB trên VPS. Chưa deploy.
 
-## Kiến trúc mới
+## Giới hạn đã xác nhận
 
-- Expo + React Native + Expo Router + TypeScript cho web/iOS/Android.
-- Node.js + TypeScript backend trên VPS.
-- MariaDB trên VPS; không mở DB trực tiếp ra internet.
-- Cloudflare Pages cho web.
-- Auth đã chốt hướng tự xây trên Node.js/MariaDB, hỗ trợ Google OAuth và email/mật khẩu.
+- Môi trường hiện tại chặn tạo symlink npm workspace; cài đặt thông thường chưa pass.
+- Cổng MariaDB local 3306 có phản hồi TCP, nhưng chưa có tài khoản DB ứng dụng để xác minh query.
+- Git metadata bị giới hạn ghi trong phiên; commit/push có thể cần chạy từ PowerShell của người dùng.
+- Chưa kiểm tra responsive, Android/iOS hoặc luồng FE → API trong trình duyệt.
 
-## Trạng thái
+Không tính V1 hoàn tất khi chưa có bằng chứng cho luồng đăng nhập → học → lưu kết quả, kiểm tra ownership, build, responsive, HTTPS và backup/restore.
 
-- Yêu cầu và định hướng sản phẩm đã được thu thập; yêu cầu tái khởi tạo được ghi trong `product-requirements.md`.
-- `decisions.md` ghi quyết định mới nhất; phần Supabase/PostgreSQL cũ chỉ là lịch sử.
-- Chưa có source mới, môi trường staging hoặc bằng chứng kiểm thử cho kiến trúc mới.
-- Nhánh mới chưa tạo được vì môi trường từ chối ghi Git metadata `.git`.
+## Auth pilot đã triển khai
 
-## Cổng bắt đầu triển khai
+Đã xác minh schema parents/auth_sessions, kết nối MariaDB và kiểm tra auth DB thật. Có login/refresh/me/logout, JWT 15 phút, refresh rotation/thu hồi và password scrypt. Có form React Hook Form + Zod, ErrorBoundary và lỗi API. Typecheck/lint/test/backend build/web export pass. Cần tạo tài khoản pilot theo README để dùng giao diện. Chưa kiểm tra browser/thiết bị, Google OAuth, email verification/recovery và mobile SecureStore. Source chưa push do .git/index.lock bị chặn.
 
-1. Giải quyết quyền tạo nhánh Git hoặc chuẩn bị checkout riêng.
-2. Chốt thư viện OAuth, ORM/driver MariaDB và migration tool.
-3. Tạo skeleton FE/BE, rồi cập nhật hướng dẫn chạy và acceptance criteria theo mã mới.
+## Auth email/password — 10/12/2026
 
-Không đánh dấu V1 hoàn tất cho tới khi luồng E2E, kiểm thử, responsive, build, HTTPS và backup/restore có bằng chứng.
+Web pilot đã xác minh qua Chrome và MariaDB thật: login sai/đúng, JWT sai/hết hạn, refresh đồng thời, replay, logout, reload và route guard. Bằng chứng tại `evidence/auth-email-password-2026-12-10.md`. Chặng auth web đạt 6/7 tiêu chí đã ghi; native SecureStore/thiết bị còn thiếu. Khởi tạo source V1 vẫn 3/5 tiêu chí (60%) theo `architecture.md`; không tính V1 hoàn tất. Source local cần commit/push sau kiểm tra Git.

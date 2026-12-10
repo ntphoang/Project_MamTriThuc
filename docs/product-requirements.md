@@ -6,13 +6,13 @@
 
 **Tình trạng:** quyết định phạm vi nghiên cứu và bản thử, chưa phải yêu cầu triển khai được nghiệm thu. Các đoạn V1 bên dưới phản ánh sản phẩm cũ đã xóa khỏi thư mục làm việc; nếu mâu thuẫn thì dùng phần khảo sát này để soạn đặc tả mới.
 
-| Vấn đề | Quyết định đã xác nhận | Còn phải xác minh |
-| --- | --- | --- |
-| Lộ trình học | Xây khung kỹ năng cả Tiếng Việt và Toán từ nền tảng đến đầu ra lớp 5; trẻ đi theo kỹ năng, không hiển thị nhãn lớp như thước đo. | Chưa có ngân hàng bài và chuẩn chuyển kỹ năng được giáo viên duyệt. |
-| Bản thử đầu | Chỉ biên soạn và triển khai bài học **Tiếng Việt** trước; lộ trình bắt đầu với trẻ **5–6 tuổi** ở giai đoạn mầm non, trước khi học đọc, viết lớp 1. Bài đầu không yêu cầu trẻ biết chữ, âm hoặc vần. | Chưa chốt tập kỹ năng, số bài và thứ tự bài thử. |
-| Người dùng thử | Nhóm tiếp cận ban đầu có thể gồm trẻ lớp 1 đang học đọc; **mọi trẻ bắt đầu ứng dụng đều làm khảo sát năng lực** để được đề xuất điểm vào phù hợp, kể cả trẻ chưa nghe/nói được tiếng Việt. | Chưa có số gia đình tham gia; cần thiết kế khảo sát đủ ngắn, không dựa vào khả năng đọc và có cách xử lý khi trẻ chưa hiểu nhiệm vụ. |
-| Hai tín hiệu giá trị | Trẻ **chủ động muốn học tiếp**; phụ huynh **hiểu con vướng ở đâu**. | Cần thống nhất cách quan sát/ghi nhận hai tín hiệu, không tự gán điểm năng lực. |
-| Cách sử dụng | Phụ huynh **hướng dẫn ngắn bằng ngôn ngữ gia đình lúc bắt đầu** và cho trẻ xem cách thao tác; sau đó trẻ tự học qua hình, hành động mẫu và âm thanh tiếng Việt. Sản phẩm hỗ trợ cả trẻ chưa nghe và chưa nói được tiếng Việt. | Cần chốt lời hướng dẫn phụ huynh và thời điểm gọi phụ huynh quay lại; đánh giá nói kết hợp nhận xét phụ huynh và ghi âm, nhưng chưa chốt ai nghe/chấm bản ghi, sự đồng ý và thời hạn lưu/xóa. |
+| Vấn đề               | Quyết định đã xác nhận                                                                                                                                                                                                        | Còn phải xác minh                                                                                                                                                                             |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lộ trình học         | Xây khung kỹ năng cả Tiếng Việt và Toán từ nền tảng đến đầu ra lớp 5; trẻ đi theo kỹ năng, không hiển thị nhãn lớp như thước đo.                                                                                              | Chưa có ngân hàng bài và chuẩn chuyển kỹ năng được giáo viên duyệt.                                                                                                                           |
+| Bản thử đầu          | Chỉ biên soạn và triển khai bài học **Tiếng Việt** trước; lộ trình bắt đầu với trẻ **5–6 tuổi** ở giai đoạn mầm non, trước khi học đọc, viết lớp 1. Bài đầu không yêu cầu trẻ biết chữ, âm hoặc vần.                          | Chưa chốt tập kỹ năng, số bài và thứ tự bài thử.                                                                                                                                              |
+| Người dùng thử       | Nhóm tiếp cận ban đầu có thể gồm trẻ lớp 1 đang học đọc; **mọi trẻ bắt đầu ứng dụng đều làm khảo sát năng lực** để được đề xuất điểm vào phù hợp, kể cả trẻ chưa nghe/nói được tiếng Việt.                                    | Chưa có số gia đình tham gia; cần thiết kế khảo sát đủ ngắn, không dựa vào khả năng đọc và có cách xử lý khi trẻ chưa hiểu nhiệm vụ.                                                          |
+| Hai tín hiệu giá trị | Trẻ **chủ động muốn học tiếp**; phụ huynh **hiểu con vướng ở đâu**.                                                                                                                                                           | Cần thống nhất cách quan sát/ghi nhận hai tín hiệu, không tự gán điểm năng lực.                                                                                                               |
+| Cách sử dụng         | Phụ huynh **hướng dẫn ngắn bằng ngôn ngữ gia đình lúc bắt đầu** và cho trẻ xem cách thao tác; sau đó trẻ tự học qua hình, hành động mẫu và âm thanh tiếng Việt. Sản phẩm hỗ trợ cả trẻ chưa nghe và chưa nói được tiếng Việt. | Cần chốt lời hướng dẫn phụ huynh và thời điểm gọi phụ huynh quay lại; đánh giá nói kết hợp nhận xét phụ huynh và ghi âm, nhưng chưa chốt ai nghe/chấm bản ghi, sự đồng ý và thời hạn lưu/xóa. |
 
 **Ràng buộc đã nêu trước đó:** Một buổi dự kiến 15–30 phút; trẻ có thể học một mình hoặc cùng phụ huynh; khi vướng, nghe lại và nhận gợi ý trước, sau đó mới mời cha mẹ; phụ huynh xem câu trẻ sai và mức hỗ trợ đã dùng. Đây là mong muốn cần thử thực tế, chưa phải bằng chứng hiệu quả.
 
@@ -33,14 +33,14 @@
 
 ### Chốt thu thập yêu cầu cho bản nội bộ — 10/12/2026
 
-| Chủ đề | Quyết định |
-| --- | --- |
-| Độ dài khảo sát | Cho phụ huynh chọn **khảo sát ngắn** hoặc **khảo sát đầy đủ**. Giải thích ngắn rằng khảo sát đầy đủ có thể cho ứng dụng thêm bằng chứng để đề xuất điểm bắt đầu sát hơn; không hứa độ chính xác tuyệt đối. Chưa chốt số phút/câu. |
-| Bỏ qua khảo sát | Phụ huynh có thể chọn **không khảo sát và bắt đầu từ đầu**. Ứng dụng đưa trẻ vào kỹ năng nền tảng đầu tiên; không suy đoán trình độ. Phụ huynh có thể mở khảo sát sau từ khu vực phụ huynh. |
-| Trẻ chưa biết tiếng Việt | Ứng dụng hướng dẫn bằng hình, hoạt ảnh/thao tác mẫu và âm thanh tiếng Việt gắn ngữ cảnh; không yêu cầu trẻ đọc chữ hay hiểu chỉ dẫn tiếng Việt để trả lời câu đầu. Phụ huynh làm quen thao tác ban đầu bằng ngôn ngữ gia đình theo quyết định trước. |
-| Bài Tiếng Việt đầu tiên | Chủ dự án giao chuyên gia đề xuất theo chương trình chính thức và chuỗi kỹ năng tiên quyết. Hướng mặc định: tiếp nhận ngôn ngữ qua nghe, chú ý âm thanh và ghép âm với vật/hành động có nghĩa trước khi yêu cầu trẻ nói hoặc nhận diện chữ. Đây là đề xuất chuyên môn để phân tích, chưa phải nội dung đã duyệt. |
-| Mục tiêu phát hành | Bản đầu **chỉ dùng và kiểm thử nội bộ**, chưa phát hành cho nhóm phụ huynh bên ngoài. “Kiểm thử nội bộ” gồm kiểm tra luồng, nội dung, giao diện, dữ liệu và acceptance criteria; không tuyên bố đã xác nhận hiệu quả với người dùng thật. |
-| Ghi nhận kỹ năng nói | Phụ huynh nghe trẻ và ghi nhận xét; có thể dùng ghi âm theo quyết định đã nêu, nhưng việc có lưu bản ghi, ai truy cập và khi nào xóa phải được chốt trong thiết kế dữ liệu trước khi triển khai tính năng này. |
+| Chủ đề                   | Quyết định                                                                                                                                                                                                                                                                                                       |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Độ dài khảo sát          | Cho phụ huynh chọn **khảo sát ngắn** hoặc **khảo sát đầy đủ**. Giải thích ngắn rằng khảo sát đầy đủ có thể cho ứng dụng thêm bằng chứng để đề xuất điểm bắt đầu sát hơn; không hứa độ chính xác tuyệt đối. Chưa chốt số phút/câu.                                                                                |
+| Bỏ qua khảo sát          | Phụ huynh có thể chọn **không khảo sát và bắt đầu từ đầu**. Ứng dụng đưa trẻ vào kỹ năng nền tảng đầu tiên; không suy đoán trình độ. Phụ huynh có thể mở khảo sát sau từ khu vực phụ huynh.                                                                                                                      |
+| Trẻ chưa biết tiếng Việt | Ứng dụng hướng dẫn bằng hình, hoạt ảnh/thao tác mẫu và âm thanh tiếng Việt gắn ngữ cảnh; không yêu cầu trẻ đọc chữ hay hiểu chỉ dẫn tiếng Việt để trả lời câu đầu. Phụ huynh làm quen thao tác ban đầu bằng ngôn ngữ gia đình theo quyết định trước.                                                             |
+| Bài Tiếng Việt đầu tiên  | Chủ dự án giao chuyên gia đề xuất theo chương trình chính thức và chuỗi kỹ năng tiên quyết. Hướng mặc định: tiếp nhận ngôn ngữ qua nghe, chú ý âm thanh và ghép âm với vật/hành động có nghĩa trước khi yêu cầu trẻ nói hoặc nhận diện chữ. Đây là đề xuất chuyên môn để phân tích, chưa phải nội dung đã duyệt. |
+| Mục tiêu phát hành       | Bản đầu **chỉ dùng và kiểm thử nội bộ**, chưa phát hành cho nhóm phụ huynh bên ngoài. “Kiểm thử nội bộ” gồm kiểm tra luồng, nội dung, giao diện, dữ liệu và acceptance criteria; không tuyên bố đã xác nhận hiệu quả với người dùng thật.                                                                        |
+| Ghi nhận kỹ năng nói     | Phụ huynh nghe trẻ và ghi nhận xét; có thể dùng ghi âm theo quyết định đã nêu, nhưng việc có lưu bản ghi, ai truy cập và khi nào xóa phải được chốt trong thiết kế dữ liệu trước khi triển khai tính năng này.                                                                                                   |
 
 ## Quy trình SDLC đã chốt
 
@@ -138,3 +138,22 @@ Phần này là quyết định mới nhất cho lần tái khởi tạo; các m
 6. Staging có HTTPS, MariaDB không public trực tiếp, backup/restore được thử.
 7. Public signup chỉ bật khi toàn bộ release gate đạt.
 
+## Chặng khởi tạo source - 10/12/2026
+
+Phạm vi, phụ thuộc và acceptance criteria: `architecture.md`. FE có màn hình khởi động gọi API; backend có health/readiness và pool MariaDB. Các tiêu chí V1 về auth, học liệu, hồ sơ và tiến độ chưa hoàn thành trong chặng này.
+
+## Công cụ và xử lý lỗi được bổ sung
+
+Yêu cầu: xử lý lỗi tập trung; Redux Toolkit/RTK Query, React Hook Form + Zod và NativeWind/Tailwind. Phạm vi chi tiết và tiêu chí bổ sung trong decisions.md ngày 10/12/2026. Redux Toolkit thay Zustand; RTK Query thay lựa chọn TanStack Query để tránh hai cơ chế quản lý dữ liệu server.
+
+## JWT
+
+Auth sử dụng access token JWT 15 phút và refresh token có rotation/thu hồi. Chi tiết quyết định JWT ngày 10/12/2026 trong decisions.md.
+
+## Milestone auth email/password — 10/12/2026
+
+- Mục tiêu/người dùng: phụ huynh pilot đăng nhập, khôi phục phiên, vào trang sau đăng nhập và đăng xuất an toàn trên web.
+- Quyết định: access token chỉ ở bộ nhớ; web refresh bằng cookie HttpOnly; rotation chấp nhận cùng refresh token trong cửa sổ ngắn để request đồng thời trả cùng token kế tiếp. Sau cửa sổ, reuse thu hồi phiên. Native cần SecureStore trước khi coi là hỗ trợ.
+- Giả định/phụ thuộc: schema auth hiện có; API và web cùng site/origin cấu hình; tài khoản pilot tạo riêng.
+- Phạm vi: login/logout, refresh, guard phiên; ngoài phạm vi: Google OAuth, signup, recovery, nội dung học.
+- Acceptance: login đúng/sai qua API và UI; JWT sai/hết hạn và session thu hồi bị chặn; web reload khôi phục phiên; refresh đồng thời không đăng xuất; logout xóa cookie/cache và back/reload không vào route bảo vệ; typecheck/lint/test/build và responsive được ghi bằng chứng. Native SecureStore phải được xác minh riêng.
