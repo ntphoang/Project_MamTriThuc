@@ -20,6 +20,7 @@ import { useAuth } from '../features/auth/auth-context';
 import { tokens } from '../design-system/tokens';
 import { AppIcon, type AppIconName } from '../design-system/app-icon';
 import brand from '../../assets/auth/brand.png';
+import authHeroIllustration from '../../assets/auth/auth-hero-illustration.png';
 
 export default function RegisterPage() {
   const { status, signUp, resendVerification } = useAuth();
@@ -190,6 +191,7 @@ export default function RegisterPage() {
                 backgroundColor: '#d9a441',
               }}
             />
+            <Image source={authHeroIllustration} resizeMode="stretch" accessibilityIgnoresInvertColors style={{ position: 'absolute', width: '100%', height: '100%' }} />
             <View
               style={{
                 position: 'absolute',

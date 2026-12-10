@@ -8,9 +8,12 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc",
     "start": "node --env-file-if-exists=.env dist/main.js",
-    "create:parent": "node --env-file=.env --experimental-strip-types src/modules/auth/create-parent.ts"
+    "create:parent": "node --env-file=.env --experimental-strip-types src/modules/auth/create-parent.ts",
+    "migrate:password-reset": "node --env-file=.env --experimental-strip-types ../../database/apply-password-reset-migration.mjs",
+    "migrate:google-auth": "node --env-file=.env --experimental-strip-types ../../database/apply-google-auth-migration.mjs"
   },
   "dependencies": {
+    "google-auth-library": "^11.4.0",
     "jose": "^6.3.1",
     "mariadb": "^3.4.5",
     "nodemailer": "^10.6.6"

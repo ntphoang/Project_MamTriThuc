@@ -13,8 +13,34 @@ export function requireMailConfiguration() {
 }
 
 export async function sendVerificationEmail(email: string, token: string) {
+  await sendSecurityEmail(
+    email,
+    token,
+    'Xác thực email Mầm Tri Thức',
+    'verify-email',
+    'Xác thực email',
+  );
+}
+
+export async function sendPasswordResetEmail(email: string, token: string) {
+  await sendSecurityEmail(
+    email,
+    token,
+    'Đặt lại mật khẩu Mầm Tri Thức',
+    'reset-password',
+    'Đặt mật khẩu mới',
+  );
+}
+
+async function sendSecurityEmail(
+  email: string,
+  token: string,
+  subject: string,
+  path: string,
+  action: string,
+) {
   const mail = requireMailConfiguration();
-  const link = `${environment.webOrigin}/verify-email?token=${token}`;
+  const link = `${environment.webOrigin}/${path}?token=${token}`;
   const transport = nodemailer.createTransport({
     host: mail.host,
     port: mail.port,
@@ -32,9 +58,9 @@ export async function sendVerificationEmail(email: string, token: string) {
     await transport.sendMail({
       from: mail.from,
       to: email,
-      subject: 'Xác thực email Mầm Tri Thức',
-      text: `Mở liên kết để xác thực email trong 30 phút:\n${link}\nNếu cậu không đăng ký, hãy bỏ qua email này.`,
-      html: `<p>Mở liên kết để xác thực email trong 30 phút:</p><p><a href="${link}">Xác thực email</a></p><p>Nếu cậu không đăng ký, hãy bỏ qua email này.</p>`,
+      subject,
+      text: `Mở liên kết để ${action.toLowerCase()} trong 30 phút:\n${link}\nNếu cậu không yêu cầu, hãy bỏ qua email này.`,
+      html: `<p>Mở liên kết để ${action.toLowerCase()} trong 30 phút:</p><p><a href="${link}">${action}</a></p><p>Nếu cậu không yêu cầu, hãy bỏ qua email này.</p>`,
     });
   } catch {
     throw new AppError(

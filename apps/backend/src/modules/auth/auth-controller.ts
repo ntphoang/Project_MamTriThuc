@@ -4,11 +4,15 @@ import { AppError } from '../../http/app-error.ts';
 import { readJsonBody } from '../../http/json-body.ts';
 import {
   authenticate,
+  authenticateRefreshSession,
   invalidSession,
   login,
+  loginWithGoogle,
   logout,
   refresh,
   register,
+  requestPasswordReset,
+  resetPassword,
   resendVerification,
   verifyRegistrationEmail,
 } from './auth-service.ts';
@@ -19,6 +23,25 @@ const verificationAttempts = new Map<
   string,
   { count: number; until: number }
 >();
+const recoveryAttempts = new Map<string, { count: number; until: number }>();
+function checkRecoveryRateLimit(request: IncomingMessage, email: string) {
+  const now = Date.now();
+  for (const [key, entry] of recoveryAttempts)
+    if (entry.until <= now) recoveryAttempts.delete(key);
+  for (const [key, max] of [
+    ['ip:' + request.socket.remoteAddress, 10],
+    ['email:' + email, 3],
+  ] as const) {
+    const current = recoveryAttempts.get(key) ?? {
+      count: 0,
+      until: now + 60 * 60000,
+    };
+    current.count++;
+    recoveryAttempts.set(key, current);
+    if (current.count > max || recoveryAttempts.size > 10000)
+      throw new AppError(429, 'RATE_LIMITED', 'Cậu thử lại sau nhé.');
+  }
+}
 function checkVerificationRateLimit(request: IncomingMessage) {
   const now = Date.now();
   for (const [key, entry] of verificationAttempts)
@@ -86,6 +109,32 @@ function setRefreshCookie(
       (clear ? '0' : '604800') +
       secure,
   );
+}
+function includeNativeRefreshToken(request: IncomingMessage) {
+  return (
+    request.headers['expo-platform'] === 'ios' ||
+    request.headers['expo-platform'] === 'android'
+  );
+}
+function sendSession(
+  request: IncomingMessage,
+  response: ServerResponse,
+  result: { accessToken: string; refreshToken: string },
+) {
+  if (includeNativeRefreshToken(request)) {
+    response.writeHead(200).end(
+      JSON.stringify({
+        accessToken: result.accessToken,
+        refreshToken: result.refreshToken,
+        expiresIn: 900,
+      }),
+    );
+  } else {
+    setRefreshCookie(response, result.refreshToken);
+    response
+      .writeHead(200)
+      .end(JSON.stringify({ accessToken: result.accessToken, expiresIn: 900 }));
+  }
 }
 export async function handleAuth(
   request: IncomingMessage,
@@ -155,6 +204,46 @@ export async function handleAuth(
     response.writeHead(204).end();
     return true;
   }
+  if (request.method === 'POST' && path === '/v1/auth/forgot-password') {
+    checkOrigin(request);
+    const body = await readJsonBody(request);
+    if (
+      typeof body.email !== 'string' ||
+      body.email.length > 254 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())
+    )
+      throw new AppError(400, 'INVALID_INPUT', 'Email chưa đúng định dạng.');
+    const email = body.email.trim().toLowerCase();
+    checkRecoveryRateLimit(request, email);
+    await requestPasswordReset(email);
+    response.writeHead(202).end(
+      JSON.stringify({
+        message:
+          'Nếu email đã đăng ký, cậu sẽ nhận được hướng dẫn đặt lại mật khẩu.',
+      }),
+    );
+    return true;
+  }
+  if (request.method === 'POST' && path === '/v1/auth/reset-password') {
+    checkOrigin(request);
+    checkVerificationRateLimit(request);
+    const body = await readJsonBody(request);
+    if (
+      typeof body.token !== 'string' ||
+      typeof body.password !== 'string' ||
+      body.password.length < 8 ||
+      body.password.length > 256
+    )
+      throw new AppError(
+        400,
+        'INVALID_INPUT',
+        'Mật khẩu cần từ 8 đến 256 ký tự.',
+      );
+    await resetPassword(body.token, body.password);
+    setRefreshCookie(response, '', true);
+    response.writeHead(204).end();
+    return true;
+  }
   if (request.method === 'POST' && path === '/v1/auth/login') {
     checkOrigin(request);
     const body = await readJsonBody(request);
@@ -162,8 +251,9 @@ export async function handleAuth(
       typeof body.email !== 'string' ||
       typeof body.password !== 'string' ||
       body.email.length > 254 ||
+      body.password.length < 1 ||
       body.password.length > 256 ||
-      !body.email.includes('@')
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())
     )
       throw new AppError(
         400,
@@ -173,30 +263,46 @@ export async function handleAuth(
     const email = body.email.trim().toLowerCase();
     checkRateLimit(request, email);
     const result = await login(email, body.password);
-    setRefreshCookie(response, result.refreshToken);
-    response
-      .writeHead(200)
-      .end(JSON.stringify({ accessToken: result.accessToken, expiresIn: 900 }));
+    sendSession(request, response, result);
+    return true;
+  }
+  if (request.method === 'POST' && path === '/v1/auth/google') {
+    checkOrigin(request);
+    const body = await readJsonBody(request);
+    if (
+      typeof body.idToken !== 'string' ||
+      body.idToken.length > 8192 ||
+      typeof body.nonce !== 'string' ||
+      body.nonce.length > 256
+    )
+      throw new AppError(400, 'INVALID_INPUT', 'Thông tin Google chưa hợp lệ.');
+    checkGoogleRateLimit(request);
+    const result = await loginWithGoogle(body.idToken, body.nonce);
+    sendSession(request, response, result);
     return true;
   }
   if (request.method === 'POST' && path === '/v1/auth/refresh') {
     checkOrigin(request);
-    const token = request.headers.cookie
-      ?.split(';')
-      .map((item) => item.trim())
-      .find((item) => item.startsWith('mtt_refresh='))
-      ?.slice(12);
+    const token = request.headers.authorization?.startsWith('Refresh ')
+      ? request.headers.authorization.slice(8)
+      : request.headers.cookie
+          ?.split(';')
+          .map((item) => item.trim())
+          .find((item) => item.startsWith('mtt_refresh='))
+          ?.slice(12);
     if (!token) throw invalidSession();
     try {
       const result = await refresh(token);
-      setRefreshCookie(response, result.refreshToken);
-      response
-        .writeHead(200)
-        .end(
-          JSON.stringify({ accessToken: result.accessToken, expiresIn: 900 }),
-        );
+      if (/^Refresh /.test(request.headers.authorization ?? '')) {
+        response
+          .writeHead(200)
+          .end(JSON.stringify({ ...result, expiresIn: 900 }));
+      } else {
+        sendSession(request, response, result);
+      }
     } catch (error) {
-      setRefreshCookie(response, '', true);
+      if (!includeNativeRefreshToken(request))
+        setRefreshCookie(response, '', true);
       throw error;
     }
     return true;
@@ -205,11 +311,20 @@ export async function handleAuth(
     (request.method === 'GET' && path === '/v1/auth/me') ||
     (request.method === 'POST' && path === '/v1/auth/logout')
   ) {
-    const claims = await authenticate(request.headers.authorization);
+    const authorization = request.headers.authorization;
+    if (request.method === 'POST' && authorization?.startsWith('Refresh ')) {
+      await authenticateRefreshSession(authorization.slice(8));
+      const sessionId = authorization.slice(8).split('.')[0];
+      await logout(sessionId);
+      response.writeHead(204).end();
+      return true;
+    }
+    const claims = await authenticate(authorization);
     if (request.method === 'POST') {
       checkOrigin(request);
       await logout(claims.sessionId);
-      setRefreshCookie(response, '', true);
+      if (!includeNativeRefreshToken(request))
+        setRefreshCookie(response, '', true);
       response.writeHead(204).end();
     } else
       response
@@ -218,4 +333,17 @@ export async function handleAuth(
     return true;
   }
   return false;
+}
+
+function checkGoogleRateLimit(request: IncomingMessage) {
+  const now = Date.now();
+  const key = 'google:' + (request.socket.remoteAddress ?? 'unknown');
+  const current = attempts.get(key);
+  if (!current || current.until <= now) {
+    attempts.set(key, { count: 1, until: now + 15 * 60000 });
+    return;
+  }
+  current.count++;
+  if (current.count > 20 || attempts.size > 10000)
+    throw new AppError(429, 'RATE_LIMITED', 'Cậu thử lại sau nhé.');
 }

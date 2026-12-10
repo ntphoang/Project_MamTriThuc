@@ -55,14 +55,20 @@ test(
     process.env.SMTP_USER = 'test';
     process.env.SMTP_PASSWORD = 'test';
     process.env.SMTP_FROM = 'test@example.invalid';
+    process.env.GOOGLE_OAUTH_CLIENT_IDS = '';
     const { getDatabasePool, closeDatabasePool } =
       await import('../dist/database/database-pool.js');
     const { hashPassword } =
       await import('../dist/modules/auth/password-service.js');
+    const { signInWithGoogle } =
+      await import('../dist/modules/auth/auth-repository.js');
     const { handleRequest } = await import('../dist/http/request-handler.js');
     const parentId = randomUUID();
     const email = 'test-' + parentId + '@example.invalid';
     const registeredEmail = 'signup-' + parentId + '@example.invalid';
+    const googleLinkId = randomUUID();
+    const googleLinkEmail = 'google-link-' + parentId + '@example.invalid';
+    const googleOnlyEmail = 'google-only-' + parentId + '@example.invalid';
     const extraEmails = [];
     const password = randomBytes(24).toString('hex');
     const pool = getDatabasePool();
@@ -74,10 +80,44 @@ test(
         'INSERT INTO parents(parent_id,email,password_hash) VALUES (?,?,?)',
         [parentId, email, await hashPassword(password)],
       );
+      const linkedPasswordHash = await hashPassword(password);
+      await pool.query(
+        'INSERT INTO parents(parent_id,email,password_hash,email_verification_required) VALUES (?,?,?,TRUE)',
+        [googleLinkId, googleLinkEmail, linkedPasswordHash],
+      );
+      const linkedSession = await signInWithGoogle(
+        'google-sub-' + googleLinkId,
+        googleLinkEmail,
+      );
+      assert.ok(linkedSession.accessToken);
+      const linkedRows = await pool.query(
+        'SELECT parent_id,password_hash,email_verified_at,email_verification_required,google_sub FROM parents WHERE email=?',
+        [googleLinkEmail],
+      );
+      assert.equal(linkedRows.length, 1);
+      assert.equal(linkedRows[0].parent_id, googleLinkId);
+      assert.equal(linkedRows[0].password_hash, linkedPasswordHash);
+      assert.ok(linkedRows[0].email_verified_at);
+      assert.equal(Number(linkedRows[0].email_verification_required), 0);
+      assert.equal(linkedRows[0].google_sub, 'google-sub-' + googleLinkId);
+      await signInWithGoogle('google-sub-only-' + parentId, googleOnlyEmail);
+      const googleOnlyRows = await pool.query(
+        'SELECT parent_id,password_hash,email_verified_at FROM parents WHERE email=?',
+        [googleOnlyEmail],
+      );
+      assert.equal(googleOnlyRows.length, 1);
+      assert.equal(googleOnlyRows[0].password_hash, null);
+      assert.ok(googleOnlyRows[0].email_verified_at);
       server.listen(0, '127.0.0.1');
       await once(server, 'listening');
       const base = 'http://127.0.0.1:' + server.address().port + '/v1/auth/';
       const origin = process.env.WEB_ORIGIN ?? 'http://localhost:8081';
+      const googleUnavailable = await fetch(base + 'google', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: origin },
+        body: JSON.stringify({ idToken: 'test-token', nonce: 'test-nonce' }),
+      });
+      assert.equal(googleUnavailable.status, 503);
       const signup = (pass, passwordConfirmation = pass) =>
         fetch(base + 'register', {
           method: 'POST',
@@ -185,6 +225,71 @@ test(
         }),
       });
       assert.equal(verifiedLogin.status, 200);
+      const verifiedLoginBody = await verifiedLogin.json();
+      const verifiedCookie = verifiedLogin.headers
+        .get('set-cookie')
+        .split(';')[0];
+      const forgot = (targetEmail) =>
+        fetch(base + 'forgot-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Origin: origin },
+          body: JSON.stringify({ email: targetEmail }),
+        });
+      const resetRequest = await forgot(registeredEmail);
+      const unknownResetRequest = await forgot(
+        'absent-' + parentId + '@example.invalid',
+      );
+      assert.equal(resetRequest.status, 202);
+      assert.equal(unknownResetRequest.status, resetRequest.status);
+      assert.equal(await resetRequest.text(), await unknownResetRequest.text());
+      const resetMail = messages
+        .at(-1)
+        .replace(/=\n/g, '')
+        .replace(/=3D/g, '=');
+      const resetToken = /reset-password\?token=([a-f0-9]{64})/.exec(
+        resetMail,
+      )?.[1];
+      assert.ok(resetToken);
+      const reset = (token, pass) =>
+        fetch(base + 'reset-password', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Origin: origin,
+            Cookie: verifiedCookie,
+          },
+          body: JSON.stringify({ token, password: pass }),
+        });
+      const newPassword = 'new-valid-pass-456';
+      const resetResponse = await reset(resetToken, newPassword);
+      assert.equal(resetResponse.status, 204);
+      assert.match(resetResponse.headers.get('set-cookie'), /Max-Age=0/);
+      assert.equal((await reset(resetToken, newPassword)).status, 400);
+      const oldPasswordLogin = await fetch(base + 'login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: origin },
+        body: JSON.stringify({
+          email: registeredEmail,
+          password: 'valid-pass-123',
+        }),
+      });
+      assert.equal(oldPasswordLogin.status, 401);
+      const newPasswordLogin = await fetch(base + 'login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: origin },
+        body: JSON.stringify({ email: registeredEmail, password: newPassword }),
+      });
+      assert.equal(newPasswordLogin.status, 200);
+      assert.equal(
+        (
+          await fetch(base + 'me', {
+            headers: {
+              Authorization: 'Bearer ' + verifiedLoginBody.accessToken,
+            },
+          })
+        ).status,
+        401,
+      );
       async function signIn(pass = password) {
         return fetch(base + 'login', {
           method: 'POST',
@@ -205,6 +310,29 @@ test(
         (await me(accessToken.slice(0, -8) + 'modified')).status,
         401,
       );
+      const nativeLogin = await fetch(base + 'login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Origin: origin,
+          'Expo-Platform': 'ios',
+        },
+        body: JSON.stringify({ email, password }),
+      });
+      assert.equal(nativeLogin.status, 200);
+      assert.equal(nativeLogin.headers.get('set-cookie'), null);
+      const nativeSession = await nativeLogin.json();
+      assert.match(nativeSession.refreshToken, /^[a-f0-9-]{36}\.[a-f0-9]{64}$/);
+      const nativeRefresh = await fetch(base + 'refresh', {
+        method: 'POST',
+        headers: {
+          Origin: origin,
+          'Expo-Platform': 'ios',
+          Authorization: 'Refresh ' + nativeSession.refreshToken,
+        },
+      });
+      assert.equal(nativeRefresh.status, 200);
+      assert.ok((await nativeRefresh.json()).refreshToken);
       const sessionId = cookie.split('=')[1].split('.')[0];
       const expired = await new SignJWT({ sessionId })
         .setProtectedHeader({ alg: 'HS256' })
@@ -240,6 +368,7 @@ test(
       assert.equal((await me((await rotate.json()).accessToken)).status, 401);
       const next = await signIn();
       const nextToken = (await next.json()).accessToken;
+      const nextCookie = next.headers.get('set-cookie').split(';')[0];
       const logout = await fetch(base + 'logout', {
         method: 'POST',
         headers: { Authorization: 'Bearer ' + nextToken, Origin: origin },
@@ -247,12 +376,19 @@ test(
       assert.equal(logout.status, 204);
       assert.match(logout.headers.get('set-cookie'), /Max-Age=0/);
       assert.equal((await me(nextToken)).status, 401);
+      const revokedRefresh = await fetch(base + 'refresh', {
+        method: 'POST',
+        headers: { Cookie: nextCookie, Origin: origin },
+      });
+      assert.equal(revokedRefresh.status, 401);
       assert.equal((await fetch(base + 'me')).status, 401);
     } finally {
       if (server.listening)
         await new Promise((resolve) => server.close(resolve));
       await pool.query('DELETE FROM parents WHERE parent_id=?', [parentId]);
       await pool.query('DELETE FROM parents WHERE email=?', [registeredEmail]);
+      await pool.query('DELETE FROM parents WHERE parent_id=?', [googleLinkId]);
+      await pool.query('DELETE FROM parents WHERE email=?', [googleOnlyEmail]);
       for (const extraEmail of extraEmails)
         await pool.query('DELETE FROM parents WHERE email=?', [extraEmail]);
       await closeDatabasePool();

@@ -4,7 +4,11 @@
     "slug": "mam-tri-thuc",
     "scheme": "mamtrithuc",
     "version": "0.1.0",
-    "plugins": ["expo-router"],
-    "web": { "bundler": "metro", "output": "static" }
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router", "expo-secure-store", "expo-web-browser"],
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    }
   }
 }

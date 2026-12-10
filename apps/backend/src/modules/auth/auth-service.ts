@@ -1,25 +1,32 @@
 import { createHash, createHmac, randomBytes, randomUUID } from 'node:crypto';
+import { OAuth2Client } from 'google-auth-library';
 import { AppError } from '../../http/app-error.ts';
+import { environment } from '../../config/environment.ts';
 import { createAccessToken, verifyAccessToken } from './jwt-service.ts';
 import { hashPassword, verifyPassword } from './password-service.ts';
 import {
   createSession,
   createParentWithVerification,
   createVerificationToken,
+  createPasswordReset,
+  resetPassword as resetPasswordToken,
   verifyEmailToken,
   findParent,
   getSession,
   revokeSession,
   rotateSession,
+  signInWithGoogle,
 } from './auth-repository.ts';
 import {
   requireMailConfiguration,
+  sendPasswordResetEmail,
   sendVerificationEmail,
 } from './verification-mailer.ts';
 
 const dummyHash = hashPassword(randomBytes(32).toString('hex'));
 const hashToken = (value: string) =>
   createHash('sha256').update(value).digest('hex');
+const googleClient = new OAuth2Client();
 export function invalidSession() {
   return new AppError(
     401,
@@ -82,6 +89,32 @@ export async function verifyRegistrationEmail(token: string) {
       'Liên kết xác thực không hợp lệ hoặc đã hết hạn.',
     );
 }
+export async function requestPasswordReset(email: string) {
+  const parent = await findParent(email);
+  if (!parent || !parent.email_verified_at || !parent.password_hash) return;
+  const token = randomBytes(32).toString('hex');
+  await createPasswordReset(parent.parent_id, hashToken(token));
+  try {
+    await sendPasswordResetEmail(email, token);
+  } catch {
+    console.warn(JSON.stringify({ event: 'password_reset_mail_failed' }));
+  }
+}
+export async function resetPassword(token: string, password: string) {
+  if (!/^[a-f0-9]{64}$/.test(token))
+    throw new AppError(
+      400,
+      'INVALID_RESET',
+      'Liên kết đặt lại không hợp lệ hoặc đã hết hạn.',
+    );
+  const passwordHash = await hashPassword(password);
+  if (!(await resetPasswordToken(hashToken(token), passwordHash)))
+    throw new AppError(
+      400,
+      'INVALID_RESET',
+      'Liên kết đặt lại không hợp lệ hoặc đã hết hạn.',
+    );
+}
 export async function login(email: string, password: string) {
   const parent = await findParent(email);
   const isValid = await verifyPassword(
@@ -105,6 +138,40 @@ export async function login(email: string, password: string) {
   const accessToken = await createAccessToken(parent.parent_id, sessionId);
   await createSession(sessionId, parent.parent_id, hashToken(refreshToken));
   return { accessToken, refreshToken };
+}
+export async function loginWithGoogle(idToken: string, nonce: string) {
+  const audiences = environment.googleClientIds;
+  if (audiences.length === 0)
+    throw new AppError(
+      503,
+      'GOOGLE_LOGIN_UNAVAILABLE',
+      'Đăng nhập Google chưa được cấu hình.',
+    );
+  try {
+    const ticket = await googleClient.verifyIdToken({
+      idToken,
+      audience: audiences,
+    });
+    const claims = ticket.getPayload();
+    if (
+      !claims?.sub ||
+      !claims.email ||
+      claims.email_verified !== true ||
+      !nonce ||
+      claims.nonce !== nonce ||
+      !audiences.includes(claims.aud)
+    )
+      throw new Error('Missing verified Google identity claims');
+    return await signInWithGoogle(claims.sub, claims.email.toLowerCase());
+  } catch (error) {
+    if (error instanceof AppError) throw error;
+    console.warn(JSON.stringify({ event: 'google_signin_rejected' }));
+    throw new AppError(
+      401,
+      'INVALID_GOOGLE_CREDENTIAL',
+      'Không xác minh được tài khoản Google. Cậu thử lại nhé.',
+    );
+  }
 }
 export async function refresh(token: string) {
   if (!/^[a-f0-9-]{36}\.[a-f0-9]{64}$/.test(token)) throw invalidSession();
@@ -144,6 +211,18 @@ export async function authenticate(header: string | undefined) {
   )
     throw invalidSession();
   return claims;
+}
+export async function authenticateRefreshSession(token: string) {
+  if (!/^[a-f0-9-]{36}\.[a-f0-9]{64}$/.test(token)) throw invalidSession();
+  const [sessionId] = token.split('.');
+  const session = await getSession(sessionId);
+  if (
+    !session ||
+    session.revoked_at ||
+    !session.is_active ||
+    session.refresh_token_hash !== hashToken(token)
+  )
+    throw invalidSession();
 }
 export async function logout(sessionId: string) {
   await revokeSession(sessionId);

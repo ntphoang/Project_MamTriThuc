@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useRef,
@@ -9,16 +10,23 @@ import {
 import { useDispatch } from 'react-redux';
 import { api } from '../../services/api';
 import * as auth from '../../services/auth-api';
-import type { LoginValues, RegistrationValues } from './auth-schema';
+import type {
+  ForgotPasswordValues,
+  LoginValues,
+  RegistrationValues,
+} from './auth-schema';
 
 type Status = 'restoring' | 'anonymous' | 'authenticated';
 interface AuthContextValue {
   status: Status;
   accessToken?: string;
   signIn: (values: LoginValues) => Promise<void>;
+  signInWithGoogle: (idToken: string, nonce: string) => Promise<void>;
   signUp: (values: RegistrationValues) => Promise<void>;
   verifyEmail: (token: string) => Promise<void>;
   resendVerification: (email: string) => Promise<void>;
+  sendPasswordReset: (values: ForgotPasswordValues) => Promise<void>;
+  resetPassword: (token: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
 }
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -74,6 +82,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setAccessToken(result.accessToken);
     setStatus('authenticated');
   }
+  const signInWithGoogle = useCallback(
+    async (idToken: string, nonce: string) => {
+      const current = ++generation.current;
+      const result = await auth.loginWithGoogle(idToken, nonce);
+      if (generation.current !== current) return;
+      dispatch(api.util.resetApiState());
+      setAccessToken(result.accessToken);
+      setStatus('authenticated');
+    },
+    [dispatch],
+  );
   async function signUp(values: RegistrationValues) {
     await auth.register(values);
   }
@@ -93,15 +112,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       dispatch(api.util.resetApiState());
     }
   }
+  async function sendPasswordReset(values: ForgotPasswordValues) {
+    await auth.forgotPassword(values);
+  }
+  async function resetPassword(token: string, password: string) {
+    const current = ++generation.current;
+    await auth.resetPassword(token, password);
+    if (generation.current === current) {
+      setAccessToken(undefined);
+      setStatus('anonymous');
+      dispatch(api.util.resetApiState());
+    }
+  }
   return (
     <AuthContext.Provider
       value={{
         status,
         accessToken,
         signIn,
+        signInWithGoogle,
         signUp,
         verifyEmail: auth.verifyEmail,
         resendVerification: auth.resendVerification,
+        sendPasswordReset,
+        resetPassword,
         signOut,
       }}
     >

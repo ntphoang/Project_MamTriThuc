@@ -13,10 +13,11 @@ export function withExceptionHandler(handler: RequestHandler): RequestHandler {
       await handler(request, response);
     } catch (error: unknown) {
       const requestId = randomUUID();
-      const isExpected =
-        error instanceof AppError && error.status >= 400 && error.status < 500;
+      const isSafeAppError =
+        error instanceof AppError &&
+        ((error.status >= 400 && error.status < 500) || error.status === 503);
       // Error objects may include SQL or credentials: log only a correlation ID.
-      if (!isExpected)
+      if (!isSafeAppError)
         console.error(JSON.stringify({ event: 'request_failed', requestId }));
       if (response.headersSent) {
         response.destroy();
@@ -25,11 +26,11 @@ export function withExceptionHandler(handler: RequestHandler): RequestHandler {
       response.setHeader('Content-Type', 'application/json; charset=utf-8');
       response.setHeader('Cache-Control', 'no-store');
       response.setHeader('X-Request-Id', requestId);
-      response.writeHead(isExpected ? error.status : 500).end(
+      response.writeHead(isSafeAppError ? error.status : 500).end(
         JSON.stringify({
           error: {
-            code: isExpected ? error.code : 'INTERNAL_ERROR',
-            message: isExpected
+            code: isSafeAppError ? error.code : 'INTERNAL_ERROR',
+            message: isSafeAppError
               ? error.message
               : 'Đã có lỗi xảy ra. Vui lòng thử lại.',
             requestId,

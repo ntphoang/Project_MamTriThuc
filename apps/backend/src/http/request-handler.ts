@@ -24,7 +24,7 @@ async function routeRequest(
     response.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
     response.setHeader(
       'Access-Control-Allow-Headers',
-      'Content-Type, Authorization',
+      'Content-Type, Authorization, Expo-Platform',
     );
     response.writeHead(204).end();
     return;

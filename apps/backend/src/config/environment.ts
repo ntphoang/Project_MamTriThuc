@@ -15,6 +15,10 @@ export const environment = {
   signupEnabled:
     env.SIGNUP_ENABLED === 'true' &&
     env.NODE_ENV?.toLowerCase() !== 'production',
+  googleClientIds: (env.GOOGLE_OAUTH_CLIENT_IDS ?? '')
+    .split(',')
+    .map((clientId) => clientId.trim())
+    .filter(Boolean),
   mail:
     env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASSWORD && env.SMTP_FROM
       ? {

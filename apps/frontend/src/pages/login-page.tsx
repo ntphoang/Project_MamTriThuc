@@ -1,8 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Redirect } from 'expo-router';
+import * as Google from 'expo-auth-session/providers/google';
+import * as WebBrowser from 'expo-web-browser';
 import {
   ActivityIndicator,
   Image,
+  Platform,
   Pressable,
   ScrollView,
   Text,
@@ -16,13 +19,59 @@ import { loginSchema, type LoginValues } from '../features/auth/auth-schema';
 import { useAuth } from '../features/auth/auth-context';
 import { tokens } from '../design-system/tokens';
 import { AppIcon } from '../design-system/app-icon';
+import { GoogleBrandMark } from '../features/auth/google-brand-mark';
 
 import brand from '../../assets/auth/brand.png';
+import authHeroIllustration from '../../assets/auth/auth-hero-illustration.png';
+
+WebBrowser.maybeCompleteAuthSession();
+const googleConfig = {
+  webClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID || 'not-configured',
+  iosClientId: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID || 'not-configured',
+  androidClientId:
+    process.env.EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID || 'not-configured',
+  ...(process.env.EXPO_PUBLIC_GOOGLE_REDIRECT_URI
+    ? { redirectUri: process.env.EXPO_PUBLIC_GOOGLE_REDIRECT_URI }
+    : {}),
+};
+const hasGoogleClient = Boolean(
+  Platform.OS === 'web'
+    ? process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID
+    : Platform.OS === 'ios'
+      ? process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID
+      : process.env.EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID,
+);
 
 export default function LoginPage() {
-  const { status, signIn } = useAuth();
+  const { status, signIn, signInWithGoogle } = useAuth();
   const [message, setMessage] = useState('');
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const [googleMessage, setGoogleMessage] = useState('');
+  const [request, response, promptAsync] = Google.useIdTokenAuthRequest({
+    ...googleConfig,
+    scopes: ['openid', 'profile', 'email'],
+    selectAccount: true,
+  });
+  useEffect(() => {
+    if (response?.type !== 'success') return;
+    const idToken = response.params.id_token;
+    if (!idToken) {
+      setGoogleMessage('Google chưa trả thông tin đăng nhập. Cậu thử lại nhé.');
+      return;
+    }
+    const nonce = request?.nonce;
+    if (!nonce) {
+      setGoogleMessage('Phiên Google chưa hợp lệ. Cậu thử lại nhé.');
+      return;
+    }
+    void signInWithGoogle(idToken, nonce).catch((error) => {
+      setGoogleMessage(
+        error instanceof Error
+          ? error.message
+          : 'Đăng nhập Google chưa thành công.',
+      );
+    });
+  }, [request, response, signInWithGoogle]);
   const {
     control,
     handleSubmit,
@@ -99,6 +148,7 @@ export default function LoginPage() {
                 backgroundColor: '#d9a441',
               }}
             />
+            <Image source={authHeroIllustration} resizeMode="stretch" accessibilityIgnoresInvertColors style={{ position: 'absolute', width: '100%', height: '100%' }} />
             <View
               style={{
                 position: 'absolute',
@@ -290,6 +340,22 @@ export default function LoginPage() {
                     </Text>
                   )}
                 </View>
+                <Link href="/forgot-password" asChild>
+                  <Pressable
+                    accessibilityRole="button"
+                    style={{ alignSelf: 'stretch', alignItems: 'flex-end' }}
+                  >
+                    <Text
+                      style={{
+                        color: tokens.colors.primary,
+                        fontSize: 14,
+                        fontWeight: '600',
+                      }}
+                    >
+                      Quên mật khẩu?
+                    </Text>
+                  </Pressable>
+                </Link>
                 <Pressable
                   accessibilityRole="button"
                   accessibilityState={{ disabled: isSubmitting }}
@@ -301,7 +367,7 @@ export default function LoginPage() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     backgroundColor: tokens.colors.primary,
-                    marginTop: 34,
+                    marginTop: 0,
                   }}
                 >
                   <Text
@@ -315,6 +381,57 @@ export default function LoginPage() {
                     {isSubmitting ? 'Đang đăng nhập…' : 'Đăng nhập'}
                   </Text>
                 </Pressable>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityState={{
+                    disabled: isSubmitting || !hasGoogleClient || !request,
+                  }}
+                  disabled={isSubmitting || !hasGoogleClient || !request}
+                  onPress={() => {
+                    setGoogleMessage('');
+                    if (!hasGoogleClient) {
+                      setGoogleMessage('Đăng nhập Google chưa được cấu hình.');
+                      return;
+                    }
+                    void promptAsync().catch(() =>
+                      setGoogleMessage('Chưa mở được Google. Cậu thử lại nhé.'),
+                    );
+                  }}
+                  style={{
+                    height: 50,
+                    borderRadius: 25,
+                    borderWidth: 1,
+                    borderColor: '#86b995',
+                    flexDirection: 'row',
+                    gap: 9,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    opacity: !hasGoogleClient ? 0.65 : 1,
+                  }}
+                >
+                  <GoogleBrandMark />
+                  <Text
+                    style={{
+                      fontSize: 16,
+                      lineHeight: 23,
+                      fontWeight: '600',
+                      color: tokens.colors.primary,
+                    }}
+                  >
+                    Tiếp tục với Google
+                  </Text>
+                </Pressable>
+                {!hasGoogleClient && (
+                  <Text
+                    style={{
+                      alignSelf: 'center',
+                      color: tokens.colors.muted,
+                      fontSize: 12,
+                    }}
+                  >
+                    Đăng nhập Google chưa được cấu hình.
+                  </Text>
+                )}
                 <Link href="/register" asChild>
                   <Pressable
                     accessibilityRole="button"
@@ -339,6 +456,14 @@ export default function LoginPage() {
                 style={{ color: '#a33a36', fontSize: 14 }}
               >
                 {message}
+              </Text>
+            )}
+            {!!googleMessage && (
+              <Text
+                accessibilityRole="alert"
+                style={{ color: '#a33a36', fontSize: 14 }}
+              >
+                {googleMessage}
               </Text>
             )}
           </View>
