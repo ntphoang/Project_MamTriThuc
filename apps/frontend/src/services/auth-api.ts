@@ -54,13 +54,25 @@ export async function login(values: LoginValues) {
   );
 }
 export async function register(values: RegistrationValues) {
-  return parseToken(
-    await request('register', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: values.email, password: values.password }),
-    }),
-  );
+  await request('register', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: values.email, password: values.password }),
+  });
+}
+export async function verifyEmail(token: string) {
+  await request('verify-email', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token }),
+  });
+}
+export async function resendVerification(email: string) {
+  await request('resend-verification', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email }),
+  });
 }
 let pendingRefresh: Promise<TokenResponse> | undefined;
 export function restoreSession() {

@@ -22,13 +22,17 @@ import { AppIcon, type AppIconName } from '../design-system/app-icon';
 import brand from '../../assets/auth/brand.png';
 
 export default function RegisterPage() {
-  const { status, signUp } = useAuth();
+  const { status, signUp, resendVerification } = useAuth();
   const [message, setMessage] = useState('');
+  const [registeredEmail, setRegisteredEmail] = useState('');
+  const [isResending, setIsResending] = useState(false);
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [isConfirmationVisible, setIsConfirmationVisible] = useState(false);
   const {
     control,
     handleSubmit,
+    getValues,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm<RegistrationValues>({
     resolver: zodResolver(registrationSchema),
@@ -38,6 +42,8 @@ export default function RegisterPage() {
     setMessage('');
     try {
       await signUp(values);
+      setRegisteredEmail(values.email.trim().toLowerCase());
+      reset({ email: '', password: '', passwordConfirmation: '' });
     } catch (error) {
       setMessage(
         error instanceof Error
@@ -240,6 +246,38 @@ export default function RegisterPage() {
             </Text>
             {status === 'restoring' ? (
               <ActivityIndicator accessibilityLabel="Đang khôi phục phiên" />
+            ) : registeredEmail ? (
+              <>
+                <Text style={{ color: tokens.colors.text, lineHeight: 22 }}>
+                  Tớ đã gửi liên kết xác thực tới {registeredEmail}. Cậu kiểm
+                  tra hộp thư và spam, rồi mở liên kết trong 30 phút nhé.
+                </Text>
+                <Pressable
+                  accessibilityRole="button"
+                  disabled={isResending}
+                  onPress={() => {
+                    setIsResending(true);
+                    void resendVerification(registeredEmail)
+                      .then(() =>
+                        setMessage('Đã yêu cầu gửi lại email xác thực.'),
+                      )
+                      .catch((error: unknown) =>
+                        setMessage(
+                          error instanceof Error
+                            ? error.message
+                            : 'Chưa gửi lại được.',
+                        ),
+                      )
+                      .finally(() => setIsResending(false));
+                  }}
+                >
+                  <Text
+                    style={{ color: tokens.colors.primary, fontWeight: '600' }}
+                  >
+                    {isResending ? 'Đang gửi lại…' : 'Gửi lại email xác thực'}
+                  </Text>
+                </Pressable>
+              </>
             ) : (
               <>
                 {field('email', 'Email', 'email', 'email')}
@@ -285,10 +323,44 @@ export default function RegisterPage() {
             {!!message && (
               <Text
                 accessibilityRole="alert"
-                style={{ color: '#a33a36', fontSize: 14 }}
+                style={{
+                  color: registeredEmail ? tokens.colors.muted : '#a33a36',
+                  fontSize: 14,
+                }}
               >
                 {message}
               </Text>
+            )}
+            {!registeredEmail && status !== 'restoring' && (
+              <Pressable
+                accessibilityRole="button"
+                disabled={isResending}
+                onPress={() => {
+                  setIsResending(true);
+                  void resendVerification(getValues('email'))
+                    .then(() =>
+                      setMessage(
+                        'Nếu email đã đăng ký, cậu sẽ nhận được liên kết xác thực.',
+                      ),
+                    )
+                    .catch((error: unknown) =>
+                      setMessage(
+                        error instanceof Error
+                          ? error.message
+                          : 'Chưa gửi lại được.',
+                      ),
+                    )
+                    .finally(() => setIsResending(false));
+                }}
+              >
+                <Text
+                  style={{ color: tokens.colors.primary, fontWeight: '600' }}
+                >
+                  {isResending
+                    ? 'Đang gửi lại…'
+                    : 'Đã đăng ký? Gửi lại email xác thực'}
+                </Text>
+              </Pressable>
             )}
             <Link href="/" asChild>
               <Pressable accessibilityRole="button">

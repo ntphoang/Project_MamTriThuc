@@ -17,6 +17,8 @@ interface AuthContextValue {
   accessToken?: string;
   signIn: (values: LoginValues) => Promise<void>;
   signUp: (values: RegistrationValues) => Promise<void>;
+  verifyEmail: (token: string) => Promise<void>;
+  resendVerification: (email: string) => Promise<void>;
   signOut: () => Promise<void>;
 }
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -73,12 +75,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setStatus('authenticated');
   }
   async function signUp(values: RegistrationValues) {
-    const current = ++generation.current;
-    const result = await auth.register(values);
-    if (generation.current !== current) return;
-    dispatch(api.util.resetApiState());
-    setAccessToken(result.accessToken);
-    setStatus('authenticated');
+    await auth.register(values);
   }
   async function signOut() {
     const token = accessToken;
@@ -98,7 +95,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
   return (
     <AuthContext.Provider
-      value={{ status, accessToken, signIn, signUp, signOut }}
+      value={{
+        status,
+        accessToken,
+        signIn,
+        signUp,
+        verifyEmail: auth.verifyEmail,
+        resendVerification: auth.resendVerification,
+        signOut,
+      }}
     >
       {children}
     </AuthContext.Provider>

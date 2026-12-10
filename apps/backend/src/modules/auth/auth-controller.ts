@@ -9,10 +9,30 @@ import {
   logout,
   refresh,
   register,
+  resendVerification,
+  verifyRegistrationEmail,
 } from './auth-service.ts';
 
 const attempts = new Map<string, { count: number; until: number }>();
 const signupAttempts = new Map<string, { count: number; until: number }>();
+const verificationAttempts = new Map<
+  string,
+  { count: number; until: number }
+>();
+function checkVerificationRateLimit(request: IncomingMessage) {
+  const now = Date.now();
+  for (const [key, entry] of verificationAttempts)
+    if (entry.until <= now) verificationAttempts.delete(key);
+  const key = request.socket.remoteAddress ?? 'unknown';
+  const current = verificationAttempts.get(key) ?? {
+    count: 0,
+    until: now + 15 * 60000,
+  };
+  current.count++;
+  verificationAttempts.set(key, current);
+  if (current.count > 20 || verificationAttempts.size > 10000)
+    throw new AppError(429, 'RATE_LIMITED', 'Cậu thử xác thực lại sau nhé.');
+}
 function checkRateLimit(request: IncomingMessage, email: string) {
   const now = Date.now();
   for (const [key, entry] of attempts)
@@ -92,11 +112,47 @@ export async function handleAuth(
       );
     const email = body.email.trim().toLowerCase();
     checkSignupRateLimit(request, email);
-    const result = await register(email, body.password);
-    setRefreshCookie(response, result.refreshToken);
-    response
-      .writeHead(201)
-      .end(JSON.stringify({ accessToken: result.accessToken, expiresIn: 900 }));
+    await register(email, body.password);
+    response.writeHead(202).end(
+      JSON.stringify({
+        message: 'Cậu kiểm tra email để xác thực tài khoản nhé.',
+      }),
+    );
+    return true;
+  }
+  if (request.method === 'POST' && path === '/v1/auth/resend-verification') {
+    if (!environment.signupEnabled)
+      throw new AppError(404, 'NOT_FOUND', 'Đăng ký đang tạm đóng.');
+    checkOrigin(request);
+    const body = await readJsonBody(request);
+    if (
+      typeof body.email !== 'string' ||
+      body.email.length > 254 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())
+    )
+      throw new AppError(400, 'INVALID_INPUT', 'Email không hợp lệ.');
+    const email = body.email.trim().toLowerCase();
+    checkSignupRateLimit(request, email);
+    await resendVerification(email);
+    response.writeHead(202).end(
+      JSON.stringify({
+        message: 'Nếu email đã đăng ký, cậu sẽ nhận được liên kết xác thực.',
+      }),
+    );
+    return true;
+  }
+  if (request.method === 'POST' && path === '/v1/auth/verify-email') {
+    checkOrigin(request);
+    checkVerificationRateLimit(request);
+    const body = await readJsonBody(request);
+    if (typeof body.token !== 'string')
+      throw new AppError(
+        400,
+        'INVALID_INPUT',
+        'Liên kết xác thực không hợp lệ.',
+      );
+    await verifyRegistrationEmail(body.token);
+    response.writeHead(204).end();
     return true;
   }
   if (request.method === 'POST' && path === '/v1/auth/login') {

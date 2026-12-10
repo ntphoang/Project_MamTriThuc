@@ -4,12 +4,18 @@ import { createAccessToken, verifyAccessToken } from './jwt-service.ts';
 import { hashPassword, verifyPassword } from './password-service.ts';
 import {
   createSession,
-  createParentWithSession,
+  createParentWithVerification,
+  createVerificationToken,
+  verifyEmailToken,
   findParent,
   getSession,
   revokeSession,
   rotateSession,
 } from './auth-repository.ts';
+import {
+  requireMailConfiguration,
+  sendVerificationEmail,
+} from './verification-mailer.ts';
 
 const dummyHash = hashPassword(randomBytes(32).toString('hex'));
 const hashToken = (value: string) =>
@@ -25,20 +31,16 @@ function newRefreshToken(sessionId: string) {
   return sessionId + '.' + randomBytes(32).toString('hex');
 }
 export async function register(email: string, password: string) {
+  requireMailConfiguration();
   const parentId = randomUUID();
-  const sessionId = randomUUID();
-  const refreshToken = newRefreshToken(sessionId);
-  const [passwordHash, accessToken] = await Promise.all([
-    hashPassword(password),
-    createAccessToken(parentId, sessionId),
-  ]);
+  const verificationToken = randomBytes(32).toString('hex');
+  const passwordHash = await hashPassword(password);
   try {
-    await createParentWithSession(
+    await createParentWithVerification(
       parentId,
       email,
       passwordHash,
-      sessionId,
-      hashToken(refreshToken),
+      hashToken(verificationToken),
     );
   } catch (error) {
     if ((error as { code?: string })?.code === 'ER_DUP_ENTRY')
@@ -49,7 +51,36 @@ export async function register(email: string, password: string) {
       );
     throw error;
   }
-  return { accessToken, refreshToken };
+  await sendVerificationEmail(email, verificationToken);
+}
+export async function resendVerification(email: string) {
+  requireMailConfiguration();
+  const parent = await findParent(email);
+  if (
+    !parent ||
+    !parent.email_verification_required ||
+    parent.email_verified_at
+  )
+    return;
+  const token = randomBytes(32).toString('hex');
+  await createVerificationToken(parent.parent_id, hashToken(token));
+  try {
+    await sendVerificationEmail(email, token);
+  } catch {
+    // Keep the same public response whether an account exists or delivery fails.
+    console.warn(JSON.stringify({ event: 'verification_mail_failed' }));
+  }
+}
+export async function verifyRegistrationEmail(token: string) {
+  if (
+    !/^[a-f0-9]{64}$/.test(token) ||
+    !(await verifyEmailToken(hashToken(token)))
+  )
+    throw new AppError(
+      400,
+      'INVALID_VERIFICATION',
+      'Liên kết xác thực không hợp lệ hoặc đã hết hạn.',
+    );
 }
 export async function login(email: string, password: string) {
   const parent = await findParent(email);
@@ -62,6 +93,12 @@ export async function login(email: string, password: string) {
       401,
       'INVALID_CREDENTIALS',
       'Email hoặc mật khẩu chưa đúng.',
+    );
+  if (parent.email_verification_required && !parent.email_verified_at)
+    throw new AppError(
+      403,
+      'EMAIL_NOT_VERIFIED',
+      'Cậu cần xác thực email trước khi đăng nhập.',
     );
   const sessionId = randomUUID();
   const refreshToken = newRefreshToken(sessionId);
@@ -103,7 +140,7 @@ export async function authenticate(header: string | undefined) {
     !session ||
     session.parent_id !== claims.parentId ||
     session.revoked_at ||
-    session.expires_at.getTime() <= Date.now()
+    !session.is_active
   )
     throw invalidSession();
   return claims;
