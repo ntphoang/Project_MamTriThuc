@@ -12,6 +12,9 @@ export const environment = {
   host: env.HOST ?? '127.0.0.1',
   port: readPort('PORT', 3636),
   webOrigin: env.WEB_ORIGIN ?? 'http://localhost:8081',
+  signupEnabled:
+    env.SIGNUP_ENABLED === 'true' &&
+    env.NODE_ENV?.toLowerCase() !== 'production',
   database: {
     host: env.DB_HOST ?? '127.0.0.1',
     port: readPort('DB_PORT', 3306),

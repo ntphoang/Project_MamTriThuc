@@ -9,13 +9,14 @@ import {
 import { useDispatch } from 'react-redux';
 import { api } from '../../services/api';
 import * as auth from '../../services/auth-api';
-import type { LoginValues } from './auth-schema';
+import type { LoginValues, RegistrationValues } from './auth-schema';
 
 type Status = 'restoring' | 'anonymous' | 'authenticated';
 interface AuthContextValue {
   status: Status;
   accessToken?: string;
   signIn: (values: LoginValues) => Promise<void>;
+  signUp: (values: RegistrationValues) => Promise<void>;
   signOut: () => Promise<void>;
 }
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -71,6 +72,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setAccessToken(result.accessToken);
     setStatus('authenticated');
   }
+  async function signUp(values: RegistrationValues) {
+    const current = ++generation.current;
+    const result = await auth.register(values);
+    if (generation.current !== current) return;
+    dispatch(api.util.resetApiState());
+    setAccessToken(result.accessToken);
+    setStatus('authenticated');
+  }
   async function signOut() {
     const token = accessToken;
     if (!token) return;
@@ -88,7 +97,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }
   return (
-    <AuthContext.Provider value={{ status, accessToken, signIn, signOut }}>
+    <AuthContext.Provider
+      value={{ status, accessToken, signIn, signUp, signOut }}
+    >
       {children}
     </AuthContext.Provider>
   );

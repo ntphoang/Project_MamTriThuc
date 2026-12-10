@@ -30,6 +30,32 @@ export async function createSession(
     [sessionId, parentId, hash],
   );
 }
+export async function createParentWithSession(
+  parentId: string,
+  email: string,
+  passwordHash: string,
+  sessionId: string,
+  refreshHash: string,
+) {
+  const connection = await getDatabasePool().getConnection();
+  try {
+    await connection.beginTransaction();
+    await connection.query(
+      'INSERT INTO parents(parent_id,email,password_hash) VALUES (?,?,?)',
+      [parentId, email, passwordHash],
+    );
+    await connection.query(
+      'INSERT INTO auth_sessions(session_id,parent_id,refresh_token_hash,expires_at) VALUES (?,?,?,DATE_ADD(UTC_TIMESTAMP(3), INTERVAL 7 DAY))',
+      [sessionId, parentId, refreshHash],
+    );
+    await connection.commit();
+  } catch (error) {
+    await connection.rollback();
+    throw error;
+  } finally {
+    connection.release();
+  }
+}
 export async function getSession(
   sessionId: string,
 ): Promise<SessionRow | undefined> {

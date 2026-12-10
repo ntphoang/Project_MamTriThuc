@@ -18,6 +18,8 @@ test(
     const { handleRequest } = await import('../dist/http/request-handler.js');
     const parentId = randomUUID();
     const email = 'test-' + parentId + '@example.invalid';
+    const registeredEmail = 'signup-' + parentId + '@example.invalid';
+    const extraEmails = [];
     const password = randomBytes(24).toString('hex');
     const pool = getDatabasePool();
     const server = createServer(
@@ -32,6 +34,51 @@ test(
       await once(server, 'listening');
       const base = 'http://127.0.0.1:' + server.address().port + '/v1/auth/';
       const origin = process.env.WEB_ORIGIN ?? 'http://localhost:8081';
+      const signup = (pass, passwordConfirmation = pass) =>
+        fetch(base + 'register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Origin: origin },
+          body: JSON.stringify({
+            email: registeredEmail.toUpperCase(),
+            password: pass,
+            passwordConfirmation,
+          }),
+        });
+      assert.equal((await signup('short')).status, 400);
+      const created = await signup('valid-pass-123', 'valid-pass-123');
+      assert.equal(created.status, 201);
+      assert.ok(created.headers.get('set-cookie').includes('HttpOnly'));
+      const duplicate = await signup('valid-pass-123');
+      assert.equal(duplicate.status, 409);
+      assert.equal(duplicate.headers.get('set-cookie'), null);
+      const registeredRows = await pool.query(
+        'SELECT p.parent_id, COUNT(s.session_id) AS session_count FROM parents p LEFT JOIN auth_sessions s ON s.parent_id=p.parent_id WHERE p.email=? GROUP BY p.parent_id',
+        [registeredEmail],
+      );
+      assert.equal(Number(registeredRows[0].session_count), 1);
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const extraEmail = `signup-${parentId}-extra${attempt}@example.invalid`;
+        extraEmails.push(extraEmail);
+        const extra = await fetch(base + 'register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Origin: origin },
+          body: JSON.stringify({
+            email: extraEmail,
+            password: 'valid-pass-123',
+          }),
+        });
+        assert.equal(extra.status, 201);
+      }
+      assert.equal((await signup('valid-pass-123')).status, 429);
+      const registeredLogin = await fetch(base + 'login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: origin },
+        body: JSON.stringify({
+          email: registeredEmail,
+          password: 'valid-pass-123',
+        }),
+      });
+      assert.equal(registeredLogin.status, 200);
       async function signIn(pass = password) {
         return fetch(base + 'login', {
           method: 'POST',
@@ -99,6 +146,9 @@ test(
       if (server.listening)
         await new Promise((resolve) => server.close(resolve));
       await pool.query('DELETE FROM parents WHERE parent_id=?', [parentId]);
+      await pool.query('DELETE FROM parents WHERE email=?', [registeredEmail]);
+      for (const extraEmail of extraEmails)
+        await pool.query('DELETE FROM parents WHERE email=?', [extraEmail]);
       await closeDatabasePool();
     }
   },

@@ -1,0 +1,309 @@
+import { useState } from 'react';
+import { Link, Redirect } from 'expo-router';
+import {
+  ActivityIndicator,
+  Image,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+  type ImageSourcePropType,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Controller, useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  registrationSchema,
+  type RegistrationValues,
+} from '../features/auth/auth-schema';
+import { useAuth } from '../features/auth/auth-context';
+import { tokens } from '../design-system/tokens';
+import brand from '../../assets/auth/brand.png';
+import mail from '../../assets/auth/mail.png';
+import lock from '../../assets/auth/lock.png';
+import eye from '../../assets/auth/eye.png';
+
+export default function RegisterPage() {
+  const { status, signUp } = useAuth();
+  const [message, setMessage] = useState('');
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const {
+    control,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<RegistrationValues>({
+    resolver: zodResolver(registrationSchema),
+    defaultValues: { email: '', password: '', passwordConfirmation: '' },
+  });
+  const submit = handleSubmit(async (values) => {
+    setMessage('');
+    try {
+      await signUp(values);
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : 'Chưa tạo được tài khoản. Cậu thử lại nhé.',
+      );
+    }
+  });
+  if (status === 'authenticated') return <Redirect href="/learn/home" />;
+  function field(
+    name: 'email' | 'password' | 'passwordConfirmation',
+    label: string,
+    icon: ImageSourcePropType,
+    autoComplete: 'email' | 'new-password',
+  ) {
+    const isPassword = name !== 'email';
+    return (
+      <View style={{ gap: 6 }}>
+        <Text
+          style={{
+            fontSize: 14,
+            lineHeight: 20,
+            fontWeight: '600',
+            color: tokens.colors.text,
+          }}
+        >
+          {label}
+        </Text>
+        <View
+          style={{
+            height: 50,
+            borderWidth: 1,
+            borderColor: tokens.colors.border,
+            borderRadius: 25,
+            paddingHorizontal: 14,
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 10,
+          }}
+        >
+          <Image source={icon} style={{ width: 20, height: 20 }} />
+          <Controller
+            control={control}
+            name={name}
+            render={({ field: { value, onChange, onBlur } }) => (
+              <TextInput
+                accessibilityLabel={label}
+                value={value}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                autoCapitalize="none"
+                keyboardType={isPassword ? 'default' : 'email-address'}
+                autoComplete={autoComplete}
+                secureTextEntry={isPassword && !isPasswordVisible}
+                placeholder={isPassword ? '••••••••' : 'ten@example.com'}
+                editable={!isSubmitting}
+                style={{
+                  flex: 1,
+                  fontSize: 15,
+                  color: tokens.colors.text,
+                  padding: 0,
+                }}
+              />
+            )}
+          />
+          {isPassword && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={
+                isPasswordVisible ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'
+              }
+              onPress={() => setIsPasswordVisible(!isPasswordVisible)}
+            >
+              <Image source={eye} style={{ width: 20, height: 20 }} />
+            </Pressable>
+          )}
+        </View>
+        {errors[name] && (
+          <Text
+            accessibilityRole="alert"
+            style={{ color: '#a33a36', fontSize: 13 }}
+          >
+            {errors[name]?.message}
+          </Text>
+        )}
+      </View>
+    );
+  }
+  return (
+    <SafeAreaView className="flex-1" style={{ backgroundColor: '#f0f8f1' }}>
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{ flexGrow: 1, alignItems: 'center' }}
+      >
+        <View
+          style={{
+            width: '100%',
+            maxWidth: 393,
+            minHeight: 852,
+            backgroundColor: '#fff',
+            overflow: 'hidden',
+          }}
+        >
+          <View
+            style={{
+              height: 360,
+              backgroundColor: '#f0f8f1',
+              overflow: 'hidden',
+            }}
+          >
+            <View
+              style={{
+                position: 'absolute',
+                left: -30,
+                top: 180,
+                width: 480,
+                height: 210,
+                borderRadius: 120,
+                backgroundColor: '#dcefe1',
+              }}
+            />
+            <View
+              style={{
+                position: 'absolute',
+                left: 210,
+                top: 230,
+                width: 300,
+                height: 150,
+                borderRadius: 100,
+                backgroundColor: '#86b995',
+              }}
+            />
+            <View
+              style={{
+                position: 'absolute',
+                right: 39,
+                top: 62,
+                width: 52,
+                height: 52,
+                borderRadius: 26,
+                backgroundColor: '#d9a441',
+              }}
+            />
+            <View
+              style={{
+                position: 'absolute',
+                left: 24,
+                top: 52,
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 10,
+              }}
+            >
+              <Image source={brand} style={{ width: 40, height: 40 }} />
+              <Text
+                style={{
+                  fontSize: 19,
+                  lineHeight: 28,
+                  fontWeight: '700',
+                  color: tokens.colors.text,
+                }}
+              >
+                Mầm Tri Thức
+              </Text>
+            </View>
+          </View>
+          <View
+            style={{
+              marginTop: -50,
+              minHeight: 560,
+              padding: 24,
+              borderTopLeftRadius: 28,
+              borderTopRightRadius: 28,
+              backgroundColor: '#fff',
+              gap: 14,
+            }}
+          >
+            <Text
+              accessibilityRole="header"
+              style={{
+                fontSize: 26,
+                lineHeight: 38,
+                fontWeight: '700',
+                color: tokens.colors.text,
+              }}
+            >
+              Tạo tài khoản phụ huynh
+            </Text>
+            <Text
+              style={{
+                fontSize: 14,
+                lineHeight: 20,
+                color: tokens.colors.muted,
+              }}
+            >
+              Phụ huynh quản lý tài khoản và hồ sơ trẻ.
+            </Text>
+            {status === 'restoring' ? (
+              <ActivityIndicator accessibilityLabel="Đang khôi phục phiên" />
+            ) : (
+              <>
+                {field('email', 'Email', mail, 'email')}
+                {field(
+                  'password',
+                  'Mật khẩu (ít nhất 8 ký tự)',
+                  lock,
+                  'new-password',
+                )}
+                {field(
+                  'passwordConfirmation',
+                  'Xác nhận mật khẩu',
+                  lock,
+                  'new-password',
+                )}
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityState={{ disabled: isSubmitting }}
+                  disabled={isSubmitting}
+                  onPress={() => void submit()}
+                  style={{
+                    height: 50,
+                    borderRadius: 25,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    backgroundColor: tokens.colors.primary,
+                    marginTop: 16,
+                  }}
+                >
+                  <Text
+                    style={{
+                      fontSize: 16,
+                      lineHeight: 23,
+                      fontWeight: '600',
+                      color: '#fff',
+                    }}
+                  >
+                    {isSubmitting ? 'Đang tạo tài khoản…' : 'Tạo tài khoản'}
+                  </Text>
+                </Pressable>
+              </>
+            )}
+            {!!message && (
+              <Text
+                accessibilityRole="alert"
+                style={{ color: '#a33a36', fontSize: 14 }}
+              >
+                {message}
+              </Text>
+            )}
+            <Link href="/" asChild>
+              <Pressable accessibilityRole="button">
+                <Text style={{ fontSize: 14, color: tokens.colors.muted }}>
+                  Đã có tài khoản?{' '}
+                  <Text
+                    style={{ color: tokens.colors.primary, fontWeight: '600' }}
+                  >
+                    Đăng nhập
+                  </Text>
+                </Text>
+              </Pressable>
+            </Link>
+          </View>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}

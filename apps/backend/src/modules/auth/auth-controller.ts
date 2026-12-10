@@ -8,9 +8,11 @@ import {
   login,
   logout,
   refresh,
+  register,
 } from './auth-service.ts';
 
 const attempts = new Map<string, { count: number; until: number }>();
+const signupAttempts = new Map<string, { count: number; until: number }>();
 function checkRateLimit(request: IncomingMessage, email: string) {
   const now = Date.now();
   for (const [key, entry] of attempts)
@@ -21,6 +23,24 @@ function checkRateLimit(request: IncomingMessage, email: string) {
     attempts.set(key, current);
     if (current.count > 20 || attempts.size > 10000)
       throw new AppError(429, 'RATE_LIMITED', 'Cậu thử lại sau 15 phút nhé.');
+  }
+}
+function checkSignupRateLimit(request: IncomingMessage, email: string) {
+  const now = Date.now();
+  for (const [key, entry] of signupAttempts)
+    if (entry.until <= now) signupAttempts.delete(key);
+  for (const [key, max] of [
+    ['ip:' + request.socket.remoteAddress, 5],
+    ['email:' + email, 3],
+  ] as const) {
+    const current = signupAttempts.get(key) ?? {
+      count: 0,
+      until: now + 60 * 60000,
+    };
+    current.count++;
+    signupAttempts.set(key, current);
+    if (current.count > max || signupAttempts.size > 10000)
+      throw new AppError(429, 'RATE_LIMITED', 'Cậu thử đăng ký lại sau nhé.');
   }
 }
 function checkOrigin(request: IncomingMessage) {
@@ -52,6 +72,33 @@ export async function handleAuth(
   response: ServerResponse,
   path: string,
 ): Promise<boolean> {
+  if (request.method === 'POST' && path === '/v1/auth/register') {
+    if (!environment.signupEnabled)
+      throw new AppError(404, 'NOT_FOUND', 'Đăng ký đang tạm đóng.');
+    checkOrigin(request);
+    const body = await readJsonBody(request);
+    if (
+      typeof body.email !== 'string' ||
+      typeof body.password !== 'string' ||
+      body.email.length > 254 ||
+      body.password.length < 8 ||
+      body.password.length > 256 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())
+    )
+      throw new AppError(
+        400,
+        'INVALID_INPUT',
+        'Email hoặc mật khẩu chưa đúng yêu cầu.',
+      );
+    const email = body.email.trim().toLowerCase();
+    checkSignupRateLimit(request, email);
+    const result = await register(email, body.password);
+    setRefreshCookie(response, result.refreshToken);
+    response
+      .writeHead(201)
+      .end(JSON.stringify({ accessToken: result.accessToken, expiresIn: 900 }));
+    return true;
+  }
   if (request.method === 'POST' && path === '/v1/auth/login') {
     checkOrigin(request);
     const body = await readJsonBody(request);

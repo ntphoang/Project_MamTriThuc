@@ -4,6 +4,7 @@ import { createAccessToken, verifyAccessToken } from './jwt-service.ts';
 import { hashPassword, verifyPassword } from './password-service.ts';
 import {
   createSession,
+  createParentWithSession,
   findParent,
   getSession,
   revokeSession,
@@ -22,6 +23,33 @@ export function invalidSession() {
 }
 function newRefreshToken(sessionId: string) {
   return sessionId + '.' + randomBytes(32).toString('hex');
+}
+export async function register(email: string, password: string) {
+  const parentId = randomUUID();
+  const sessionId = randomUUID();
+  const refreshToken = newRefreshToken(sessionId);
+  const [passwordHash, accessToken] = await Promise.all([
+    hashPassword(password),
+    createAccessToken(parentId, sessionId),
+  ]);
+  try {
+    await createParentWithSession(
+      parentId,
+      email,
+      passwordHash,
+      sessionId,
+      hashToken(refreshToken),
+    );
+  } catch (error) {
+    if ((error as { code?: string })?.code === 'ER_DUP_ENTRY')
+      throw new AppError(
+        409,
+        'EMAIL_ALREADY_REGISTERED',
+        'Email này đã có tài khoản. Cậu đăng nhập nhé.',
+      );
+    throw error;
+  }
+  return { accessToken, refreshToken };
 }
 export async function login(email: string, password: string) {
   const parent = await findParent(email);

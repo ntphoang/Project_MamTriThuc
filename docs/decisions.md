@@ -51,3 +51,7 @@ Refresh token kế tiếp được dẫn xuất bằng HMAC từ token cũ và g
 ## 10/12/2026 — Đối chiếu Auth P0 khi triển khai auth V1
 
 Login dùng bố cục trực tiếp từ Figma `Auth / Login` node `2:2` vì bộ frame V1 chưa có frame Auth mới. Chỉ phần email/password đang hoạt động được hiển thị; Google OAuth, đăng ký và quên mật khẩu trên frame P0 được hoãn theo phạm vi milestone. Hero và asset dùng đúng frame; màu chữ/viền/nút dùng token hiện hành. Trang sau đăng nhập hiện là shell `/learn/home` để kiểm chứng guard, chưa triển khai Trang chủ V1.
+
+## 10/12/2026 — Đăng ký pilot
+
+Đăng ký email/password là pilot có kiểm soát, `SIGNUP_ENABLED` mặc định false và chỉ được bật khi không ở production. Production chặn route bất kể cấu hình để giữ public signup sau release gate. Signup tạo parent và auth session trong cùng transaction; email trùng trả lỗi 409 chung, mật khẩu tối thiểu 8 ký tự. Chưa xác minh email; không xem đây là public signup.

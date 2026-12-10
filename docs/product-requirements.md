@@ -157,3 +157,11 @@ Auth sử dụng access token JWT 15 phút và refresh token có rotation/thu h�
 - Giả định/phụ thuộc: schema auth hiện có; API và web cùng site/origin cấu hình; tài khoản pilot tạo riêng.
 - Phạm vi: login/logout, refresh, guard phiên; ngoài phạm vi: Google OAuth, signup, recovery, nội dung học.
 - Acceptance: login đúng/sai qua API và UI; JWT sai/hết hạn và session thu hồi bị chặn; web reload khôi phục phiên; refresh đồng thời không đăng xuất; logout xóa cookie/cache và back/reload không vào route bảo vệ; typecheck/lint/test/build và responsive được ghi bằng chứng. Native SecureStore phải được xác minh riêng.
+
+## Milestone đăng ký pilot email/password — 10/12/2026
+
+- Mục tiêu/người dùng: phụ huynh tạo tài khoản pilot ở local hoặc staging đã kiểm soát, rồi vào phiên học.
+- Quyết định: `SIGNUP_ENABLED=true` chỉ mở đăng ký ngoài production; mặc định tắt. Production luôn từ chối signup dù biến được bật. Mật khẩu tối thiểu 8 ký tự. Email chưa xác minh và không có email notification ở milestone này.
+- Giả định/phụ thuộc: bảng `parents` và `auth_sessions` hiện có; backend dùng MariaDB và JWT secret từ `.env`, không thêm schema hay secret mới.
+- Phạm vi: email, mật khẩu + xác nhận, validate, giới hạn tốc độ theo IP/email, tạo phụ huynh/session trong transaction, set refresh cookie và access token, chuyển sang Trang chủ sau đăng ký. Ngoài phạm vi: public signup, email verification, Google OAuth, recovery, hồ sơ trẻ.
+- Acceptance: signup bị chặn mặc định/trong production; email chuẩn hóa, mật khẩu 8–256 ký tự, xác nhận khớp; duplicate email không tạo session và thông báo an toàn; login tiếp được sau signup; test API với MariaDB thật dọn account; UI qua Chrome theo frame Auth Register, validation/loading/error; typecheck/lint/test/build/responsive và evidence được ghi.

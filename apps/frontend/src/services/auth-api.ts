@@ -1,4 +1,7 @@
-import type { LoginValues } from '../features/auth/auth-schema';
+import type {
+  LoginValues,
+  RegistrationValues,
+} from '../features/auth/auth-schema';
 const origin = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3636';
 interface TokenResponse {
   accessToken: string;
@@ -47,6 +50,15 @@ export async function login(values: LoginValues) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(values),
+    }),
+  );
+}
+export async function register(values: RegistrationValues) {
+  return parseToken(
+    await request('register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: values.email, password: values.password }),
     }),
   );
 }

@@ -27,4 +27,8 @@ Không tính V1 hoàn tất khi chưa có bằng chứng cho luồng đăng nh�
 
 ## Auth email/password — 10/12/2026
 
-Web pilot đã xác minh qua Chrome và MariaDB thật: login sai/đúng, JWT sai/hết hạn, refresh đồng thời, replay, logout, reload và route guard. Bằng chứng tại `evidence/auth-email-password-2026-12-10.md`. Chặng auth web đạt 6/7 tiêu chí đã ghi; native SecureStore/thiết bị còn thiếu. Khởi tạo source V1 vẫn 3/5 tiêu chí (60%) theo `architecture.md`; không tính V1 hoàn tất. Đã commit `a614a38` (khung V1) và `96fec90` (auth/UI Figma), push nhánh `feat/v1-rebuild-mariadb` và xác minh remote cùng HEAD. Các thay đổi tài liệu ngoài phạm vi vẫn ở local.
+Web pilot đã xác minh qua Chrome và MariaDB thật: login sai/đúng, JWT sai/hết hạn, refresh đồng thời, replay, logout, reload và route guard. Bằng chứng tại `evidence/auth-email-password-2026-12-10.md`. Chặng auth web đạt 6/7 tiêu chí đã ghi; native SecureStore/thiết bị còn thiếu. Khởi tạo source V1 vẫn 3/5 tiêu chí (60%) theo `architecture.md`; không tính V1 hoàn tất. Đã commit `a614a38` (khung V1) và `96fec90` (auth/UI Figma), push nhánh `feat/v1-rebuild-mariadb` và xác minh remote cùng HEAD tại thời điểm hoàn tất milestone auth web. Các thay đổi tài liệu ngoài phạm vi vẫn ở local.
+
+## Milestone đăng ký pilot — 10/12/2026
+
+Đạt các tiêu chí signup pilot đã chốt: config mặc định khóa và production luôn khóa; email chuẩn hóa, password 8–256, confirmation UI, duplicate và rate limit; parent/session transactional; MariaDB/API và Chrome UI pass; responsive, typecheck/lint/test/build pass. Bằng chứng tại `evidence/auth-registration-2026-12-10.md`. Public signup và xác minh email vẫn chưa bật.

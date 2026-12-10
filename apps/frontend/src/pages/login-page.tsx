@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Redirect } from 'expo-router';
+import { Link, Redirect } from 'expo-router';
 import {
   ActivityIndicator,
   Image,
@@ -311,6 +311,22 @@ export default function LoginPage() {
                     {isSubmitting ? 'Đang đăng nhập…' : 'Đăng nhập'}
                   </Text>
                 </Pressable>
+                <Link href="/register" asChild>
+                  <Pressable
+                    accessibilityRole="button"
+                    style={{ alignSelf: 'flex-start', marginTop: 2 }}
+                  >
+                    <Text
+                      style={{
+                        color: tokens.colors.primary,
+                        fontSize: 14,
+                        fontWeight: '600',
+                      }}
+                    >
+                      Chưa có tài khoản? Đăng ký
+                    </Text>
+                  </Pressable>
+                </Link>
               </>
             )}
             {!!message && (
