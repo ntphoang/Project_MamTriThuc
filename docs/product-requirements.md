@@ -165,3 +165,11 @@ Auth sử dụng access token JWT 15 phút và refresh token có rotation/thu h�
 - Giả định/phụ thuộc: bảng `parents` và `auth_sessions` hiện có; backend dùng MariaDB và JWT secret từ `.env`, không thêm schema hay secret mới.
 - Phạm vi: email, mật khẩu + xác nhận, validate, giới hạn tốc độ theo IP/email, tạo phụ huynh/session trong transaction, set refresh cookie và access token, chuyển sang Trang chủ sau đăng ký. Ngoài phạm vi: public signup, email verification, Google OAuth, recovery, hồ sơ trẻ.
 - Acceptance: signup bị chặn mặc định/trong production; email chuẩn hóa, mật khẩu 8–256 ký tự, xác nhận khớp; duplicate email không tạo session và thông báo an toàn; login tiếp được sau signup; test API với MariaDB thật dọn account; UI qua Chrome theo frame Auth Register, validation/loading/error; typecheck/lint/test/build/responsive và evidence được ghi.
+
+## Milestone xác thực email sau đăng ký — 10/12/2026
+
+- Mục tiêu/người dùng: phụ huynh đăng ký bằng email thật và xác nhận quyền kiểm soát hộp thư trước khi đăng nhập.
+- Quyết định: đăng ký tạo tài khoản chưa xác thực, không cấp phiên; gửi liên kết xác thực một lần, hết hạn sau 30 phút. Đăng nhập chặn tài khoản chưa xác thực; email đã xác thực mới được cấp phiên. Có thể yêu cầu gửi lại với giới hạn tốc độ và phản hồi không tiết lộ tài khoản tồn tại.
+- Giả định/phụ thuộc: migration thêm trạng thái cần xác thực và bảng token; SMTP host/port/user/password/from và URL web phải được cấu hình ở backend `.env` để gửi email thật. Chưa có dịch vụ SMTP nên chưa thể nghiệm thu giao nhận ngoài Internet.
+- Phạm vi: gửi email xác thực, xác nhận token, gửi lại, UI chờ xác thực và xử lý link; ngoài phạm vi: quên mật khẩu, Google OAuth, public signup production.
+- Acceptance: không có session trước xác thực; token sai/hết hạn/replay bị từ chối; gửi lại có rate limit; login sau xác thực hoạt động; lỗi SMTP không cấp quyền; test API với MariaDB và SMTP test, UI, typecheck/lint/build và bằng chứng.

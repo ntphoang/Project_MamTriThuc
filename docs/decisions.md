@@ -55,3 +55,9 @@ Login dùng bố cục trực tiếp từ Figma `Auth / Login` node `2:2` vì b�
 ## 10/12/2026 — Đăng ký pilot
 
 Đăng ký email/password là pilot có kiểm soát, `SIGNUP_ENABLED` mặc định false và chỉ được bật khi không ở production. Production chặn route bất kể cấu hình để giữ public signup sau release gate. Signup tạo parent và auth session trong cùng transaction; email trùng trả lỗi 409 chung, mật khẩu tối thiểu 8 ký tự. Chưa xác minh email; không xem đây là public signup.
+
+## 10/12/2026 — Xác thực email đăng ký
+
+Dùng SMTP qua Nodemailer để không khóa vào một nhà cung cấp. Migration thêm `email_verification_required` mặc định false cho tài khoản pilot cũ và bảng lưu hash token một lần, hạn 30 phút. Đăng ký mới đặt flag true và không tạo session. Chỉ đặt `email_verified_at` và tiêu thụ token trong cùng transaction. Đã xác minh Gmail SMTP và giao nhận tới hộp thư test local; nhà cung cấp khác cần kiểm tra riêng.
+
+Trang `/verify-email` chưa có frame Figma riêng; dùng màu, chữ, khoảng cách và nút theo token hiện tại. Nội dung chỉ báo kết quả xác thực và dẫn về đăng nhập.

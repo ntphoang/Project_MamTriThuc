@@ -32,3 +32,7 @@ Web pilot đã xác minh qua Chrome và MariaDB thật: login sai/đúng, JWT sa
 ## Milestone đăng ký pilot — 10/12/2026
 
 Đạt các tiêu chí signup pilot đã chốt: config mặc định khóa và production luôn khóa; email chuẩn hóa, password 8–256, confirmation UI, duplicate và rate limit; parent/session transactional; MariaDB/API và Chrome UI pass; responsive, typecheck/lint/test/build pass. Bằng chứng tại `evidence/auth-registration-2026-12-10.md`. Public signup và xác minh email vẫn chưa bật.
+
+## 10/12/2026 — Xác thực email đăng ký pilot
+
+Đã áp dụng migration 002 và hoàn thiện SMTP, token một lần 30 phút, gửi lại, chặn đăng nhập trước xác thực, trang `/verify-email`. Test DB thật, Gmail gửi/nhận thật và Chrome UI qua đăng ký → xác thực → đăng nhập → đăng xuất pass; dữ liệu test đã dọn. Bằng chứng tại `evidence/email-verification-2026-12-10.md`. Đăng ký vẫn chỉ mở trong development khi `SIGNUP_ENABLED=true`; production/public signup và UI thiết bị thật chưa nghiệm thu. Tiến độ dự án tổng thể giữ 60% theo architecture milestone.
