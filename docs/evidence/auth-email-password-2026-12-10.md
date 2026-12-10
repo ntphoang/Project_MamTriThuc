@@ -29,3 +29,8 @@
 - `npm.cmd run typecheck`, `npm.cmd run lint`, Prettier check: pass.
 - `npm.cmd run build:frontend`: pass sau khi xóa `apps/frontend/dist` và chạy với quyền filesystem phù hợp. Hai lần chạy trong sandbox đã bundle xong nhưng bị `EPERM` khi ghi thư mục con trong `dist`; không phải lỗi source.
 - API DB integration test sau bổ sung JWT hết hạn và cookie logout: pass.
+
+## Git
+
+- Nhánh `feat/v1-rebuild-mariadb`: commit `a614a38` (khung V1), `96fec90` (auth và UI Figma), `076c6cb` (trạng thái push). Remote `origin/feat/v1-rebuild-mariadb` đã xác minh trùng HEAD `076c6cbbb6f02ff773f5fc8c05846e406279ccd4`.
+- Còn 15 tài liệu đang sửa local ngoài staging/commit; đã giữ nguyên. Không có file thử nghiệm chưa theo dõi.
