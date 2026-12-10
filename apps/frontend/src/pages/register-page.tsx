@@ -25,6 +25,7 @@ export default function RegisterPage() {
   const { status, signUp } = useAuth();
   const [message, setMessage] = useState('');
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const [isConfirmationVisible, setIsConfirmationVisible] = useState(false);
   const {
     control,
     handleSubmit,
@@ -53,6 +54,10 @@ export default function RegisterPage() {
     autoComplete: 'email' | 'new-password',
   ) {
     const isPassword = name !== 'email';
+    const isVisible =
+      name === 'password' ? isPasswordVisible : isConfirmationVisible;
+    const setIsVisible =
+      name === 'password' ? setIsPasswordVisible : setIsConfirmationVisible;
     return (
       <View style={{ gap: 6 }}>
         <Text
@@ -90,7 +95,7 @@ export default function RegisterPage() {
                 autoCapitalize="none"
                 keyboardType={isPassword ? 'default' : 'email-address'}
                 autoComplete={autoComplete}
-                secureTextEntry={isPassword && !isPasswordVisible}
+                secureTextEntry={isPassword && !isVisible}
                 placeholder={isPassword ? '••••••••' : 'ten@example.com'}
                 editable={!isSubmitting}
                 style={{
@@ -105,14 +110,10 @@ export default function RegisterPage() {
           {isPassword && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={
-                isPasswordVisible ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'
-              }
-              onPress={() => setIsPasswordVisible(!isPasswordVisible)}
+              accessibilityLabel={isVisible ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+              onPress={() => setIsVisible(!isVisible)}
             >
-              <AppIcon
-                name={isPasswordVisible ? 'hidePassword' : 'showPassword'}
-              />
+              <AppIcon name={isVisible ? 'showPassword' : 'hidePassword'} />
             </Pressable>
           )}
         </View>

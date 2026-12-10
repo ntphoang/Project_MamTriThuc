@@ -274,7 +274,7 @@ export default function LoginPage() {
                     >
                       <AppIcon
                         name={
-                          isPasswordVisible ? 'hidePassword' : 'showPassword'
+                          isPasswordVisible ? 'showPassword' : 'hidePassword'
                         }
                       />
                     </Pressable>
