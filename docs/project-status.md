@@ -23,8 +23,8 @@ Không tính V1 hoàn tất khi chưa có bằng chứng cho luồng đăng nh�
 
 ## Auth pilot đã triển khai
 
-Đã xác minh schema parents/auth_sessions, kết nối MariaDB và kiểm tra auth DB thật. Có login/refresh/me/logout, JWT 15 phút, refresh rotation/thu hồi và password scrypt. Có form React Hook Form + Zod, ErrorBoundary và lỗi API. Typecheck/lint/test/backend build/web export pass. Cần tạo tài khoản pilot theo README để dùng giao diện. Chưa kiểm tra browser/thiết bị, Google OAuth, email verification/recovery và mobile SecureStore. Source chưa push do .git/index.lock bị chặn.
+Đã xác minh schema parents/auth_sessions, kết nối MariaDB và kiểm tra auth DB thật. Có login/refresh/me/logout, JWT 15 phút, refresh rotation/thu hồi và password scrypt. Có form React Hook Form + Zod, ErrorBoundary và lỗi API. Typecheck/lint/test/backend build/web export pass. Cần tạo tài khoản pilot theo README để dùng giao diện. Chưa kiểm tra browser/thiết bị, Google OAuth, email verification/recovery và mobile SecureStore. Thời điểm kiểm tra pilot, source chưa push do .git/index.lock bị chặn; trạng thái mới xem mục bên dưới.
 
 ## Auth email/password — 10/12/2026
 
-Web pilot đã xác minh qua Chrome và MariaDB thật: login sai/đúng, JWT sai/hết hạn, refresh đồng thời, replay, logout, reload và route guard. Bằng chứng tại `evidence/auth-email-password-2026-12-10.md`. Chặng auth web đạt 6/7 tiêu chí đã ghi; native SecureStore/thiết bị còn thiếu. Khởi tạo source V1 vẫn 3/5 tiêu chí (60%) theo `architecture.md`; không tính V1 hoàn tất. Source local cần commit/push sau kiểm tra Git.
+Web pilot đã xác minh qua Chrome và MariaDB thật: login sai/đúng, JWT sai/hết hạn, refresh đồng thời, replay, logout, reload và route guard. Bằng chứng tại `evidence/auth-email-password-2026-12-10.md`. Chặng auth web đạt 6/7 tiêu chí đã ghi; native SecureStore/thiết bị còn thiếu. Khởi tạo source V1 vẫn 3/5 tiêu chí (60%) theo `architecture.md`; không tính V1 hoàn tất. Đã commit `a614a38` (khung V1) và `96fec90` (auth/UI Figma), push nhánh `feat/v1-rebuild-mariadb` và xác minh remote cùng HEAD. Các thay đổi tài liệu ngoài phạm vi vẫn ở local.
