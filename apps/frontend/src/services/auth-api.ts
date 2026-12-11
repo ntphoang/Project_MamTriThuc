@@ -181,8 +181,17 @@ export async function logout(accessToken: string) {
   } catch (error) {
     if (!(error instanceof AuthRequestError) || error.status !== 401)
       throw error;
-    const renewedSession = await restoreSession();
-    await logoutWith(renewedSession.accessToken);
+    try {
+      const renewedSession = await restoreSession();
+      await logoutWith(renewedSession.accessToken);
+    } catch (retryError) {
+      if (
+        !(retryError instanceof AuthRequestError) ||
+        retryError.status !== 401
+      )
+        throw retryError;
+      // Both credentials were rejected; no server session remains to revoke.
+    }
   }
   if (Platform.OS !== 'web') {
     nativeRefreshToken = undefined;

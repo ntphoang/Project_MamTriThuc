@@ -52,9 +52,9 @@ export async function signInWithGoogle(googleSub: string, email: string) {
     let parent = byGoogle[0];
     if (!parent) {
       const byEmail = (await connection.query(
-        'SELECT parent_id,email,google_sub FROM parents WHERE email=? FOR UPDATE',
+        'SELECT parent_id,email,google_sub,email_verified_at FROM parents WHERE email=? FOR UPDATE',
         [email],
-      )) as GoogleParentRow[];
+      )) as (GoogleParentRow & { email_verified_at: Date | null })[];
       parent = byEmail[0];
       if (parent?.google_sub && parent.google_sub !== googleSub) {
         throw new AppError(
@@ -65,9 +65,23 @@ export async function signInWithGoogle(googleSub: string, email: string) {
       }
       if (parent) {
         await connection.query(
-          'UPDATE parents SET google_sub=?,email_verified_at=COALESCE(email_verified_at,UTC_TIMESTAMP(3)),email_verification_required=FALSE WHERE parent_id=?',
+          'UPDATE parents SET google_sub=?,password_hash=IF(email_verified_at IS NULL,NULL,password_hash),email_verified_at=COALESCE(email_verified_at,UTC_TIMESTAMP(3)),email_verification_required=FALSE WHERE parent_id=?',
           [googleSub, parent.parent_id],
         );
+        if (!byEmail[0].email_verified_at) {
+          await connection.query(
+            'DELETE FROM email_verification_tokens WHERE parent_id=?',
+            [parent.parent_id],
+          );
+          await connection.query(
+            'DELETE FROM password_reset_tokens WHERE parent_id=?',
+            [parent.parent_id],
+          );
+          await connection.query(
+            'UPDATE auth_sessions SET revoked_at=UTC_TIMESTAMP(3) WHERE parent_id=? AND revoked_at IS NULL',
+            [parent.parent_id],
+          );
+        }
       } else {
         const parentId = randomUUID();
         await connection.query(

@@ -68,6 +68,8 @@ test(
     const registeredEmail = 'signup-' + parentId + '@example.invalid';
     const googleLinkId = randomUUID();
     const googleLinkEmail = 'google-link-' + parentId + '@example.invalid';
+    const verifiedLinkId = randomUUID();
+    const verifiedLinkEmail = 'verified-link-' + parentId + '@example.invalid';
     const googleOnlyEmail = 'google-only-' + parentId + '@example.invalid';
     const extraEmails = [];
     const password = randomBytes(24).toString('hex');
@@ -85,6 +87,10 @@ test(
         'INSERT INTO parents(parent_id,email,password_hash,email_verification_required) VALUES (?,?,?,TRUE)',
         [googleLinkId, googleLinkEmail, linkedPasswordHash],
       );
+      await pool.query(
+        'INSERT INTO parents(parent_id,email,password_hash,email_verified_at,email_verification_required) VALUES (?,?,?,UTC_TIMESTAMP(3),TRUE)',
+        [verifiedLinkId, verifiedLinkEmail, linkedPasswordHash],
+      );
       const linkedSession = await signInWithGoogle(
         'google-sub-' + googleLinkId,
         googleLinkEmail,
@@ -96,10 +102,17 @@ test(
       );
       assert.equal(linkedRows.length, 1);
       assert.equal(linkedRows[0].parent_id, googleLinkId);
-      assert.equal(linkedRows[0].password_hash, linkedPasswordHash);
+      assert.equal(linkedRows[0].password_hash, null);
       assert.ok(linkedRows[0].email_verified_at);
       assert.equal(Number(linkedRows[0].email_verification_required), 0);
       assert.equal(linkedRows[0].google_sub, 'google-sub-' + googleLinkId);
+      await signInWithGoogle('google-sub-' + verifiedLinkId, verifiedLinkEmail);
+      const verifiedRows = await pool.query(
+        'SELECT parent_id,password_hash FROM parents WHERE email=?',
+        [verifiedLinkEmail],
+      );
+      assert.equal(verifiedRows[0].parent_id, verifiedLinkId);
+      assert.equal(verifiedRows[0].password_hash, linkedPasswordHash);
       await signInWithGoogle('google-sub-only-' + parentId, googleOnlyEmail);
       const googleOnlyRows = await pool.query(
         'SELECT parent_id,password_hash,email_verified_at FROM parents WHERE email=?',
@@ -112,6 +125,18 @@ test(
       await once(server, 'listening');
       const base = 'http://127.0.0.1:' + server.address().port + '/v1/auth/';
       const origin = process.env.WEB_ORIGIN ?? 'http://localhost:8081';
+      const stolenPasswordLogin = await fetch(base + 'login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: origin },
+        body: JSON.stringify({ email: googleLinkEmail, password }),
+      });
+      assert.equal(stolenPasswordLogin.status, 401);
+      const verifiedPasswordLogin = await fetch(base + 'login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: origin },
+        body: JSON.stringify({ email: verifiedLinkEmail, password }),
+      });
+      assert.equal(verifiedPasswordLogin.status, 200);
       const googleUnavailable = await fetch(base + 'google', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Origin: origin },
@@ -388,6 +413,7 @@ test(
       await pool.query('DELETE FROM parents WHERE parent_id=?', [parentId]);
       await pool.query('DELETE FROM parents WHERE email=?', [registeredEmail]);
       await pool.query('DELETE FROM parents WHERE parent_id=?', [googleLinkId]);
+      await pool.query('DELETE FROM parents WHERE parent_id=?', [verifiedLinkId]);
       await pool.query('DELETE FROM parents WHERE email=?', [googleOnlyEmail]);
       for (const extraEmail of extraEmails)
         await pool.query('DELETE FROM parents WHERE email=?', [extraEmail]);
